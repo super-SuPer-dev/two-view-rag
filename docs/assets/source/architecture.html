@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1120px;
+    height: 470px;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1120px;
+    height: 470px;
+    padding: 28px 34px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+  .header .sub {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+  }
+  .stage-bar {
+    display: grid;
+    grid-template-columns: 165px 38px 252px 38px 168px 42px 1fr;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 8px;
+  }
+  .pill-head {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: 165px 38px 252px 38px 168px 42px 1fr;
+    align-items: center;
+    flex: 1;
+  }
+  .col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.4;
+  }
+  .views {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .view-naive {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+  .view-hl {
+    background: #eff6ff;
+    border: 1.8px solid #2563eb;
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .tag-muted { background: #e2e8f0; color: #334155; }
+  .tag-blue  { background: #2563eb; color: #ffffff; }
+  .seq {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    padding: 5px 8px;
+    margin-top: 6px;
+    white-space: nowrap;
+  }
+  .view-naive .seq { border-color: #e2e8f0; }
+  .focal-tvr {
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+  }
+  .focal-tvr .big {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .focal-tvr .formula {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    padding: 5px 8px;
+    margin: 10px 0 8px;
+  }
+  .focal-tvr .meta {
+    font-size: 11.5px;
+    color: #dbeafe;
+    font-weight: 500;
+  }
+  .stage2 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mode {
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .mode-main {
+    border-color: #2563eb;
+    background: #f8fbff;
+  }
+  .mode-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+  .mode-main .mode-name { color: #1d4ed8; }
+  .mode-desc {
+    font-size: 12px;
+    color: #64748b;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .mode-main .badge {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .conn { width: 100%; height: 220px; display: block; }
+  .footer {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="header">
+    <h1>Two-View RAG Architecture</h1>
+    <div class="sub">Training-free &amp; LLM-free · Encode 2 views per chunk → Fuse with TVR → Choose Stage 2</div>
+  </div>
+
+  <div class="stage-bar">
+    <div class="pill-head">Input</div>
+    <div></div>
+    <div class="pill-head">Dual-View Encoding</div>
+    <div></div>
+    <div class="pill-head">Stage 1 Fusion</div>
+    <div></div>
+    <div class="pill-head">Stage 2 Deployment Options</div>
+  </div>
+
+  <div class="flow">
+    <!-- Col 1: Input -->
+    <div class="col-left">
+      <div class="card">
+        <div class="card-title">Document Chunk</div>
+        <div class="card-sub">Chunk span inside document</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Query q</div>
+        <div class="card-sub">Encoded once per search</div>
+      </div>
+    </div>
+
+    <!-- Arrows Col1 -> Col2 -->
+    <svg class="conn" viewBox="0 0 38 220">
+      <defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#94a3b8"/></marker></defs>
+      <path d="M 2 62 C 18 62, 18 46, 34 46" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#m1)"/>
+      <path d="M 2 76 C 18 76, 18 148, 34 148" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m1)"/>
+    </svg>
+
+    <!-- Col 2: Views -->
+    <div class="views">
+      <div class="view-naive">
+        <span class="tag tag-muted">View 1 · naive (1×)</span>
+        <div class="card-sub">Chunk alone — sharp self-contained match</div>
+        <div class="seq">[ chunk ]</div>
+      </div>
+      <div class="view-hl">
+        <span class="tag tag-blue">View 2 · HL-Pool (1×)</span>
+        <div class="card-sub">Pool <strong>chunk tokens only</strong> with local anchor</div>
+        <div class="seq">head(128) | ±32 [ chunk ]</div>
+      </div>
+    </div>
+
+    <!-- Arrows Col2 -> Col3 -->
+    <svg class="conn" viewBox="0 0 38 220">
+      <defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#2563eb"/></marker></defs>
+      <path d="M 2 46 C 18 46, 18 96, 34 96" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#m2)"/>
+      <path d="M 2 148 C 18 148, 18 124, 34 124" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#m2)"/>
+    </svg>
+
+    <!-- Col 3: Stage 1 Focal TVR -->
+    <div class="focal-tvr">
+      <div class="big">TVR</div>
+      <div style="font-size:11.5px; opacity:0.9; margin-top:2px;">z-max Retrieval</div>
+      <div class="formula">max(z_naive, z_HL)</div>
+      <div class="meta">2× dense · &lt; 1 ms</div>
+    </div>
+
+    <!-- Arrows Col3 -> Col4 -->
+    <svg class="conn" viewBox="0 0 42 220">
+      <defs><marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#2563eb"/></marker></defs>
+      <path d="M 2 92 C 20 92, 20 34, 38 34" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#m3)"/>
+      <path d="M 2 110 L 38 110" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#m3)"/>
+      <path d="M 2 128 C 20 128, 20 186, 38 186" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#m3)"/>
+    </svg>
+
+    <!-- Col 4: Stage 2 Options -->
+    <div class="stage2">
+      <div class="mode">
+        <div>
+          <div class="mode-name">TVR-Light</div>
+          <div class="mode-desc">Swap dense vector only in existing Hybrid + Reranker</div>
+        </div>
+        <div class="badge">+0.3 ms · 0 losses</div>
+      </div>
+
+      <div class="mode mode-main">
+        <div>
+          <div class="mode-name">TVR-Rerank (Main Verified)</div>
+          <div class="mode-desc">2-view Cross-Encoder fused with z-sum(c, HL-Pool)</div>
+        </div>
+        <div class="badge">+8.9 / +10.9 nDCG</div>
+      </div>
+
+      <div class="mode">
+        <div>
+          <div class="mode-name">TVR-Gate (Pilot · No Cross-Encoder)</div>
+          <div class="mode-desc">Route top-K tokens via Stage-1 margin → Disk SQ4 mmap</div>
+        </div>
+        <div class="badge">3.1–4.5 ms · 78.65</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Notation: HL-Pool = Head-Local Contextual Pooling · TVR = Two-View Retrieval</span>
+    <span>Storage: 2× single-vector (Stage 1) · Zero LLM indexing calls</span>
+  </div>
+</div>
+</body>
+</html>

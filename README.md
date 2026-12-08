@@ -9,7 +9,7 @@
 Standard RAG retrieves chunks in isolation and fails when key entities sit at the document head or in a neighboring passage. Full-document **Late Chunking** solves incomplete chunks (`football`: `26.0 → 53.6`), yet causes within-document collapse on self-contained corpora (Thai `NitiBench`: `0.688 → 0.291`).  
 **`two-view-rag`** encodes two views per chunk — **`naive`** (chunk alone) and **`HL-Pool`** (Head-Local Contextual Pooling: head `128` + `±32` window, pooling *only* chunk tokens) — and fuses them per query without LLMs or fine-tuning (**`TVR`** in retrieval, **`TVR-Rerank`** in cross-encoder reranking).
 
-![Two-View RAG Architecture](docs/assets/architecture.svg)
+![Two-View RAG Architecture](docs/assets/architecture.png)
 
 ---
 
@@ -56,7 +56,7 @@ retriever = TwoViewRetriever("jinaai/jina-embeddings-v3").index(docs)
 hits = retriever.search("What is the windshield deductible in Switzerland?", top_k=3)
 ```
 
-*(See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for mode selection, low-level API, and `TVR-Gate` usage.)*
+*(See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for mode selection and [`docs/API.md`](docs/API.md) for the full function reference.)*
 
 ---
 
@@ -64,7 +64,8 @@ hits = retriever.search("What is the windshield deductible in Switzerland?", top
 
 | Document | Contents |
 |---|---|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Decision guide (*which mode to use?*), high/low-level API, benchmark chart, offline `jina-v3` demo |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Decision guide (*which mode to use?*), benchmark overview chart, and offline `jina-v3` demo |
+| [`docs/API.md`](docs/API.md) | Complete Python API reference (`TwoViewRetriever`, `HL-Pool`, `TVR`, `DiskSQ4TokenStore`) |
 | [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) | Consolidated thesis-ready results across **`Group 1 – Group 7`** + script traceability |
 | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | Full `uv` / `pip` setup & step-by-step commands to reproduce every experiment |
 | [`docs/ABSTRACT.md`](docs/ABSTRACT.md) | Bilingual abstract (Thai / English) |

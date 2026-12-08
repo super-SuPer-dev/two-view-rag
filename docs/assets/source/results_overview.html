@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1120px;
+    height: 620px;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1120px;
+    height: 620px;
+    padding: 28px 34px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: #ffffff;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .legend {
+    display: flex;
+    gap: 18px;
+    font-size: 12px;
+    color: #475569;
+    font-weight: 600;
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .kpi-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: #2563eb;
+    letter-spacing: -0.02em;
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 4px;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+  }
+  .panel {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+  }
+  .panel-title {
+    font-size: 15px;
+    font-weight: 750;
+    color: #0f172a;
+  }
+  .panel-sub {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+    margin-bottom: 12px;
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    flex: 1;
+    justify-content: center;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 175px 1fr 56px;
+    align-items: center;
+    gap: 12px;
+  }
+  .row-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .row-ours .row-label {
+    color: #1e40af;
+    font-weight: 700;
+  }
+  .row-note {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .track {
+    height: 16px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar {
+    height: 100%;
+    border-radius: 6px;
+  }
+  .bar-base { background: #cbd5e1; }
+  .bar-trained { background: #475569; }
+  .bar-ours-soft { background: #60a5fa; }
+  .bar-ours { background: #2563eb; }
+  .val {
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    color: #334155;
+    font-variant-numeric: tabular-nums;
+  }
+  .row-ours .val {
+    color: #1d4ed8;
+  }
+  .panel-foot {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 10px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="header">
+    <h1>Benchmark Results Overview</h1>
+    <div class="legend">
+      <span><i class="dot" style="background:#cbd5e1"></i>Baselines (Training-Free)</span>
+      <span><i class="dot" style="background:#475569"></i>Trained 8B SOTA</span>
+      <span><i class="dot" style="background:#2563eb"></i>Ours (0.57B Training-Free)</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-num">+8.9 / +10.9</div>
+      <div class="kpi-label">nDCG@10 Gain Over Standard Hybrid RAG</div>
+      <div class="kpi-sub">22 datasets · 15/0 wins (BGE) &amp; 16/0 wins (GTE)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">19.2% → 99.2%</div>
+      <div class="kpi-label">End-to-End LLM Numeric Accuracy</div>
+      <div class="kpi-sub">ConTEB Insurance (120 Qs) · qwen3.8-27b</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">78.65 vs 77.39</div>
+      <div class="kpi-label">0.57B Training-Free Beats Trained 8B Model</div>
+      <div class="kpi-sub">TVR-Gate SQ4 mmap in 3.13–4.54 ms (2× VRAM)</div>
+    </div>
+  </div>
+
+  <div class="panels">
+    <!-- Left Panel: 22-dataset Group 3 -->
+    <div class="panel">
+      <div>
+        <div class="panel-title">A. Standard RAG Pipeline (22 Datasets)</div>
+        <div class="panel-sub">Mean nDCG@10 (%) across ConTEB, NitiBench, WangchanX, QASPER, CRAwLeR-DK</div>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="row-label">Dense Naive<span class="row-note">Baseline single-view</span></div>
+          <div class="track"><div class="bar bar-base" style="width: 56.7%;"></div></div>
+          <div class="val">56.7</div>
+        </div>
+        <div class="row row-ours">
+          <div class="row-label">TVR (Dense-only)<span class="row-note">No BM25 or Reranker</span></div>
+          <div class="track"><div class="bar bar-ours-soft" style="width: 68.1%;"></div></div>
+          <div class="val">68.1</div>
+        </div>
+        <div class="row">
+          <div class="row-label">STD (BM25 + CE)<span class="row-note">Production standard</span></div>
+          <div class="track"><div class="bar bar-base" style="width: 69.7%;"></div></div>
+          <div class="val">69.7</div>
+        </div>
+        <div class="row row-ours">
+          <div class="row-label">TVR-Light<span class="row-note">+0.3 ms overhead, 0 losses</span></div>
+          <div class="track"><div class="bar bar-ours-soft" style="width: 70.6%;"></div></div>
+          <div class="val">70.6</div>
+        </div>
+        <div class="row row-ours">
+          <div class="row-label">TVR-Rerank (BGE)<span class="row-note">15/0 wins vs STD · 17/17 chunking pass</span></div>
+          <div class="track"><div class="bar bar-ours" style="width: 78.7%;"></div></div>
+          <div class="val">78.7</div>
+        </div>
+      </div>
+      <div class="panel-foot">Confirmed with GTE reranker: <strong>+10.9 nDCG@10</strong> (16 wins / 0 significant losses).</div>
+    </div>
+
+    <!-- Right Panel: 6-set Group 7 -->
+    <div class="panel">
+      <div>
+        <div class="panel-title">B. 2025–2026 SOTA &amp; Pilot TVR-Gate (6 Datasets)</div>
+        <div class="panel-sub">ConTEB 5 (nDCG@10) + Thai NitiBench (MRR@10) · jina-v3 0.57B</div>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="row-label">Naive (0.57B)</div>
+          <div class="track"><div class="bar bar-base" style="width: 48.08%;"></div></div>
+          <div class="val">48.08</div>
+        </div>
+        <div class="row">
+          <div class="row-label">Frag-MultiRep (2026)</div>
+          <div class="track"><div class="bar bar-base" style="width: 53.60%;"></div></div>
+          <div class="val">53.60</div>
+        </div>
+        <div class="row">
+          <div class="row-label">BeyondFinal SQ4 (2026)</div>
+          <div class="track"><div class="bar bar-base" style="width: 56.36%;"></div></div>
+          <div class="val">56.36</div>
+        </div>
+        <div class="row row-ours">
+          <div class="row-label">TVR Core (0.57B)<span class="row-note">Stage-1 only, &lt;1 ms</span></div>
+          <div class="track"><div class="bar bar-ours-soft" style="width: 72.56%;"></div></div>
+          <div class="val">72.56</div>
+        </div>
+        <div class="row">
+          <div class="row-label">SitEmb-8B (LoRA)<span class="row-note">Trained 8B · 2.4h index</span></div>
+          <div class="track"><div class="bar bar-trained" style="width: 77.39%;"></div></div>
+          <div class="val">77.39</div>
+        </div>
+        <div class="row row-ours">
+          <div class="row-label">TVR-Gate K=50 (Pilot)<span class="row-note">Disk SQ4 mmap · 3.13–4.54 ms</span></div>
+          <div class="track"><div class="bar bar-ours" style="width: 78.11%;"></div></div>
+          <div class="val">78.11</div>
+        </div>
+        <div class="row row-ours">
+          <div class="row-label">TVR-Gate K=100 (Pilot)<span class="row-note">No Cross-Encoder · 2× VRAM</span></div>
+          <div class="track"><div class="bar bar-ours" style="width: 78.65%;"></div></div>
+          <div class="val">78.65</div>
+        </div>
+      </div>
+      <div class="panel-foot">Zero-Disk variant (<code>Online BF16 K=20</code>): <strong>77.52</strong> in 195–208 ms (0 disk bytes).</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

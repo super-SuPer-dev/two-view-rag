@@ -7,7 +7,7 @@
 - **`TVR-Rerank`** — โหมดเต็มใน Hybrid Pipeline (ใช้ Cross-Encoder 2 มุมมองแล้วรวมด้วย `z-sum`: `zsum(c, HL-Pool)`)
 - **`TVR-Gate`** — ส่วนต่อยอดนำร่อง (`Auto-Gate + Disk SQ4 mmap`) ที่ใช้สัญญาณจาก `TVR` คัดสลับ Token-level Rerank แทน Cross-Encoder
 
-![Two-View RAG Architecture](assets/architecture.svg)
+![Two-View RAG Architecture](assets/architecture.png)
 
 ---
 
@@ -61,7 +61,7 @@ for h in hits:
     print(h.doc_id, h.chunk_id, round(h.score, 3), h.text[:80])
 ```
 
-*(ใช้ `h.hl_text` เพื่อส่งบริบท `head + ±32 + chunk` ให้ Cross-Encoder หรือ LLM เหมือนใน Group 5 ที่ช่วยเพิ่มความถูกต้อง `insurance` จาก `19.2% → 99.2%`)*
+*(ใช้ `h.hl_text` เพื่อส่งบริบท `head + ±32 + chunk` ให้ Cross-Encoder หรือ LLM เหมือนใน Group 5 ที่ช่วยเพิ่มความถูกต้อง `insurance` จาก `19.2% → 99.2%`; ดูสเปกพารามิเตอร์ทั้งหมดได้ใน [`docs/API.md`](API.md))*
 
 ### Low-Level API (`TwoViewEncoder`, `TVR`, `TVR-Rerank`, `TVR-Gate`)
 
