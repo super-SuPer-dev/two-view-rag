@@ -1,0 +1,20 @@
+{
+ "mldr-conteb-eval": {
+  "naive": 79.8,
+  "N2": 69.57,
+  "z(n,N2)": 77.33,
+  "zmax_vs_naive_CI": [
+   -3.47,
+   -1.33
+  ]
+ },
+ "squad-conteb-eval": {
+  "naive": 62.51,
+  "N2": 67.91,
+  "z(n,N2)": 70.22,
+  "zmax_vs_naive_CI": [
+   6.79,
+   8.65
+  ]
+ }
+}

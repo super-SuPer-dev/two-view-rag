@@ -1,0 +1,6 @@
+{
+ "_source": "ตรวจคำตอบด้วยคน (Claude ตรวจเอง) เฉพาะคำถามที่คำตอบต่างกันระหว่างวิธี ตามรายการใน results/e2e_review.md [R26] — บันทึกครั้งเดียวจากการตรวจ 2026-11-26; ไม่มีสคริปต์คำนวณ (เป็นการตัดสินของผู้ตรวจ)",
+ "football": {"n_differ": 49, "n": 60, "naive": {"correct": 17, "wrong_confident": 11, "unknown": 21}, "N2": {"correct": 46, "wrong": 1, "unknown": 2}, "z-max": {"correct": 46}},
+ "covid-qa": {"n_differ": 45, "n": 60, "naive": {"correct": 27}, "N2": {"correct": 23}, "z-max": {"correct": 25}},
+ "niti": {"n_differ": 46, "n": 60, "naive": {"correct": 32}, "N2": {"correct": 27}, "z-max": {"correct": 30}, "all_wrong": 9, "all_correct": 22}
+}

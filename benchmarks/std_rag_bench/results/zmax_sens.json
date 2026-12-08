@@ -1,0 +1,80 @@
+{
+ "K200/pool100": {
+  "mean": 66.43,
+  "regret": [
+   2.14,
+   14.84
+  ],
+  "worst_vs_naive": -5.41
+ },
+ "K1000/pool30": {
+  "mean": 66.51,
+  "regret": [
+   2.06,
+   14.84
+  ],
+  "worst_vs_naive": -5.41
+ },
+ "K1000/pool100": {
+  "mean": 66.51,
+  "regret": [
+   2.06,
+   14.84
+  ],
+  "worst_vs_naive": -5.41
+ },
+ "K1000/pool300": {
+  "mean": 66.51,
+  "regret": [
+   2.06,
+   14.84
+  ],
+  "worst_vs_naive": -5.41
+ },
+ "Kall/pool100": {
+  "mean": 66.56,
+  "regret": [
+   2.02,
+   14.84
+  ],
+  "worst_vs_naive": -5.41
+ },
+ "Kall/poolall": {
+  "mean": 66.56,
+  "regret": [
+   2.02,
+   14.84
+  ],
+  "worst_vs_naive": -5.41
+ },
+ "naive": {
+  "mean": 59.45,
+  "regret": [
+   9.13,
+   37.85
+  ],
+  "worst_vs_naive": 0.0
+ },
+ "N2": {
+  "mean": 65.41,
+  "regret": [
+   3.17,
+   21.65
+  ],
+  "worst_vs_naive": -21.65
+ },
+ "crawler_J3": [
+  10.39,
+  21.1,
+  22.86,
+  19.48,
+  19.7
+ ],
+ "crawler_ME5": [
+  10.06,
+  22.54,
+  10.31,
+  10.59,
+  15.54
+ ]
+}

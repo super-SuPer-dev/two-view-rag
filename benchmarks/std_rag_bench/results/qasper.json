@@ -1,0 +1,109 @@
+{
+ "dataset": "qasper-test",
+ "n_questions": 1309,
+ "n_cross_section": 143,
+ "avg_paragraphs_per_paper": 47.6,
+ "avg_evidence_per_question": 1.72,
+ "rows": [
+  {
+   "method": "BM25",
+   "Hit@1": 0.2345,
+   "Hit@3": 0.4492,
+   "Hit@5": 0.5783,
+   "Recall@1": 0.1833,
+   "Recall@3": 0.371,
+   "Recall@5": 0.4855,
+   "All@1": 0.1536,
+   "All@3": 0.3209,
+   "All@5": 0.4232,
+   "MRR@10": 0.3768,
+   "Recall@5_CI": [
+    0.4583,
+    0.511
+   ],
+   "cross_Recall@5": 0.2939,
+   "cross_All@5": 0.0909,
+   "single_Recall@5": 0.509
+  },
+  {
+   "method": "MiniLM-L6",
+   "Hit@1": 0.2406,
+   "Hit@3": 0.4637,
+   "Hit@5": 0.5867,
+   "Recall@1": 0.1837,
+   "Recall@3": 0.3785,
+   "Recall@5": 0.4876,
+   "All@1": 0.1513,
+   "All@3": 0.3216,
+   "All@5": 0.4163,
+   "MRR@10": 0.3859,
+   "Recall@5_CI": [
+    0.4629,
+    0.5132
+   ],
+   "cross_Recall@5": 0.3305,
+   "cross_All@5": 0.0769,
+   "single_Recall@5": 0.5069
+  },
+  {
+   "method": "BGE-M3",
+   "Hit@1": 0.3132,
+   "Hit@3": 0.5554,
+   "Hit@5": 0.6967,
+   "Recall@1": 0.2513,
+   "Recall@3": 0.467,
+   "Recall@5": 0.6025,
+   "All@1": 0.2139,
+   "All@3": 0.4095,
+   "All@5": 0.5332,
+   "MRR@10": 0.4707,
+   "Recall@5_CI": [
+    0.5767,
+    0.6281
+   ],
+   "cross_Recall@5": 0.3946,
+   "cross_All@5": 0.1678,
+   "single_Recall@5": 0.628
+  },
+  {
+   "method": "Hybrid (BM25+BGE-M3, RRF)",
+   "Hit@1": 0.3033,
+   "Hit@3": 0.5386,
+   "Hit@5": 0.6639,
+   "Recall@1": 0.2443,
+   "Recall@3": 0.4561,
+   "Recall@5": 0.5735,
+   "All@1": 0.2093,
+   "All@3": 0.4011,
+   "All@5": 0.5103,
+   "MRR@10": 0.4557,
+   "Recall@5_CI": [
+    0.5472,
+    0.5987
+   ],
+   "cross_Recall@5": 0.3557,
+   "cross_All@5": 0.1538,
+   "single_Recall@5": 0.6002
+  },
+  {
+   "method": "Random",
+   "Hit@1": 0.0458,
+   "Hit@3": 0.1283,
+   "Hit@5": 0.2017,
+   "Recall@1": 0.029,
+   "Recall@3": 0.0816,
+   "Recall@5": 0.134,
+   "All@1": 0.0222,
+   "All@3": 0.0611,
+   "All@5": 0.0963,
+   "MRR@10": 0.119,
+   "Recall@5_CI": [
+    0.1182,
+    0.1518
+   ],
+   "cross_Recall@5": 0.1471,
+   "cross_All@5": 0.0,
+   "single_Recall@5": 0.1324
+  }
+ ]
+}

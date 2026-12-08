@@ -1,0 +1,12 @@
+{
+ "football": {
+  "InSeNT-naive": 12.7,
+  "InSeNT-late": 25.27,
+  "z-max": 12.7
+ },
+ "insurance": {
+  "InSeNT-naive": 8.48,
+  "InSeNT-late": 44.73,
+  "z-max": 38.76
+ }
+}

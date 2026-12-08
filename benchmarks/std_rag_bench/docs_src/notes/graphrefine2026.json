@@ -1,0 +1,92 @@
+{
+  "_seeded": true,
+  "problem": "ในระบบ RAG ทั่วไป แต่ละ chunk ถูก encode และจับคู่กับ query แยกกันอย่างอิสระ ทำให้เนื้อหาที่ต่อเนื่องกันถูกตัดขาดและความเชื่อมโยงของบริบทข้ามขอบ chunk (contextual dependencies across chunk boundaries) อ่อนลง ส่งผลให้พลาด evidence ที่ต้องอาศัยบริบทข้างเคียงหรือเชื่อมโยงภายในคลัง",
+  "problem_nf": false,
+  "method": "เสนอกรอบงาน Graph-Based Embedding Refinement แบบ post-processing หลัง encode แล้ว (ไม่ train เพิ่ม และไม่ re-encode เอกสารต้นฉบับ) ก่อนนำเข้า vector index:\n1) สร้าง passage graph ที่มีขอบ 3 ประเภท: (ก) Sequential continuity (ความต่อเนื่องตามลำดับ chunk เป็นแกนหลัก), (ข) Semantic similarity (ความคล้ายทางความหมายแบบ nonlocal), และ (ค) Entity overlap (entity ร่วมเป็นความสัมพันธ์เชิงข้อเท็จจริงเสริม)\n2) ทำ Fixed propagation และ Residual fusion เพื่อเติมบริบทให้เวกเตอร์ของแต่ละ chunk โดยยังคง geometry เดิมของ embedding space\n3) เมื่อ index แล้ว สามารถค้นหาด้วย query encoder และ vector search แบบเดิมได้ทันทีโดยไม่ต้องแก้ interface หรือวิ่งไล่กราฟตอนค้นหา (no query-time graph traversal)",
+  "method_nf": false,
+  "chunking_methods": [
+    "Late Chunking + Boundary / Graph Refinement"
+  ],
+  "chunking_methods_nf": false,
+  "chunk_config": "",
+  "chunk_config_nf": true,
+  "retrieval_mechanisms": [
+    "Graph-based Embedding Refinement",
+    "Dense Bi-Encoder (Cosine / Dot)",
+    "Post-hoc Pooling / Weighting / Whitening"
+  ],
+  "retrieval_mechanisms_nf": false,
+  "domains": [
+    "English (EN)",
+    "Wikipedia / General QA"
+  ],
+  "domains_nf": false,
+  "datasets": [
+    {
+      "name": "Natural Questions (NQ)",
+      "url": "https://ai.google.com/research/NaturalQuestions"
+    },
+    {
+      "name": "TriviaQA",
+      "url": "https://nlp.cs.washington.edu/triviaqa/"
+    }
+  ],
+  "datasets_nf": false,
+  "models": [
+    {
+      "name": "BGE-M3",
+      "url": "https://huggingface.co/BAAI/bge-m3"
+    }
+  ],
+  "models_nf": false,
+  "baselines": [
+    "BGE-M3"
+  ],
+  "baselines_nf": false,
+  "metrics": [
+    "Recall@5",
+    "Hit@5"
+  ],
+  "metrics_nf": false,
+  "need_train": "ไม่ train (Training-free)",
+  "need_train_nf": false,
+  "need_llm": "ไม่ใช้ LLM",
+  "need_llm_nf": false,
+  "cost_hw": "",
+  "cost_hw_nf": true,
+  "results_tables": [
+    {
+      "title": "สรุปผลจาก Abstract — Natural Questions & TriviaQA (controlled retrieval pools)",
+      "analysis": "หมายเหตุ: ยังไม่มีไฟล์ PDF ฉบับเต็ม (IEEE Xplore paywalled) จึงมีเฉพาะข้อสรุปเชิงคุณภาพจาก abstract — กราฟ embedding refinement เพิ่ม Recall@5 และ Hit@5 เหนือ BGE-M3 เดิมทั้งสองชุด และ ablation บน TriviaQA พบว่าขอบแบบ Sequential continuity (ความต่อเนื่องตามลำดับ) เป็นตัวหลักที่ทำให้ coverage ดีขึ้น ไม่ใช่ semantic/entity edges",
+      "rows": [
+        {
+          "exp": "Corpus-level retrieval pool",
+          "dataset": "Natural Questions (NQ)",
+          "model": "BGE-M3",
+          "metric": "Recall@5, Hit@5",
+          "baseline": "Unrefined BGE-M3",
+          "proposed": "Graph-Refined BGE-M3",
+          "delta": "+ ดีขึ้นกว่า unrefined (ไม่ระบุตัวเลขใน abstract)"
+        },
+        {
+          "exp": "Corpus-level & Edge Ablation",
+          "dataset": "TriviaQA",
+          "model": "BGE-M3",
+          "metric": "Recall@5, Hit@5",
+          "baseline": "Unrefined BGE-M3",
+          "proposed": "Graph-Refined (Seq backbone)",
+          "delta": "+ ดีขึ้น; Sequential continuity ให้ผลเพิ่มหลัก"
+        }
+      ]
+    }
+  ],
+  "results": "⚠️ ยังไม่มีตัวเลขรายตาราง/สเปก/ค่าพารามิเตอร์กราฟ เนื่องจาก IEEE Xplore (EIECT 2026) ต้องใช้สิทธิ์เข้าถึงฉบับเต็ม",
+  "results_nf": false,
+  "limitations": "• ไม่มี PDF ฉบับเต็มใน workspace (IEEE Xplore doi:10.1109/eiect71327.2026.11771757 paywalled) จึงยังไม่เห็นค่าตัวเลขจริง, ขนาด chunk, น้ำหนักกราฟ/residual, ต้นทุนเวลา หรือโค้ด\n• ทดสอบบน retrieval pool ที่ควบคุมจาก Natural Questions และ TriviaQA (เน้นการค้นทั้งคลัง) ยังไม่มีหลักฐานว่าผลช่วยยังคงอยู่เมื่อวัดแยก chunk ภายในเอกสารเดียวกัน",
+  "limitations_nf": false,
+  "code_url": "",
+  "code_url_nf": true,
+  "relevance": "⭐ น่าสนใจ — ต่อยอดได้",
+  "free_note": "สำคัญกับงานเราในแง่เปรียบเทียบแนวคิด post-encoding:\n- ในโปรเจกต์เรา (R6–R7) พบว่าการผสม/ปรับ embedding หลัง encode (เช่น neighbour smoothing แบบคงที่) ไม่ช่วยในงานค้นระดับ chunk ภายในเอกสาร แต่ paper นี้รายงานว่าช่วยเพิ่ม Recall@5 และ Hit@5 บนคลัง NQ / TriviaQA ซึ่งวัดการค้นทั้งคลัง\n- น่าสังเกตว่าแม้มีกราฟ 3 แบบ (sequential + semantic + entity) แต่ ablation ของผู้เขียนเองก็ชี้ว่า sequential continuity (ลำดับต่อเนื่อง) คือปัจจัยหลัก — สอดคล้องกับความสำคัญของบริบทข้างเคียง",
+  "updated_at": "จาก abstract & metadata เท่านั้น (IEEE Xplore EIECT 2026 paywalled — ไม่มี PDF)"
+}

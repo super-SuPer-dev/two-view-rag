@@ -1,0 +1,186 @@
+{
+  "_seeded": true,
+  "problem": "Dense retrieval เข้ารหัสเอกสารทั้งฉบับเป็นเวกเตอร์เดียว (single-vector interface) แล้วจัดอันดับด้วย query–document similarity แต่บนเอกสารยาว (แม้ใช้ encoder ที่รองรับ 4k–32k tokens แล้ว) เมื่อหลักฐานสำคัญที่ตอบคำถามได้อยู่เพียงไม่กี่ประโยคท่ามกลางข้อความไม่เกี่ยวข้องนับพัน token การ encode ทั้งเอกสารในครั้งเดียวจะบีบอัดหลักฐานเฉพาะส่วนปะปนกับบริบทที่ไม่เกี่ยวข้องก่อนจะเทียบกับ query เสียอีก ผู้เขียนเรียกความล้มเหลวนี้ว่า document-side early compression ซึ่งทำให้เวกเตอร์ระดับเอกสารอยู่ห่างจาก query แม้เอกสารนั้นมีคำตอบอยู่จริง ขณะที่วิธีแก้อื่นอย่าง passage retrieval หรือ ColBERT (late interaction) ต้องเปลี่ยนหน่วยการค้นหรือกลไกให้คะแนน ส่วนการวัดความเสื่อมตามความยาวเอกสารเพียงอย่างเดียวแยกไม่ออกว่าเกิดจากการบีบอัดฝั่งเอกสารมากน้อยแค่ไหน",
+  "problem_nf": false,
+  "method": "เสนอ 2 ส่วนหลักโดยไม่เปลี่ยน query encoder และคง retrieval interface แบบ 1 query : 1 document vector:\n1) กรอบวินิจฉัยการเจือจางหลักฐาน (Section 2.2): แบ่งเอกสาร gold เป็น M chunks แล้วเทียบ query–chunk similarity a_j (โดย m = max_j a_j คือหลักฐานระดับ chunk ที่แรงสุด และ ā คือค่าเฉลี่ย)\n   • Evidence Concentration (EC) = (m - ā) / (|m| + ε) วัดว่าความเกี่ยวข้องกระจุกตัวในไม่กี่ chunk (EC สูง) หรือกระจายทั่วเอกสาร\n   • Evidence Dilution Index (EDI) = (m - s_E) / (m - ā + ε) โดย s_E = sim(q, d_E) วัดว่าเวกเตอร์ระดับเอกสารต่ำกว่าหลักฐาน chunk ที่ดีที่สุดมากเพียงใด (คัดกรองตัวอย่างที่ m - ā < 0.01 เพื่อเสถียรภาพ)\n2) DICE (Document Inference via Chunk Evidence — Training-free, Section 3.1): ชะลอการบีบอัด (delay compression) ฝั่งเอกสาร 3 ขั้นตอน:\n   • Chunking: แบ่ง token sequence ของเอกสารเป็น chunks ขนาด k (ค่าเริ่มต้น k = 1024, overlap o = 0)\n   • Local Position Encoding: encode แต่ละ chunk แยกอิสระด้วยโมเดลแช่แข็ง f(x^(j), p^(j)) โดยรีเซ็ตดัชนีตำแหน่ง p^(j) เริ่มจาก 0 ภายในแต่ละ chunk\n   • Query-Independent Aggregation: รวมเวกเตอร์ chunk เป็นเวกเตอร์เอกสารเดียว d_DICE = g(h_1, ..., h_m) ก่อนเห็น query ค่าเริ่มต้นคือ mean pooling (g_mean) และทดสอบเปรียบเทียบกับ max pooling (g_max) และ top-k pooling ตาม L2 norm ||h_j||_2 (g_topk)",
+  "method_nf": false,
+  "chunking_methods": [
+    "Fixed-size / Token-based",
+    "Sliding Window (with Overlap)",
+    "Document-level / No Chunking (Long-Context)",
+    "Late Chunking (Mean Pooling)"
+  ],
+  "chunking_methods_nf": false,
+  "chunk_config": "ค่าเริ่มต้น (Table 1, 3, 5, 6, 9): Fixed 1024 tokens, overlap o = 0, local position reset (เริ่มที่ 0), mean pooling, bfloat16, cosine similarity · Dream ablation (Table 2, 7): k ∈ {128, 256, 512, 1024} (o = 0), agg ∈ {mean, max, topk} · Mistral sweep (Table 5): k ∈ {128, 256, 512, 1024} (o = 0, mean) · Overlap ablation บน LongEmbed (Sec 4.4): k = 1024, o ∈ {0, 256, 512} · FollowIR (Table 4): k = 256 (o ∈ {0, 32, 128}) และ k = 512 (o = 0) · AbsPos probe (Table 9): k = 1024 ใช้ absolute offset เทียบ local reset",
+  "chunk_config_nf": false,
+  "retrieval_mechanisms": [
+    "Dense Bi-Encoder (Cosine / Dot)",
+    "Post-hoc Pooling / Weighting / Whitening"
+  ],
+  "retrieval_mechanisms_nf": false,
+  "domains": [
+    "English (EN)",
+    "Wikipedia / General QA",
+    "Long Narrative / Books",
+    "News / Web"
+  ],
+  "domains_nf": false,
+  "datasets": [
+    {
+      "name": "LongEmbed",
+      "url": "https://huggingface.co/datasets/dwzhu/LongEmbed"
+    },
+    {
+      "name": "FollowIR (News21, Core17, Robust04)",
+      "url": "https://github.com/orionw/FollowIR"
+    }
+  ],
+  "datasets_nf": false,
+  "models": [
+    {
+      "name": "Dream 7B Diffusion Embedder (Zhang et al., 2025)",
+      "url": "https://github.com/siyue-zhang/diffusion_embedder"
+    },
+    {
+      "name": "Llama3 8B (LLM2Vec / Zhang et al., 2025)",
+      "url": "https://github.com/McGill-NLP/llm2vec"
+    },
+    {
+      "name": "Mistral 7B (LLM2Vec / Zhang et al., 2025)",
+      "url": "https://github.com/McGill-NLP/llm2vec"
+    },
+    {
+      "name": "Qwen2.5 7B (LLM2Vec / Zhang et al., 2025)",
+      "url": "https://github.com/McGill-NLP/llm2vec"
+    }
+  ],
+  "models_nf": false,
+  "baselines": [
+    "Document-level Single-Vector (SINGLE)",
+    "Fixed-size + Overlap",
+    "DICE-max / DICE-topk (Query-Independent Aggregation)",
+    "Late Chunking (Original / Jina)"
+  ],
+  "baselines_nf": false,
+  "metrics": [
+    "nDCG@10",
+    "Hit@1",
+    "Hit@5",
+    "nDCG@5",
+    "MAP",
+    "Cosine Similarity",
+    "Evidence Dilution Index (EDI)",
+    "Evidence Concentration (EC)",
+    "Dilution-Better Rate (DBR)",
+    "p-MRR"
+  ],
+  "metrics_nf": false,
+  "need_train": "ไม่ train (Training-free)",
+  "need_train_nf": false,
+  "need_llm": "ไม่ใช้ LLM",
+  "need_llm_nf": false,
+  "cost_hw": "ใช้ NVIDIA A6000 GPU 1 ตัวต่อการรัน (จับคู่เงื่อนไข SINGLE และ DICE เหมือนกัน) · Runtime ฝั่งเอกสารเพิ่มขึ้นราว 2.9×–3.6× (Dream 2.9×, Llama3 3.3×, Qwen 3.3×, Mistral 3.6×) · รัน LongEmbed ทั้งชุดบน Dream ใช้เวลา 43 นาทีเมื่อ o = 0 และเพิ่มเป็น 80 นาทีเมื่อใส่ overlap o = 512",
+  "cost_hw_nf": false,
+  "results_tables": [
+    {
+      "title": "Table 1 — ผลหลักบน LongEmbed ข้าม 4 Backbones (DICE chunk 1024, mean pooling)",
+      "analysis": "DICE ชนะ SINGLE ทั้ง 4 สถาปัตยกรรม (ทั้ง diffusion และ autoregressive) โดยเฉลี่ย 8 metric เพิ่ม +15.27 ถึง +18.50 จุด และพุ่งสูงสุดบนชุดสังเคราะห์ยาวเกิน 4k (Dream: Passkey >4k +60.00, Needle >4k +50.67) มีเพียง QMSum บน Llama3 ที่ลดลงเล็กน้อย (-1.64)",
+      "rows": [
+        {"exp": "Avg (8 metrics)", "dataset": "LongEmbed", "model": "Llama3 8B", "metric": "Avg Score", "baseline": "34.64", "proposed": "50.56", "delta": "+15.92"},
+        {"exp": "Passkey >4k / Needle >4k", "dataset": "LongEmbed (Synthetic >4k)", "model": "Llama3 8B", "metric": "Hit@1 [%]", "baseline": "3.33 / 7.33", "proposed": "35.33 / 25.33", "delta": "+32.00 / +18.00"},
+        {"exp": "Real tasks (NQA / QMS / SFD / WQA)", "dataset": "LongEmbed (Real)", "model": "Llama3 8B", "metric": "nDCG@10 [%]", "baseline": "18.06 / 29.24 / 77.45 / 40.08", "proposed": "45.64 / 27.59 / 93.00 / 61.16", "delta": "+27.58 / -1.64 / +15.55 / +21.08"},
+        {"exp": "Avg (8 metrics)", "dataset": "LongEmbed", "model": "Qwen2.5 7B", "metric": "Avg Score", "baseline": "43.80", "proposed": "59.06", "delta": "+15.27"},
+        {"exp": "Passkey >4k / Needle >4k", "dataset": "LongEmbed (Synthetic >4k)", "model": "Qwen2.5 7B", "metric": "Hit@1 [%]", "baseline": "8.67 / 9.33", "proposed": "66.67 / 20.00", "delta": "+58.00 / +10.67"},
+        {"exp": "Real tasks (NQA / QMS / SFD / WQA)", "dataset": "LongEmbed (Real)", "model": "Qwen2.5 7B", "metric": "nDCG@10 [%]", "baseline": "19.51 / 35.82 / 87.89 / 51.95", "proposed": "35.25 / 42.06 / 91.83 / 61.51", "delta": "+15.75 / +6.24 / +3.94 / +9.56"},
+        {"exp": "Avg (8 metrics)", "dataset": "LongEmbed", "model": "Mistral 7B", "metric": "Avg Score", "baseline": "57.24", "proposed": "74.38", "delta": "+17.14"},
+        {"exp": "Passkey >4k / Needle >4k", "dataset": "LongEmbed (Synthetic >4k)", "model": "Mistral 7B", "metric": "Hit@1 [%]", "baseline": "30.00 / 18.00", "proposed": "86.00 / 58.67", "delta": "+56.00 / +40.67"},
+        {"exp": "Real tasks (NQA / QMS / SFD / WQA)", "dataset": "LongEmbed (Real)", "model": "Mistral 7B", "metric": "nDCG@10 [%]", "baseline": "33.10 / 43.50 / 92.64 / 61.08", "proposed": "55.73 / 50.79 / 96.48 / 71.38", "delta": "+22.63 / +7.29 / +3.84 / +10.31"},
+        {"exp": "Avg (8 metrics)", "dataset": "LongEmbed", "model": "Dream 7B", "metric": "Avg Score", "baseline": "63.41", "proposed": "81.92", "delta": "+18.50"},
+        {"exp": "Passkey >4k / Needle >4k", "dataset": "LongEmbed (Synthetic >4k)", "model": "Dream 7B", "metric": "Hit@1 [%]", "baseline": "30.00 / 23.33", "proposed": "90.00 / 74.00", "delta": "+60.00 / +50.67"},
+        {"exp": "Real tasks (NQA / QMS / SFD / WQA)", "dataset": "LongEmbed (Real)", "model": "Dream 7B", "metric": "nDCG@10 [%]", "baseline": "43.63 / 43.93 / 97.77 / 79.43", "proposed": "65.01 / 50.54 / 98.53 / 86.04", "delta": "+21.39 / +6.61 / +0.76 / +6.61"}
+      ]
+    },
+    {
+      "title": "Table 2 & Fig 3–4 — Ablation ขนาด Chunk (128–1024) และวิธี Aggregate บน Dream",
+      "analysis": "ขนาด chunk เป็นปัจจัยชี้ขาด: 128 tokens ต่ำกว่า SINGLE (61.21 vs 63.41) ก่อนจะเพิ่มขึ้นต่อเนื่องจาก 256 จนสูงสุดที่ 1024 (81.92) ส่วนการรวมที่ซับซ้อนกว่าไม่ดีกว่า: max pooling ได้ Passkey >4k เต็ม 100.0 แต่พังบนงานจริง (NQA 65.01→26.65, WQA 86.04→43.53) และ norm top-k แย่กว่า SINGLE (56.65) ด้านความยาวใน Fig 3 ที่ 32k SINGLE ตกเหลือ 0.08 ขณะที่ DICE-512/1024 ยังเกิน 0.64 และการใส่ overlap (Sec 4.4) o=256/512 ได้ Avg 70.79/80.78 ต่ำกว่า o=0 (81.92)",
+      "rows": [
+        {"exp": "Chunk 128 + mean vs SINGLE", "dataset": "LongEmbed (8 metrics)", "model": "Dream 7B", "metric": "Avg / Pk>4k / Nd>4k", "baseline": "63.41 / 30.00 / 23.33", "proposed": "61.21 / 33.33 / 56.00", "delta": "-2.20 / +3.33 / +32.67"},
+        {"exp": "Chunk 256 + mean vs SINGLE", "dataset": "LongEmbed (8 metrics)", "model": "Dream 7B", "metric": "Avg / Pk>4k / Nd>4k", "baseline": "63.41 / 30.00 / 23.33", "proposed": "69.83 / 34.00 / 74.67", "delta": "+6.42 / +4.00 / +51.34"},
+        {"exp": "Chunk 512 + mean vs SINGLE", "dataset": "LongEmbed (8 metrics)", "model": "Dream 7B", "metric": "Avg / Pk>4k / Nd>4k", "baseline": "63.41 / 30.00 / 23.33", "proposed": "76.30 / 66.67 / 74.00", "delta": "+12.89 / +36.67 / +50.67"},
+        {"exp": "Chunk 1024 + mean vs SINGLE (Best)", "dataset": "LongEmbed (8 metrics)", "model": "Dream 7B", "metric": "Avg / Pk>4k / Nd>4k", "baseline": "63.41 / 30.00 / 23.33", "proposed": "81.92 / 90.00 / 74.00", "delta": "+18.51 / +60.00 / +50.67"},
+        {"exp": "Chunk 1024 + max vs mean", "dataset": "LongEmbed (Real NQA/QMS/SFD/WQA)", "model": "Dream 7B", "metric": "Avg / NQA / WQA", "baseline": "81.92 / 65.01 / 86.04 (mean)", "proposed": "64.63 / 26.65 / 43.53 (max)", "delta": "-17.29 / -38.36 / -42.51 (Pk>4k=100.0)"},
+        {"exp": "Chunk 1024 + topk (norm) vs mean", "dataset": "LongEmbed (8 metrics)", "model": "Dream 7B", "metric": "Avg / Pk>4k / Nd>4k", "baseline": "81.92 / 90.00 / 74.00 (mean)", "proposed": "56.65 / 9.33 / 18.00 (topk)", "delta": "-25.27 / -80.67 / -56.00"},
+        {"exp": "Overlap o=256 / o=512 vs o=0 (Sec 4.4)", "dataset": "LongEmbed (chunk 1024)", "model": "Dream 7B", "metric": "Avg Score", "baseline": "81.92 (o=0, 43 min)", "proposed": "70.79 (o=256) / 80.78 (o=512, 80 min)", "delta": "-11.13 / -1.14"}
+      ]
+    },
+    {
+      "title": "Figure 5 — Quality-Cost Trade-off (Hard-Slice Hit@1 vs Runtime)",
+      "analysis": "DICE เพิ่มคุณภาพเฉลี่ยบนชุดยาวสุด (mean ของ Passkey >4k และ Needle >4k Hit@1) ได้ +25.0 ถึง +55.3 จุด โดยแลกกับเวลา encode ฝั่งเอกสารเพิ่มขึ้นราว 2.9×–3.6×",
+      "rows": [
+        {"exp": "Hard-slice Mean Hit@1 & Runtime", "dataset": "LongEmbed (>4k synthetic)", "model": "Dream 7B", "metric": "Hit@1 [%] / Runtime", "baseline": "SINGLE", "proposed": "DICE-1024", "delta": "+55.3 pts / 2.9× runtime"},
+        {"exp": "Hard-slice Mean Hit@1 & Runtime", "dataset": "LongEmbed (>4k synthetic)", "model": "Mistral 7B", "metric": "Hit@1 [%] / Runtime", "baseline": "SINGLE", "proposed": "DICE-1024", "delta": "+48.3 pts / 3.6× runtime"},
+        {"exp": "Hard-slice Mean Hit@1 & Runtime", "dataset": "LongEmbed (>4k synthetic)", "model": "Llama3 8B", "metric": "Hit@1 [%] / Runtime", "baseline": "SINGLE", "proposed": "DICE-1024", "delta": "+25.0 pts / 3.3× runtime"},
+        {"exp": "Hard-slice Mean Hit@1 & Runtime", "dataset": "LongEmbed (>4k synthetic)", "model": "Qwen2.5 7B", "metric": "Hit@1 [%] / Runtime", "baseline": "SINGLE", "proposed": "DICE-1024", "delta": "+34.3 pts / 3.3× runtime"}
+      ]
+    },
+    {
+      "title": "Table 3 & Fig 6 — การพิสูจน์กลไกด้วย EDI บน Dream (12,779 ตัวอย่าง, m - ā ≥ 0.01)",
+      "analysis": "DICE ลดค่ามัธยฐาน EDI จาก 0.055 เหลือ -0.709 และชนะ SINGLE ใน 92.8% ของตัวอย่างทั้งหมด (DBR) ยืนยันว่าลดการเจือจางหลักฐานได้จริง โดยเฉพาะ NQA/QMS/SFD (DBR >92%) เมื่อแบ่งตามระดับความกระจุกของหลักฐาน (EC terciles ใน Fig 6) ยิ่ง EC สูง SINGLE ยิ่งเจือจางหนัก (EDI ขึ้นเป็นบวก) แต่ DICE กด EDI ให้ต่ำกว่าได้ทุกช่วงและช่องว่างสัมพัทธ์กว้างสุดในกลุ่ม Low-EC (หมายเหตุ: ค่าตัวเลขในกราฟ Fig 6 ต่างจากในเนื้อความเล็กน้อยราว 0.02–0.04)",
+      "rows": [
+        {"exp": "Overall (12,779 samples)", "dataset": "LongEmbed robust subset", "model": "Dream 7B", "metric": "Median EDI ↓ / DBR ↑", "baseline": "0.055", "proposed": "-0.709", "delta": "-0.764 (DBR 92.8%)"},
+        {"exp": "NarrativeQA (NQA)", "dataset": "LongEmbed robust subset", "model": "Dream 7B", "metric": "Median EDI ↓ / DBR ↑", "baseline": "0.046", "proposed": "-0.737", "delta": "-0.783 (DBR 95.7%)"},
+        {"exp": "QMSum (QMS)", "dataset": "LongEmbed robust subset", "model": "Dream 7B", "metric": "Median EDI ↓ / DBR ↑", "baseline": "-0.131", "proposed": "-1.020", "delta": "-0.889 (DBR 94.7%)"},
+        {"exp": "SummScreenFD (SFD)", "dataset": "LongEmbed robust subset", "model": "Dream 7B", "metric": "Median EDI ↓ / DBR ↑", "baseline": "-0.009", "proposed": "-0.693", "delta": "-0.684 (DBR 92.7%)"},
+        {"exp": "WikiMQA (WQA)", "dataset": "LongEmbed robust subset", "model": "Dream 7B", "metric": "Median EDI ↓ / DBR ↑", "baseline": "0.286", "proposed": "0.205", "delta": "-0.081 (DBR 61.0%)"},
+        {"exp": "EC Terciles: Low (≤0.085) / Mid / High (>0.126)", "dataset": "LongEmbed (~4,260 ea)", "model": "Dream 7B", "metric": "Median EDI ↓", "baseline": "-0.44 / -0.01 / 0.37 (Fig 6)", "proposed": "-1.58 / -0.87 / -0.14 (Fig 6)", "delta": "ในเนื้อความ p.7 ระบุ -0.48→-1.61 / -0.04→-0.91 / 0.35→-0.16"}
+      ]
+    },
+    {
+      "title": "Table 4 — ทดสอบการโอนย้ายบน FollowIR (Dream)",
+      "analysis": "DICE ยังช่วยให้คะแนนบน FollowIR สูงกว่า SINGLE ทุกชุดข้อมูล แม้ไม่ใช่ชุด benchmark เอกสารยาวโดยเฉพาะ แต่ค่า chunk และ overlap ที่ดีที่สุดขึ้นกับงาน (News21 ชอบ 256+ov32 ส่วน Core17 และ Robust04 ชอบ 256+ov128 ขณะที่ 512 แพ้ SINGLE บน News21)",
+      "rows": [
+        {"exp": "DICE-256 vs SINGLE", "dataset": "FollowIR (News21 / Core17 / Robust04)", "model": "Dream 7B", "metric": "nDCG@5 / MAP@1000 / MAP@1000", "baseline": "36.66 / 24.87 / 25.81", "proposed": "39.03 / 29.02 / 29.18", "delta": "+2.37 / +4.15 / +3.37"},
+        {"exp": "DICE-256+ov32 vs SINGLE", "dataset": "FollowIR (News21 / Core17 / Robust04)", "model": "Dream 7B", "metric": "nDCG@5 / MAP@1000 / MAP@1000", "baseline": "36.66 / 24.87 / 25.81", "proposed": "42.25 / 29.61 / 29.79", "delta": "+5.59 (Best News21) / +4.74 / +3.98"},
+        {"exp": "DICE-256+ov128 vs SINGLE", "dataset": "FollowIR (News21 / Core17 / Robust04)", "model": "Dream 7B", "metric": "nDCG@5 / MAP@1000 / MAP@1000", "baseline": "36.66 / 24.87 / 25.81", "proposed": "38.80 / 31.14 / 30.27", "delta": "+2.14 / +6.27 (Best Core) / +4.46 (Best Robust)"},
+        {"exp": "DICE-512 vs SINGLE", "dataset": "FollowIR (News21 / Core17 / Robust04)", "model": "Dream 7B", "metric": "nDCG@5 / MAP@1000 / MAP@1000", "baseline": "36.66 / 24.87 / 25.81", "proposed": "35.42 / 25.74 / 27.93", "delta": "-1.24 / +0.87 / +2.12"}
+      ]
+    },
+    {
+      "title": "Appendix A (Table 5, Table 6 & Fig 7) — ยืนยันผล Chunk Sweep และ EDI บน Mistral + ตัวอย่าง QMSum",
+      "analysis": "แนวโน้มทั้งขนาด chunk (128 ต่ำกว่า SINGLE ที่ 52.77 vs 57.24 แล้วไต่ขึ้นถึง 74.38 ที่ 1024) และการลด EDI (0.404 → -0.361, DBR 91.8%) เกิดซ้ำในสถาปัตยกรรม autoregressive (Mistral 7B) เช่นเดียวกับ Dream และตัวอย่าง QMSum (Fig 7) แสดงการกู้อันดับเอกสารคำตอบจาก 128 → 1",
+      "rows": [
+        {"exp": "Chunk sweep: 128 / 256 / 512 / 1024", "dataset": "LongEmbed (8 metrics)", "model": "Mistral 7B", "metric": "Avg Score", "baseline": "57.24 (SINGLE)", "proposed": "52.77 / 58.66 / 65.65 / 74.38", "delta": "-4.47 / +1.42 / +8.41 / +17.14"},
+        {"exp": "Mistral EDI Overall", "dataset": "LongEmbed robust subset", "model": "Mistral 7B", "metric": "Median EDI ↓ / DBR ↑", "baseline": "0.404", "proposed": "-0.361", "delta": "-0.765 (DBR 91.8%)"},
+        {"exp": "Mistral EDI (NQA / QMS / SFD / WQA)", "dataset": "LongEmbed robust subset", "model": "Mistral 7B", "metric": "Median EDI ↓ (DBR)", "baseline": "0.415 / 0.311 / 0.478 / 0.489", "proposed": "-0.407 / -0.394 / -0.228 / 0.076", "delta": "DBR: 94.6% / 93.1% / 92.2% / 87.7%"},
+        {"exp": "Fig 7: QMSum Case Study", "dataset": "QMSum", "model": "Dream 7B", "metric": "Gold Doc Rank ↓", "baseline": "128 (SINGLE)", "proposed": "1 (DICE-1024)", "delta": "+127 ranks"}
+      ]
+    },
+    {
+      "title": "Appendix B (Table 7 & Fig 8–10) — Top-k Retrieval (Hit@1..10) บนชุด Synthetic >4k",
+      "analysis": "ความได้เปรียบของ DICE ไม่ได้เกิดเฉพาะ Hit@1 แต่คงอยู่ต่อเนื่องตั้งแต่ Hit@2 ถึง Hit@10 (DICE-1024 ได้ Passkey >4k Hit@2 เต็ม 100.00 และ Needle >4k Hit@10 = 98.67 เทียบ SINGLE ที่หยุดอยู่ 30.00 และ 26.67)",
+      "rows": [
+        {"exp": "Passkey >4k (Hit@1 / @2 / @5 / @10)", "dataset": "LongEmbed (>4k)", "model": "Dream 7B", "metric": "Hit@k [%]", "baseline": "30.00 / 30.00 / 30.00 / 30.00 (SINGLE)", "proposed": "90.00 / 100.00 / 100.00 / 100.00 (DICE-1024)", "delta": "+60.00 / +70.00 / +70.00 / +70.00"},
+        {"exp": "Needle >4k (Hit@1 / @2 / @5 / @10)", "dataset": "LongEmbed (>4k)", "model": "Dream 7B", "metric": "Hit@k [%]", "baseline": "23.33 / 25.33 / 26.00 / 26.67 (SINGLE)", "proposed": "74.00 / 88.00 / 94.00 / 98.67 (DICE-1024)", "delta": "+50.67 / +62.67 / +68.00 / +72.00"}
+      ]
+    },
+    {
+      "title": "Appendix C (Table 8 & Table 9) — เทียบ LATECHUNK-DOC และ Absolute-Offset Position Probe",
+      "analysis": "Table 8: การนำ Late Chunking มาบีบกลับเป็น 1 เวกเตอร์ต่อเอกสาร (LATECHUNK-DOC) ได้คะแนนเฉลี่ย 81.51 ใกล้เคียง DICE (81.92) บน Dream · Table 9: การเก็บ offset ตำแหน่งจริงทั้งเอกสาร (AbsPos) แทนการรีเซ็ตตำแหน่งเริ่มจาก 0 ในแต่ละ chunk ไม่เคยชนะค่าเฉลี่ยของ DICE และทำ Llama3 ร่วงหนัก (50.56→43.19) รวมถึงทำ Qwen พังจนเกินช่วงตำแหน่งที่รองรับ ยืนยันว่า local position reset มีความสำคัญ",
+      "rows": [
+        {"exp": "Table 8: LATECHUNK-DOC vs DICE (1024)", "dataset": "LongEmbed (8 metrics)", "model": "Dream 7B", "metric": "Avg / Pk>4k / Nd>4k", "baseline": "81.51 / 93.33 / 73.33 (LATECHUNK)", "proposed": "81.92 / 90.00 / 74.00 (DICE)", "delta": "+0.41 / -3.33 / +0.67 (SINGLE=63.41)"},
+        {"exp": "Table 9: AbsPos vs DICE (local reset)", "dataset": "LongEmbed (8 metrics)", "model": "Dream 7B", "metric": "Avg Score", "baseline": "81.92 (DICE)", "proposed": "81.85 (AbsPos)", "delta": "-0.07"},
+        {"exp": "Table 9: AbsPos vs DICE (local reset)", "dataset": "LongEmbed (8 metrics)", "model": "Llama3 8B", "metric": "Avg Score", "baseline": "50.56 (DICE)", "proposed": "43.19 (AbsPos)", "delta": "-7.37 (NQA 45.64→30.07, SFD 93.00→82.94)"},
+        {"exp": "Table 9: AbsPos vs DICE (local reset)", "dataset": "LongEmbed (8 metrics)", "model": "Mistral 7B", "metric": "Avg Score", "baseline": "74.38 (DICE)", "proposed": "73.74 (AbsPos)", "delta": "-0.64"}
+      ]
+    }
+  ],
+  "results": "DICE ปรับปรุงการค้นเอกสารยาวบน LongEmbed ได้สม่ำเสมอทั้ง 4 โมเดล (Dream Avg 63.41→81.92, Mistral 57.24→74.38, Qwen 43.80→59.06, Llama3 34.64→50.56) โดยเพิ่มแรงสุดบนส่วนที่ยาวเกิน 4k tokens และลดค่า EDI ได้ใน 92.8% ของตัวอย่างบน Dream (91.8% บน Mistral) รวมถึงโอนย้ายผลบวกไป FollowIR ได้",
+  "results_nf": false,
+  "limitations": "• ต้นทุนการ encode ฝั่งเอกสารเพิ่มขึ้นราว 3–4× (เช่น Dream เพิ่ม 2.9×, Mistral 3.6×) เหมาะกับงานที่ index เอกสารแบบ offline มากกว่า encode แบบ real-time\n• รวมเวกเตอร์ chunk แบบ query-independent (mean pooling) โดยไม่เห็นคำถาม จึงไม่สามารถเน้น chunk ที่ตรงกับ query แบบพลวัตได้\n• ยังติดเพดานของ single-vector bottleneck เพราะสุดท้ายต้องบีบทั้งเอกสารเป็นเวกเตอร์เดียว จึงเสียความละเอียดเทียบกับ multi-vector (ColBERT) หรือ passage-level retrieval\n• ขนาด chunk และ overlap ที่ดีที่สุดขึ้นอยู่กับลักษณะชุดข้อมูล (LongEmbed เหมาะกับ 1024/o=0 แต่ FollowIR เหมาะกับ 256+overlap และไม่มี baseline เดียวที่ชนะทุกชุด)\n• ทดลองเฉพาะชุดข้อมูลภาษาอังกฤษเท่านั้น",
+  "limitations_nf": false,
+  "code_url": "https://github.com/PunchlineAAAA/DICE",
+  "code_url_nf": false,
+  "relevance": "⭐ น่าสนใจ — ต่อยอดได้",
+  "free_note": "เชื่อมโยงกับโปรเจกต์ SPTOPIC โดยตรงในฐานะ \"ด้านกลับ\" (mirror side) ของปัญหาเดียวกัน: งานของเรา (Late Chunking vs Two-View) พบในระดับ chunk ว่าการ encode บริบทยาวทั้งเอกสารทำให้ chunk ในเอกสารเดียวกันกลืนกัน (cosine collapse / MRR บน NitiBench ตก) ส่วน DICE พบในระดับเอกสารว่า การ encode ทั้งเอกสารยาวเป็นเวกเตอร์เดียวทำให้หลักฐานช่วงสั้นถูกเจือจางตั้งแต่ตอน encode (document-side early compression)\nจุดที่นำไปใช้/อ้างอิงในงานเราได้:\n1) อ้างอิงกรอบ Evidence Dilution Index (EDI) และ Evidence Concentration (EC) เพื่ออธิบายกลไกเชิงทฤษฎีว่าทำไมการ encode บริบทยาวเกินไปจึงทำลายสัญญาณเฉพาะส่วน\n2) Table 8 ทดสอบ LATECHUNK-DOC (81.51) เทียบกับ DICE (81.92) บน LongEmbed ชี้ให้เห็นความต่างระหว่างการ contextualize ทั้งเอกสารก่อนแล้วค่อยรวม กับการแยก encode local chunk แล้วค่อยรวม\n3) ผล chunk size sweep (128 เล็กเกินไป ขาดบริบท → 1024 ดีสุด) สอดคล้องกับแนวคิดของเราเรื่องความสมดุลระหว่างการรักษาบริบทเฉพาะที่กับการไม่ใส่บริบทไกลเกินจำเป็น",
+  "updated_at": "อ่านฉบับเต็มจาก 2026_DICE_Evidence_Dilution.pdf (arXiv:2606.18781v1, 17 Jun 2026)"
+}

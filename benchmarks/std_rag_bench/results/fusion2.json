@@ -1,0 +1,87 @@
+{
+ "beir_NFCorpus_J2s_fixed": {
+  "naive": 23.6,
+  "N2": 30.41,
+  "max": 23.79,
+  "full_late": 30.07
+ },
+ "beir_NFCorpus_J2s_sentences": {
+  "naive": 28.22,
+  "N2": 30.08,
+  "max": 28.6,
+  "full_late": 30.05
+ },
+ "beir_SciFact_J2s_fixed": {
+  "naive": 64.2,
+  "N2": 66.05,
+  "max": 64.88,
+  "full_late": 66.1
+ },
+ "beir_SciFact_J2s_sentences": {
+  "naive": 64.71,
+  "N2": 66.24,
+  "max": 65.75,
+  "full_late": 65.23
+ },
+ "beir_SciFact_J3_fixed": {
+  "naive": 71.83,
+  "N2": 72.38,
+  "max": 72.33,
+  "full_late": 73.37
+ },
+ "beir_SciFact_J3_sentences": {
+  "naive": 71.24,
+  "N2": 72.52,
+  "max": 71.66,
+  "full_late": 73.1
+ },
+ "football_ME5": {
+  "naive": 24.7758,
+  "N2": 53.7492,
+  "sum": 53.3261,
+  "max": 52.5198,
+  "avg-emb": 54.0622
+ },
+ "geography_ME5": {
+  "naive": 61.545,
+  "N2": 86.6767,
+  "sum": 79.9377,
+  "max": 85.7725,
+  "avg-emb": 87.3904
+ },
+ "insurance_ME5": {
+  "naive": 12.9077,
+  "N2": 76.118,
+  "sum": 79.9096,
+  "max": 35.4046,
+  "avg-emb": 87.6319
+ },
+ "covid-qa_ME5": {
+  "naive": 61.0277,
+  "N2": 54.1816,
+  "sum": 62.4413,
+  "max": 61.3608,
+  "avg-emb": 57.6841
+ },
+ "niti_ME5": {
+  "naive": 0.7183,
+  "N2": 0.4744,
+  "sum": 0.6684,
+  "max": 0.7173,
+  "avg-emb": 0.6945
+ },
+ "geography_J3": {
+  "naive": 54.2736,
+  "N2": 90.7199,
+  "sum": 76.1599,
+  "max": 90.077,
+  "avg-emb": 82.9846
+ },
+ "narrative-qa_J3": {
+  "naive": 74.0025,
+  "N2": 65.1284,
+  "sum": 72.6107,
+  "max": 73.4296,
+  "avg-emb": 72.1412
+ }
+}

@@ -1,0 +1,48 @@
+# REPORT 5.1 (ข้อความ) → {{v}} / {{calc}} — ใช้กับ tools/doc_convert.py (เก็บไว้เป็นบันทึกว่าแต่ละตัวมาจากไหน)
+REPORT.md ;; (covid-qa ⟦82.3⟧ vs 51.4) ;; v std_pipeline.json :: A|covid-qa :: STD :: nDCG@10 | .1f
+REPORT.md ;; vs ⟦51.4⟧) แต่แพ้ชัด ;; v std_pipeline.json :: A|covid-qa :: D-z :: nDCG@10 | .1f
+REPORT.md ;; (football ⟦37.3⟧ vs 65.9, insurance ;; v std_pipeline.json :: A|football :: STD :: nDCG@10 | .1f
+REPORT.md ;; vs ⟦65.9⟧, insurance 14.6 ;; v std_pipeline.json :: A|football :: D-z :: nDCG@10 | .1f
+REPORT.md ;; insurance ⟦14.6⟧ vs 86.0) ;; v std_pipeline.json :: A|insurance :: STD :: nDCG@10 | .1f
+REPORT.md ;; vs ⟦86.0⟧) เพราะทั้ง BM25 ;; v std_pipeline.json :: A|insurance :: D-z :: nDCG@10 | .1f
+REPORT.md ;; **ครบวงจร** (⟦120⟧ คำถามเดิมของ [R37] ;; v std_pipeline_scores.json :: football :: n | d
+REPORT.md ;; gold ใน top-5 เท่าเดิม (⟦0.88⟧) ;; v std_pipeline_scores.json :: covid-qa :: STD :: gold_in_top5 | .2f
+REPORT.md ;; (ตอบไม่ทราบ ⟦3⟧% → 6%) ซึ่ง nDCG ;; v std_pipeline_scores.json :: covid-qa :: STD :: unknown | %.0f
+REPORT.md ;; (ตอบไม่ทราบ 3% → ⟦6⟧%) ซึ่ง nDCG ;; v std_pipeline_scores.json :: covid-qa :: STD+ours+zR :: unknown | %.0f
+REPORT.md ;; (อันดับ 1 ใน ⟦72⟧–74% ทุกแบบ) ;; v covid_drop.json :: * :: answers :: * :: gold_rank1 | min %.0f
+REPORT.md ;; (อันดับ 1 ใน 72–⟦74⟧% ทุกแบบ) ;; v covid_drop.json :: * :: answers :: * :: gold_rank1 | max %.0f
+REPORT.md ;; ใกล้เคียงข้อที่แย่ลง (⟦17⟧ / 22) ;; v covid_drop.json :: STD+ours+zR :: sign_test :: up | d
+REPORT.md ;; ใกล้เคียงข้อที่แย่ลง (17 / ⟦22⟧) ;; v covid_drop.json :: STD+ours+zR :: sign_test :: down | d
+REPORT.md ;; เสียสม่ำเสมอเล็กน้อย (⟦2⟧ / 10 ข้อ ;; v covid_drop.json :: STD+ours :: sign_test :: up | d
+REPORT.md ;; เสียสม่ำเสมอเล็กน้อย (2 / ⟦10⟧ ข้อ ;; v covid_drop.json :: STD+ours :: sign_test :: down | d
+REPORT.md ;; ข้อ, recall ⟦−0.023⟧) ;; v covid_drop.json :: STD+ours :: recall_diff :: 0 | .3f
+REPORT.md ;; แก้ insurance ได้ (⟦14.6⟧ → 86.8) ;; v std_pipeline2.json :: A|insurance :: STD :: nDCG@10 | .1f
+REPORT.md ;; แก้ insurance ได้ (14.6 → ⟦86.8⟧) ;; v std_pipeline2.json :: A|insurance :: STD+nbR :: nDCG@10 | .1f
+REPORT.md ;; และช่วย CRAwLeR-DK (⟦22⟧ → 29–31) ;; v std_pipeline2.json :: X|CRAwLeR-DK :: STD :: nDCG@10 | .0f
+REPORT.md ;; แบบที่ล็อกผ่าน (⟦+6.5⟧ เทียบ STD ;; calc mean([std_pipeline2.json :: * :: STD+ours+zN2R :: nDCG@10]) - mean([std_pipeline2.json :: * :: STD :: nDCG@10]) | +.1f
+REPORT.md ;; แย่ลงแค่ชุดไทย ⟦−1.4⟧) ;; calc [std_pipeline2.json :: A|NitiBench :: STD+ours+zN2R :: nDCG@10] - [std_pipeline2.json :: A|NitiBench :: STD :: nDCG@10] | .1f
+REPORT.md ;; และ Hit@1 ลด ⟦61.2⟧ → 59.9 ;; v std_pipeline2.json :: * :: STD+ours+zR :: Hit@1 | mean .1f
+REPORT.md ;; และ Hit@1 ลด 61.2 → ⟦59.9⟧ ;; v std_pipeline2.json :: * :: STD+ours+zN2R :: Hit@1 | mean .1f
+REPORT.md ;; เป็นคนละคะแนนได้ดีที่สุด (⟦77.3⟧) ;; v std_pipeline2.json :: * :: STD+ours+zR3 :: nDCG@10 | mean .1f
+REPORT.md ;; ถูกตัดท้าย (dates ⟦44⟧%, tech-qa ;; v std_pipeline2.json :: B|dates :: frac_trunc | %.0f
+REPORT.md ;; ถูกตัดท้าย (dates 44%, tech-qa ⟦23⟧%) ;; v std_pipeline2.json :: B|tech-qa :: frac_trunc | %.0f
+REPORT.md ;; - **ครบวงจร** (⟦120⟧ คำถามเดิม): ;; v std_pipeline2_scores.json :: football :: n | d
+REPORT.md ;; (football support F1 ⟦0.160⟧ / 0.163 vs 0.156; ;; v std_pipeline2_scores.json :: football :: STD+ours+zN2R :: score | .3f
+REPORT.md ;; (football support F1 0.160 / ⟦0.163⟧ vs 0.156; ;; v std_pipeline2_scores.json :: football :: STD+ours+zR3 :: score | .3f
+REPORT.md ;; (football support F1 0.160 / 0.163 vs ⟦0.156⟧; ;; v std_pipeline2_scores.json :: football :: STD+ours+zR :: score | .3f
+REPORT.md ;; covid-qa ⟦0.500⟧ / 0.490 vs 0.493; ;; v std_pipeline2_scores.json :: covid-qa :: STD+ours+zN2R :: score | .3f
+REPORT.md ;; covid-qa 0.500 / ⟦0.490⟧ vs 0.493; ;; v std_pipeline2_scores.json :: covid-qa :: STD+ours+zR3 :: score | .3f
+REPORT.md ;; covid-qa 0.500 / 0.490 vs ⟦0.493⟧; ;; v std_pipeline2_scores.json :: covid-qa :: STD+ours+zR :: score | .3f
+REPORT.md ;; NitiBench ⟦0.464⟧ / 0.469 vs 0.472) ;; v std_pipeline2_scores.json :: niti :: STD+ours+zN2R :: score | .3f
+REPORT.md ;; NitiBench 0.464 / ⟦0.469⟧ vs 0.472) ;; v std_pipeline2_scores.json :: niti :: STD+ours+zR3 :: score | .3f
+REPORT.md ;; NitiBench 0.464 / 0.469 vs ⟦0.472⟧) ;; v std_pipeline2_scores.json :: niti :: STD+ours+zR :: score | .3f
+REPORT.md ;; (football: มี gold แค่ ⟦73.8⟧% ของคำถาม) ;; v stage_diag.json :: key=A|football :: H-naive :: cand@50 | .1f
+REPORT.md ;; เหลือหลุดแค่ ⟦0.8⟧% (99.2%) ;; calc 100 - [stage_diag.json :: key=A|football :: H-z :: cand@50] | .1f
+REPORT.md ;; เหลือหลุดแค่ 0.8% (⟦99.2⟧%) ;; v stage_diag.json :: key=A|football :: H-z :: cand@50 | .1f
+REPORT.md ;; insurance กลับมาใกล้ ⟦86⟧, ;; v std_pipeline2.json :: A|insurance :: D-z :: nDCG@10 | .0f
+REPORT.md ;; ต่ำกว่า STD เกิน 1 จุดชุดเดียว (maritime-qa ⟦−3.1⟧) ;; calc [rerank_fusion.json :: key=B|maritime-qa :: zsum(c,n2)] - [std_pipeline2.json :: B|maritime-qa :: STD :: nDCG@10] | .1f
+REPORT.md ;; (dates ⟦+2⟧) ลำดับของวิธีไม่เปลี่ยน ;; calc [rerank_fusion1024.json :: key=B|dates :: zsum(c,n2)] - [rerank_fusion.json :: key=B|dates :: zsum(c,n2)] | +.0f
+REPORT.md ;; ส่วนต่างหดจาก ⟦−0.029⟧ (120 ข้อ, [R48]) ;; v std_pipeline_scores.json :: covid-qa :: STD+ours+zR − STD :: 0 | .3f
+REPORT.md ;; ส่วนต่างหดจาก −0.029 (⟦120⟧ ข้อ, [R48]) ;; v std_pipeline_scores.json :: football :: n | d
+REPORT.md ;; [R48]) เหลือ ⟦−0.003⟧ ไม่มีนัยสำคัญ ;; v e2e_more_scores.json :: covid-qa :: STD+ours+zsumN2 − STD :: 0 | .3f
+REPORT.md ;; - covid-qa ⟦572⟧ ข้อ: ส่วนต่างหด ;; v e2e_more_scores.json :: covid-qa :: n | d

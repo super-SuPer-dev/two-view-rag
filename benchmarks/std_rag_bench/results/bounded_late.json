@@ -1,0 +1,892 @@
+{
+ "qasper_J2s": {
+  "paragraph_naive": {
+   "300": 0.4675,
+   "100": 0.2617
+  },
+  "fixed32": {
+   "naive": {
+    "300": {
+     "score": 0.2433,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2511,
+      -0.1975
+     ]
+    },
+    "100": {
+     "score": 0.0729,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2103,
+      -0.1679
+     ]
+    }
+   },
+   "±64": {
+    "300": {
+     "score": 0.3719,
+     "vs_naive_CI": [
+      0.1062,
+      0.1504
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1192,
+      -0.0741
+     ]
+    },
+    "100": {
+     "score": 0.1374,
+     "vs_naive_CI": [
+      0.0485,
+      0.0807
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1446,
+      -0.1035
+     ]
+    }
+   },
+   "ใน paragraph": {
+    "300": {
+     "score": 0.4282,
+     "vs_naive_CI": [
+      0.1611,
+      0.2081
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.056,
+      -0.0216
+     ]
+    },
+    "100": {
+     "score": 0.1934,
+     "vs_naive_CI": [
+      0.1019,
+      0.1393
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0876,
+      -0.0505
+     ]
+    }
+   },
+   "ใน section": {
+    "300": {
+     "score": 0.403,
+     "vs_naive_CI": [
+      0.1349,
+      0.1842
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0889,
+      -0.04
+     ]
+    },
+    "100": {
+     "score": 0.1711,
+     "vs_naive_CI": [
+      0.0798,
+      0.1153
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.112,
+      -0.0682
+     ]
+    }
+   },
+   "ทั้งเอกสาร": {
+    "300": {
+     "score": 0.341,
+     "vs_naive_CI": [
+      0.0743,
+      0.1206
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1513,
+      -0.1021
+     ]
+    },
+    "100": {
+     "score": 0.1312,
+     "vs_naive_CI": [
+      0.0416,
+      0.0737
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1512,
+      -0.1084
+     ]
+    }
+   }
+  },
+  "fixed64": {
+   "naive": {
+    "300": {
+     "score": 0.3226,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.169,
+      -0.1187
+     ]
+    },
+    "100": {
+     "score": 0.1282,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.155,
+      -0.1134
+     ]
+    }
+   },
+   "±64": {
+    "300": {
+     "score": 0.3722,
+     "vs_naive_CI": [
+      0.0259,
+      0.0725
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1174,
+      -0.0728
+     ]
+    },
+    "100": {
+     "score": 0.1681,
+     "vs_naive_CI": [
+      0.0216,
+      0.0579
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1153,
+      -0.071
+     ]
+    }
+   },
+   "ใน paragraph": {
+    "300": {
+     "score": 0.4164,
+     "vs_naive_CI": [
+      0.0713,
+      0.1141
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0708,
+      -0.0319
+     ]
+    },
+    "100": {
+     "score": 0.1863,
+     "vs_naive_CI": [
+      0.0427,
+      0.0738
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0946,
+      -0.0572
+     ]
+    }
+   },
+   "ใน section": {
+    "300": {
+     "score": 0.3951,
+     "vs_naive_CI": [
+      0.0488,
+      0.0994
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0948,
+      -0.0479
+     ]
+    },
+    "100": {
+     "score": 0.1703,
+     "vs_naive_CI": [
+      0.0214,
+      0.0606
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1151,
+      -0.0696
+     ]
+    }
+   },
+   "ทั้งเอกสาร": {
+    "300": {
+     "score": 0.3431,
+     "vs_naive_CI": [
+      -0.0031,
+      0.0431
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1481,
+      -0.0996
+     ]
+    },
+    "100": {
+     "score": 0.1483,
+     "vs_naive_CI": [
+      0.0021,
+      0.0387
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1343,
+      -0.0913
+     ]
+    }
+   }
+  },
+  "para-split64": {
+   "naive": {
+    "300": {
+     "score": 0.3871,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.101,
+      -0.0583
+     ]
+    },
+    "100": {
+     "score": 0.1763,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1043,
+      -0.0684
+     ]
+    }
+   },
+   "±64": {
+    "300": {
+     "score": 0.3965,
+     "vs_naive_CI": [
+      -0.0134,
+      0.0347
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0928,
+      -0.0511
+     ]
+    },
+    "100": {
+     "score": 0.1785,
+     "vs_naive_CI": [
+      -0.0163,
+      0.0226
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1028,
+      -0.0652
+     ]
+    }
+   },
+   "ใน paragraph": {
+    "300": {
+     "score": 0.4656,
+     "vs_naive_CI": [
+      0.0603,
+      0.0982
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0157,
+      0.0132
+     ]
+    },
+    "100": {
+     "score": 0.2332,
+     "vs_naive_CI": [
+      0.0433,
+      0.0724
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.042,
+      -0.0147
+     ]
+    }
+   },
+   "ใน section": {
+    "300": {
+     "score": 0.4336,
+     "vs_naive_CI": [
+      0.0218,
+      0.0712
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0584,
+      -0.0122
+     ]
+    },
+    "100": {
+     "score": 0.2086,
+     "vs_naive_CI": [
+      0.0119,
+      0.051
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0748,
+      -0.0322
+     ]
+    }
+   },
+   "ทั้งเอกสาร": {
+    "300": {
+     "score": 0.3735,
+     "vs_naive_CI": [
+      -0.0383,
+      0.0092
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1172,
+      -0.0699
+     ]
+    },
+    "100": {
+     "score": 0.1612,
+     "vs_naive_CI": [
+      -0.0345,
+      0.0042
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.121,
+      -0.08
+     ]
+    }
+   }
+  }
+ },
+ "qasper_Nom": {
+  "paragraph_naive": {
+   "300": 0.4886,
+   "100": 0.292
+  },
+  "fixed32": {
+   "naive": {
+    "300": {
+     "score": 0.2645,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2466,
+      -0.1988
+     ]
+    },
+    "100": {
+     "score": 0.0881,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2255,
+      -0.1819
+     ]
+    }
+   },
+   "±64": {
+    "300": {
+     "score": 0.3798,
+     "vs_naive_CI": [
+      0.0949,
+      0.1364
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.129,
+      -0.0872
+     ]
+    },
+    "100": {
+     "score": 0.1473,
+     "vs_naive_CI": [
+      0.0437,
+      0.0745
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.167,
+      -0.1227
+     ]
+    }
+   },
+   "ใน paragraph": {
+    "300": {
+     "score": 0.406,
+     "vs_naive_CI": [
+      0.1197,
+      0.163
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0989,
+      -0.0651
+     ]
+    },
+    "100": {
+     "score": 0.1718,
+     "vs_naive_CI": [
+      0.067,
+      0.1014
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1393,
+      -0.1016
+     ]
+    }
+   },
+   "ใน section": {
+    "300": {
+     "score": 0.3562,
+     "vs_naive_CI": [
+      0.0703,
+      0.1139
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1569,
+      -0.1095
+     ]
+    },
+    "100": {
+     "score": 0.1371,
+     "vs_naive_CI": [
+      0.0329,
+      0.0654
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1776,
+      -0.1323
+     ]
+    }
+   },
+   "ทั้งเอกสาร": {
+    "300": {
+     "score": 0.1951,
+     "vs_naive_CI": [
+      -0.092,
+      -0.0464
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.3223,
+      -0.2671
+     ]
+    },
+    "100": {
+     "score": 0.0581,
+     "vs_naive_CI": [
+      -0.0454,
+      -0.0151
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2571,
+      -0.2094
+     ]
+    }
+   }
+  },
+  "fixed64": {
+   "naive": {
+    "300": {
+     "score": 0.3546,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1574,
+      -0.111
+     ]
+    },
+    "100": {
+     "score": 0.1538,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1609,
+      -0.1161
+     ]
+    }
+   },
+   "±64": {
+    "300": {
+     "score": 0.4049,
+     "vs_naive_CI": [
+      0.0307,
+      0.0687
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.105,
+      -0.0621
+     ]
+    },
+    "100": {
+     "score": 0.1893,
+     "vs_naive_CI": [
+      0.0178,
+      0.0544
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1255,
+      -0.0806
+     ]
+    }
+   },
+   "ใน paragraph": {
+    "300": {
+     "score": 0.4314,
+     "vs_naive_CI": [
+      0.0569,
+      0.095
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0748,
+      -0.0389
+     ]
+    },
+    "100": {
+     "score": 0.2104,
+     "vs_naive_CI": [
+      0.0395,
+      0.0742
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1012,
+      -0.0619
+     ]
+    }
+   },
+   "ใน section": {
+    "300": {
+     "score": 0.3838,
+     "vs_naive_CI": [
+      0.0063,
+      0.052
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1296,
+      -0.0797
+     ]
+    },
+    "100": {
+     "score": 0.1708,
+     "vs_naive_CI": [
+      -0.0016,
+      0.0362
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.143,
+      -0.0983
+     ]
+    }
+   },
+   "ทั้งเอกสาร": {
+    "300": {
+     "score": 0.2481,
+     "vs_naive_CI": [
+      -0.1324,
+      -0.0828
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2682,
+      -0.2125
+     ]
+    },
+    "100": {
+     "score": 0.0948,
+     "vs_naive_CI": [
+      -0.0791,
+      -0.0392
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2216,
+      -0.1745
+     ]
+    }
+   }
+  },
+  "para-split64": {
+   "naive": {
+    "300": {
+     "score": 0.4068,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1024,
+      -0.0612
+     ]
+    },
+    "100": {
+     "score": 0.2038,
+     "vs_naive_CI": [
+      0.0,
+      0.0
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1069,
+      -0.0686
+     ]
+    }
+   },
+   "±64": {
+    "300": {
+     "score": 0.439,
+     "vs_naive_CI": [
+      0.0118,
+      0.0522
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0688,
+      -0.0299
+     ]
+    },
+    "100": {
+     "score": 0.2232,
+     "vs_naive_CI": [
+      0.0023,
+      0.0362
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0874,
+      -0.0493
+     ]
+    }
+   },
+   "ใน paragraph": {
+    "300": {
+     "score": 0.4653,
+     "vs_naive_CI": [
+      0.0409,
+      0.0758
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0368,
+      -0.0097
+     ]
+    },
+    "100": {
+     "score": 0.253,
+     "vs_naive_CI": [
+      0.0349,
+      0.0651
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.0549,
+      -0.0246
+     ]
+    }
+   },
+   "ใน section": {
+    "300": {
+     "score": 0.4089,
+     "vs_naive_CI": [
+      -0.02,
+      0.0253
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1037,
+      -0.057
+     ]
+    },
+    "100": {
+     "score": 0.2119,
+     "vs_naive_CI": [
+      -0.0105,
+      0.0273
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.1017,
+      -0.057
+     ]
+    }
+   },
+   "ทั้งเอกสาร": {
+    "300": {
+     "score": 0.2704,
+     "vs_naive_CI": [
+      -0.1613,
+      -0.1096
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2444,
+      -0.1929
+     ]
+    },
+    "100": {
+     "score": 0.1071,
+     "vs_naive_CI": [
+      -0.1181,
+      -0.0764
+     ],
+     "vs_paragraph_naive_CI": [
+      -0.2087,
+      -0.1625
+     ]
+    }
+   }
+  }
+ },
+ "niti_ME5": {
+  "section_naive": 0.7183,
+  "fixed553c": {
+   "naive": {
+    "MRR@10": 0.3924,
+    "vs_naive_CI": [
+     0.0,
+     0.0
+    ],
+    "vs_section_naive_CI": [
+     -0.3401,
+     -0.3109
+    ]
+   },
+   "ในมาตรา": {
+    "MRR@10": 0.416,
+    "vs_naive_CI": [
+     0.0169,
+     0.0304
+    ],
+    "vs_section_naive_CI": [
+     -0.3166,
+     -0.2876
+    ]
+   },
+   "ทั้งฉบับ": {
+    "MRR@10": 0.2813,
+    "vs_naive_CI": [
+     -0.1225,
+     -0.1005
+    ],
+    "vs_section_naive_CI": [
+     -0.4542,
+     -0.422
+    ]
+   }
+  },
+  "section-split128": {
+   "naive": {
+    "MRR@10": 0.6956,
+    "vs_naive_CI": [
+     0.0,
+     0.0
+    ],
+    "vs_section_naive_CI": [
+     -0.0284,
+     -0.0172
+    ]
+   },
+   "ในมาตรา": {
+    "MRR@10": 0.7214,
+    "vs_naive_CI": [
+     0.0198,
+     0.0316
+    ],
+    "vs_section_naive_CI": [
+     -0.0001,
+     0.0062
+    ]
+   },
+   "ทั้งฉบับ": {
+    "MRR@10": 0.3709,
+    "vs_naive_CI": [
+     -0.3386,
+     -0.3119
+    ],
+    "vs_section_naive_CI": [
+     -0.3611,
+     -0.3335
+    ]
+   }
+  }
+ },
+ "niti_J3": {
+  "section_naive": 0.6883,
+  "fixed553c": {
+   "naive": {
+    "MRR@10": 0.3952,
+    "vs_naive_CI": [
+     0.0,
+     0.0
+    ],
+    "vs_section_naive_CI": [
+     -0.3074,
+     -0.2791
+    ]
+   },
+   "ในมาตรา": {
+    "MRR@10": 0.4119,
+    "vs_naive_CI": [
+     0.0098,
+     0.0229
+    ],
+    "vs_section_naive_CI": [
+     -0.2903,
+     -0.2609
+    ]
+   },
+   "ทั้งฉบับ": {
+    "MRR@10": 0.1788,
+    "vs_naive_CI": [
+     -0.2293,
+     -0.2033
+    ],
+    "vs_section_naive_CI": [
+     -0.5236,
+     -0.4949
+    ]
+   }
+  },
+  "section-split128": {
+   "naive": {
+    "MRR@10": 0.6804,
+    "vs_naive_CI": [
+     0.0,
+     0.0
+    ],
+    "vs_section_naive_CI": [
+     -0.0128,
+     -0.0032
+    ]
+   },
+   "ในมาตรา": {
+    "MRR@10": 0.7055,
+    "vs_naive_CI": [
+     0.0192,
+     0.0314
+    ],
+    "vs_section_naive_CI": [
+     0.0132,
+     0.0211
+    ]
+   },
+   "ทั้งฉบับ": {
+    "MRR@10": 0.2758,
+    "vs_naive_CI": [
+     -0.4187,
+     -0.3903
+    ],
+    "vs_section_naive_CI": [
+     -0.4272,
+     -0.3984
+    ]
+   }
+  }
+ }
+}

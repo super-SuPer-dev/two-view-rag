@@ -1,0 +1,28 @@
+[project]
+name = "std-rag-bench"
+version = "0.1.0"
+description = "Standard retrieval baselines (BM25 / dense / hybrid) on Qasper and NitiBench-CCL"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.7",
+    "sentence-transformers>=3.0",
+    "transformers>=4.48",
+    "bm25s",
+    "pythainlp",
+    "pandas",
+    "pyarrow",
+    "numpy",
+    "requests>=2.34.2",
+]
+
+# RTX 5070 Ti (Blackwell, sm_120) ต้องใช้ torch ที่ build กับ CUDA 12.8 ขึ้นไป
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[tool.uv]
+package = false

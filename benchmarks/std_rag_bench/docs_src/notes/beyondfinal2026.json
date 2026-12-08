@@ -1,0 +1,253 @@
+{
+  "_seeded": true,
+  "problem": "Single-vector memory retrieval เข้ารหัส query และแต่ละ memory (บทสนทนาหรือเอกสารที่เก็บไว้) ให้เหลือเพียงเวกเตอร์เดียวแล้วเทียบความคล้ายระดับทั้งชิ้น (whole-memory similarity, s_pool = z_q^T z_m) แม้ว่าข้อมูลหลักฐานที่ใช้ตอบคำถาม (local evidence) มักกินพื้นที่เพียงส่วนเล็กๆ ของ memory และต่างคำถามก็อาจพึ่งคนละส่วนกัน ทำให้ single-vector scoring มีข้อจำกัดด้านการแสดงข้อมูล (expressive limitations) และไม่จับคู่คำถามกับหลักฐานเฉพาะจุดโดยตรง ส่วนวิธีทางเลือกที่มีอยู่ก็มีข้อจำกัด: วิธี context-aware (เช่น InSeNT, EvoEmbedding) ต้องเทรน/เปลี่ยนตัวแทนข้อมูลใหม่, multi-vector อย่าง ColBERT ใช้สถาปัตยกรรม/การเทรนเฉพาะ, และ Search-Adaptor ปรับแค่ final single-vector embedding ทั้งที่ frozen embedding encoder เดิมคำนวณ contextual token representations ภายในไว้เรียบร้อยแล้วแต่ไม่ถูกนำมาใช้",
+  "problem_nf": false,
+  "method": "เสนอวิธีค้นความจำระดับ token โดยใช้ frozen embedding model เดิม แบ่งเป็น 3 ขั้นตอนหลัก (โหมดไม่ train) และ 1 ขั้นตอนเสริม:\n1) Retain internal signals (Fixed Memory Bank): ผ่านแต่ละ memory m และ query q หนึ่งครั้งด้วย frozen encoder ได้ทั้ง native pooled embedding ที่ L2-normalize แล้ว (z_q, z_m ∈ R^d) และ final-layer contextual token states เฉพาะตำแหน่ง content tokens (ตัด prefix, padding, special tokens ออก) ที่ L2-normalize แล้ว (H_q ∈ R^{n_q×d}, H_m ∈ R^{n_m×d}) เก็บ h_{m,j} คู่กับ source-memory ID m และ z_m ในคลังถาวร (payload O(Nd + |M_q|d) เทียบกับ O(|M_q|d) ของ single-vector) โดยมีคะแนนเดิม s_pool(q, m) = z_q^T z_m (Eq. 1)\n2) Global Sparse Token Matching (Training-free): สำหรับแต่ละ query token h_{q,i} ใช้ HNSW inner-product search ดึง top-k matching tokens (default k = 64) จากทุก candidate memories ได้เซต R_i ใช้ missing-similarity estimation (ตาม XTR) กำหนด fallback floor t_i = [min_{h ∈ R_i} h_{q,i}^T h]_+ เมื่อ [u]_+ = max(u, 0) จากนั้นหาค่า max similarity ของ token ที่มาจาก memory m (หรือใช้ t_i ถ้าไม่มี token ของ m ติดมา) แล้วเฉลี่ยทุก query tokens: s_sparse(q, m) = (1/n_q) Σ_i max{ t_i, max_{j: h_{m,j} ∈ R_i} h_{q,i}^T h_{m,j} } (Eq. 2)\n3) Local–Global Fusion: ทำ query-wise standardization (z-score) บนแต่ละสาขา b ∈ {pool, sparse} เหนือ candidate set M_q: s_hat_b(q, m) = (s_b(q, m) - μ_b(q)) / max(σ_b(q), 10^-6) แล้วรวมคะแนนแบบถ่วงน้ำหนัก (default α = 0.5): s_fused(q, m) = α s_hat_pool(q, m) + (1 - α) s_hat_sparse(q, m) (Eq. 3)\n4) Optional Low-Rank Query Adaptation: เมื่อมี source supervision เทรนเฉพาะ LoRA-style low-rank residual (A ∈ R^{r×d}, B ∈ R^{d×r}, rank r = 32, พารามิเตอร์ 2dr, B เริ่มที่ 0, แชร์ทุกตำแหน่ง query) เฉพาะบน query token states โดยคง encoder, pooled embedding z_q และ stored memory bank ไว้คงเดิม: T_θ(h) = ||h||_2 (h + BAh) / max(||h + BAh||_2, ε) (Eq. 4 — norm-preserving) เทรนด้วย differentiable surrogate คือ multi-positive MaxSim cross-entropy loss (Eq. 5–6, τ = 0.07) ก่อนนำไปใช้ทำ sparse HNSW matching และ fuse กับ s_pool เดิมตอน inference นอกจากนี้ยังประเมินการบีบอัด index ด้วย SQ4 (4-bit scalar quantization), RP128+SQ4 (128-dim random projection + SQ4) และ token pooling (Pool 4/8/16)",
+  "method_nf": false,
+  "chunking_methods": [
+    "Token-level / Late Interaction (ColBERT / Multi-Vector)",
+    "Document-level / No Chunking (Long-Context)",
+    "Sliding Window (with Overlap)",
+    "Fixed-size / Token-based"
+  ],
+  "chunking_methods_nf": false,
+  "chunk_config": "Input limit ของ backbones (Table 6): Qwen3-0.6B/4B/8B = 32,768 tok (dim 1024/2560/4096, Last valid token); Llama-1B/3B = 8,192 tok (dim 2048/3072, Masked mean); Llama-8B = 32,768 tok (dim 4096, Masked mean); EmbeddingGemma-300M = 2,048 tok (dim 768, Masked mean + projection, ดึง token states ก่อน projection); Jina-v5-text-nano = 8,192 tok (dim 768, Last valid token) · Precision & Index: encoder BF16 (EmbeddingGemma FP32), token states เก็บแบบ FP16 (ตัด prefix/padding/special tokens); HNSW inner-product (M=16, efConstruction=80, efSearch=128, 1 thread) · Retrieval/Fusion: token budget k=64 (sensitivity {16,32,64,128}), α=0.5 (sensitivity {0,0.25,0.5,0.75,1}), K=10 (QA budget {4,8,10,16}) · Query adapter (Table 7): rank r=32, AdamW lr=1e-4, wd=1e-4, 25 epochs, bs=16, τ=0.07, grad clip=1, EvoTrain-180K (1,024 train / 256 val, 3 seeds: 31070–31072) · Baseline Chunk-MaxP: 512 tok (overlap 64) และ App. D ทดสอบ 128/64/32 tok · Compression: Full (FP16), SQ4, RP128+SQ4, Pool 4/8/16",
+  "chunk_config_nf": false,
+  "retrieval_mechanisms": [
+    "Multi-Vector / Late Interaction (MaxSim)",
+    "Dense Bi-Encoder (Cosine / Dot)",
+    "Post-hoc Pooling / Weighting / Whitening",
+    "Hybrid (Dense + BM25 / RRF)",
+    "Sparse / Lexical (BM25 / SPLADE)"
+  ],
+  "retrieval_mechanisms_nf": false,
+  "domains": [
+    "English (EN)",
+    "Conversational Memory",
+    "Finance / Reports",
+    "Scientific / Academic Papers",
+    "Medical / Clinical"
+  ],
+  "domains_nf": false,
+  "datasets": [
+    {
+      "name": "LMEB (8-task benchmark, 5,873 queries)",
+      "url": "https://arxiv.org/abs/2603.12572"
+    },
+    {
+      "name": "LoCoMo",
+      "url": ""
+    },
+    {
+      "name": "LongMemEval",
+      "url": ""
+    },
+    {
+      "name": "REALTALK",
+      "url": "https://arxiv.org/abs/2502.13270"
+    },
+    {
+      "name": "ESG-Reports (ViDoRe V2)",
+      "url": "https://arxiv.org/abs/2505.17166"
+    },
+    {
+      "name": "Qasper",
+      "url": "https://arxiv.org/abs/2105.03011"
+    },
+    {
+      "name": "PeerQA",
+      "url": ""
+    },
+    {
+      "name": "COVID-QA",
+      "url": "https://github.com/deepset-ai/COVID-QA"
+    },
+    {
+      "name": "MLDR",
+      "url": "https://huggingface.co/datasets/Shitao/MLDR"
+    },
+    {
+      "name": "EvoTrain-180K (1,024 train / 256 val)",
+      "url": "https://arxiv.org/abs/2606.21649"
+    }
+  ],
+  "datasets_nf": false,
+  "models": [
+    {
+      "name": "Qwen3-Embedding-0.6B",
+      "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B"
+    },
+    {
+      "name": "Qwen3-Embedding-4B",
+      "url": "https://huggingface.co/Qwen/Qwen3-Embedding-4B"
+    },
+    {
+      "name": "Qwen3-Embedding-8B",
+      "url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B"
+    },
+    {
+      "name": "Llama-Nemotron-Embed-1B-v2",
+      "url": "https://arxiv.org/abs/2407.15831"
+    },
+    {
+      "name": "Llama-NV-Embed-Reasoning-3B",
+      "url": "https://arxiv.org/abs/2610.05750"
+    },
+    {
+      "name": "Llama-Embed-Nemotron-8B",
+      "url": "https://arxiv.org/abs/2511.07025"
+    },
+    {
+      "name": "EmbeddingGemma-300M",
+      "url": "https://arxiv.org/abs/2509.20354"
+    },
+    {
+      "name": "Jina-Embeddings-v5-text-nano",
+      "url": "https://arxiv.org/abs/2602.15547"
+    },
+    {
+      "name": "ColBERTv2",
+      "url": "https://huggingface.co/colbert-ir/colbertv2.0"
+    },
+    {
+      "name": "XTR",
+      "url": ""
+    },
+    {
+      "name": "ConstBERT",
+      "url": ""
+    },
+    {
+      "name": "BM25",
+      "url": ""
+    },
+    {
+      "name": "Qwen3-30B-A3B-Instruct-2507 (QA reader)",
+      "url": ""
+    },
+    {
+      "name": "GPT-4o-mini-2024-07-18 (QA judge)",
+      "url": ""
+    }
+  ],
+  "models_nf": false,
+  "baselines": [
+    "Original embedding (Single-vector)",
+    "Search-Adaptor",
+    "Chunk-MaxP",
+    "MaxSim (Frozen token states)",
+    "BM25",
+    "BM25 + Original",
+    "ColBERTv2",
+    "XTR",
+    "ConstBERT"
+  ],
+  "baselines_nf": false,
+  "metrics": [
+    "Recall@10",
+    "nDCG@10",
+    "Recall@K / nDCG@K (K=4,8,10,16)",
+    "Accuracy",
+    "F1",
+    "Index Size / Storage",
+    "Latency (ms)"
+  ],
+  "metrics_nf": false,
+  "need_train": "ไม่ train (Training-free)",
+  "need_train_nf": false,
+  "need_llm": "ไม่ใช้ LLM",
+  "need_llm_nf": false,
+  "cost_hw": "ความซับซ้อน index: O(Nd + |M_q|d) เทียบกับ O(|M_q|d) ของ single-vector; query adapter มีพารามิเตอร์ 2dr (r=32)\nวัดจริงบน LoCoMo (568-candidate bank, 1 CPU math thread, BM25/XTR บน CPU ส่วน neural ใช้ GPU โดยไม่ระบุรุ่น GPU; latency เป็น median 8 queries × 5 warm repeats):\n- Qwen3-0.6B: Original 2.23 MiB / 16.66 ms vs Ours (Full) 153.93 MiB / 29.21 ms vs Ours (SQ4) 26.17 MiB / 21.68 ms vs Ours (RP128+SQ4) 10.70 MiB / 20.69 ms (เทียบ ColBERTv2 1.54 MiB / 27.27 ms, ConstBERT 4.45 MiB / 10.18 ms)\n- Qwen3-4B: Original 5.56 MiB / 22.71 ms vs Ours (Full) 376.65 MiB / 35.12 ms vs Ours (SQ4) 57.27 MiB / 33.15 ms vs Ours (RP128+SQ4) 15.15 MiB / 29.31 ms\nข้าม 2 โมเดล × 8 ชุดทดสอบ: SQ4 ลด storage ได้ 81.4–85.9% จาก Full (เช่น LongMemEval 4B ลดจาก 1,460.4 → 205.8 MiB) โดย Recall@10/NDCG@10 เฉลี่ยเปลี่ยนเพียง +0.33/+0.19 จุด",
+  "cost_hw_nf": false,
+  "results_tables": [
+    {
+      "title": "Table 1 — ผล Retrieval บน 8 ชุดทดสอบ LMEB (Qwen3-0.6B/4B และ Standalone)",
+      "analysis": "โหมดไม่ train (Ours training-free) ยกค่าเฉลี่ย 8 ชุดบน Qwen-4B จาก 62.5/48.0 เป็น 73.8/59.9 (Recall@10/NDCG@10) ชนะทั้ง Search-Adaptor, Chunk-MaxP, MaxSim บน backbone เดียวกัน และชนะ ColBERTv2 (70.8/59.5) แล้ว ส่วน Query adaptation ยกระดับเพิ่มเป็น 75.7/62.3 (+13.3/+14.3 จุดเมื่อรวมทศนิยมเต็มจาก Original ตาม abstract) โดยงานสนทนา (LoCoMo, LongMemEval) พุ่งสูงที่สุด",
+      "rows": [
+        {"exp": "ค่าเฉลี่ย 8 ชุด (4B: Original vs TF vs Adapted)", "dataset": "LMEB 8-task mean", "model": "Qwen3-Embedding-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "62.5 / 48.0", "proposed": "73.8 / 59.9 (TF) · 75.7 / 62.3 (Ours)", "delta": "+11.3/+11.9 (TF) · +13.2/+14.3 (Ours)"},
+        {"exp": "ค่าเฉลี่ย 8 ชุด (0.6B: Original vs TF vs Adapted)", "dataset": "LMEB 8-task mean", "model": "Qwen3-Embedding-0.6B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "65.6 / 50.8", "proposed": "74.2 / 61.1 (TF) · 74.5 / 61.6 (Ours)", "delta": "+8.6/+10.3 (TF) · +8.9/+10.8 (Ours)"},
+        {"exp": "เทียบ MaxSim บน backbone เดียวกัน", "dataset": "LMEB 8-task mean", "model": "Qwen3-Embedding-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "67.8 / 54.3 (MaxSim)", "proposed": "73.8 / 59.9 (TF) · 75.7 / 62.3 (Ours)", "delta": "+6.0/+5.6 (TF) · +7.9/+8.0 (Ours)"},
+        {"exp": "เทียบ Standalone multi-vector ที่ดีสุด", "dataset": "LMEB 8-task mean", "model": "ColBERTv2 vs Qwen-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "70.8 / 59.5 (ColBERTv2)", "proposed": "73.8 / 59.9 (TF) · 75.7 / 62.3 (Ours)", "delta": "+3.0/+0.4 (TF) · +4.9/+2.8 (Ours)"},
+        {"exp": "ไฮไลต์งานสนทนา: LoCoMo", "dataset": "LoCoMo", "model": "Qwen3-Embedding-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "41.6 / 29.9", "proposed": "63.5 / 49.7 (TF) · 67.8 / 53.6 (Ours)", "delta": "+21.9/+19.8 (TF) · +26.2/+23.7 (Ours)"},
+        {"exp": "ไฮไลต์งานสนทนา: LongMemEval", "dataset": "LongMemEval", "model": "Qwen3-Embedding-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "59.2 / 47.1", "proposed": "95.4 / 87.7 (TF) · 95.9 / 88.2 (Ours)", "delta": "+36.2/+40.6 (TF) · +36.7/+41.1 (Ours)"},
+        {"exp": "ไฮไลต์เอกสาร: ESG-Reports / QASPER", "dataset": "ESG / QASPER", "model": "Qwen3-Embedding-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "57.9/40.8 · 73.1/50.3", "proposed": "70.8/53.3 · 78.9/54.4 (Ours)", "delta": "+12.9/+12.5 · +5.8/+4.1"}
+      ]
+    },
+    {
+      "title": "Table 2 & Tables 8–9 — ผลข้าม 8 Embedding Backbones (ค่าเฉลี่ย 8 ชุด)",
+      "analysis": "วิธีก้าวข้ามข้อจำกัดตระกูลโมเดลและขนาด (300M–8B): ทั้ง training-free และ Ours ชนะ Original embedding บนทุก backbone (8/8) โดย EmbeddingGemma-300M ได้ผลสูงสุดที่ Recall@10 = 79.8% และ Llama-Embed-Nemotron-8B ได้ NDCG@10 สูงสุดที่ 68.1% ทั้งนี้ Query adaptation ช่วยไม่เท่ากันในแต่ละรุ่น (ช่วย Qwen-4B/8B ชัด แต่ลดลงเล็กน้อยบน Llama-3B)",
+      "rows": [
+        {"exp": "Llama-Nemotron-Embed-1B-v2", "dataset": "LMEB 8-task mean", "model": "Llama-1B-v2", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "74.8 / 61.4", "proposed": "77.3 / 65.1 (TF) · 77.6 / 65.4 (Ours)", "delta": "+2.5/+3.7 (TF) · +2.8/+4.0 (Ours)"},
+        {"exp": "Llama-NV-Embed-Reasoning-3B", "dataset": "LMEB 8-task mean", "model": "Llama-3B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "77.9 / 60.9", "proposed": "79.6 / 67.4 (TF) · 79.5 / 66.8 (Ours)", "delta": "+1.7/+6.5 (TF) · +1.6/+5.9 (Ours)"},
+        {"exp": "EmbeddingGemma-300M", "dataset": "LMEB 8-task mean", "model": "EmbeddingGemma-300M", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "72.8 / 59.4", "proposed": "79.8 / 67.1 (TF) · 79.8 / 67.1 (Ours)", "delta": "+7.0/+7.7 (ทั้ง TF และ Ours)"},
+        {"exp": "Jina-Embeddings-v5-text-nano", "dataset": "LMEB 8-task mean", "model": "Jina-v5-nano", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "71.4 / 56.5", "proposed": "77.0 / 64.4 (TF) · 77.3 / 64.6 (Ours)", "delta": "+5.6/+7.9 (TF) · +5.9/+8.1 (Ours)"},
+        {"exp": "Qwen3-Embedding-8B", "dataset": "LMEB 8-task mean", "model": "Qwen3-8B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "69.1 / 54.1", "proposed": "72.9 / 59.1 (TF) · 73.6 / 60.8 (Ours)", "delta": "+3.8/+5.0 (TF) · +4.5/+6.7 (Ours)"},
+        {"exp": "Llama-Embed-Nemotron-8B", "dataset": "LMEB 8-task mean", "model": "Llama-8B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "76.8 / 62.9", "proposed": "79.2 / 67.8 (TF) · 79.3 / 68.1 (Ours)", "delta": "+2.4/+4.9 (TF) · +2.5/+5.2 (Ours)"}
+      ]
+    },
+    {
+      "title": "Table 3 — Downstream Question Answering ที่ Top-10 (LoCoMo & LongMemEval)",
+      "analysis": "คะแนน retrieval ที่ดีขึ้นส่งผลจริงต่อความแม่นยำในการตอบคำถาม (Reader: Qwen3-30B-A3B-Instruct-2507, Judge: GPT-4o-mini): บน LoCoMo accuracy และ F1 เพิ่มขึ้นครบทั้ง 8/8 โมเดล (+3.5 ถึง +16.9 จุด) และบน LongMemEval accuracy เพิ่มขึ้น 7/8 โมเดล (+1.2 ถึง +12.6 จุด ยกเว้น Qwen-8B ที่ 74.0 → 73.8)",
+      "rows": [
+        {"exp": "LoCoMo QA (0.6B / 4B / 8B)", "dataset": "LoCoMo (1,540 Qs)", "model": "Qwen3-0.6B / 4B / 8B", "metric": "Acc / F1 [%]", "baseline": "64.2/31.2 · 63.4/31.2 · 68.0/33.7", "proposed": "71.5/34.1 · 67.9/33.0 · 72.1/35.2", "delta": "+7.3 · +4.5 · +4.1 Acc"},
+        {"exp": "LoCoMo QA (รุ่นที่พุ่งมาก: Llama-3B / Jina-nano)", "dataset": "LoCoMo (1,540 Qs)", "model": "Llama-3B / Jina-v5-nano", "metric": "Acc / F1 [%]", "baseline": "30.5/14.2 · 57.3/29.0", "proposed": "47.4/24.0 · 73.0/35.6", "delta": "+16.9 / +9.8 · +15.7 / +6.6"},
+        {"exp": "LoCoMo QA (ดีที่สุด: Llama-8B / Gemma-300M)", "dataset": "LoCoMo (1,540 Qs)", "model": "Llama-8B / Gemma-300M", "metric": "Acc / F1 [%]", "baseline": "71.6/34.9 · 69.9/33.4", "proposed": "75.1/36.2 · 74.9/36.2", "delta": "+3.5 · +5.0 Acc"},
+        {"exp": "LongMemEval QA (Qwen-4B / Llama-1B / Llama-8B)", "dataset": "LongMemEval (500 Qs)", "model": "Qwen-4B / Llama-1B / Llama-8B", "metric": "Acc / F1 [%]", "baseline": "67.8/13.1 · 60.6/12.5 · 71.2/13.1", "proposed": "72.6/12.4 · 73.2/13.0 · 78.2/13.2", "delta": "+4.8 · +12.6 · +7.0 Acc"},
+        {"exp": "LongMemEval QA (ข้อยกเว้น: Qwen-8B)", "dataset": "LongMemEval (500 Qs)", "model": "Qwen3-Embedding-8B", "metric": "Acc / F1 [%]", "baseline": "74.0 / 12.9", "proposed": "73.8 / 13.1", "delta": "-0.2 Acc / +0.2 F1"}
+      ]
+    },
+    {
+      "title": "Table 4 & Table 11 — Component Analysis & Scoring Controls",
+      "analysis": "ทุกองค์ประกอบมีส่วนช่วย: การตัด local–global fusion ทิ้ง (ใช้เฉพาะ sparse score) ทำให้ค่าเฉลี่ยลด 1.0–1.7 จุด และการแทนที่ sparse matching ด้วย exhaustive MaxSim ทำให้ลดลง 1.9–3.4 จุด แสดงว่า global sparse token matching คัดกรอง noise ของ MaxSim ได้ดีกว่าและเสริมกับ whole-memory score ได้ดี",
+      "rows": [
+        {"exp": "w/o query adaptation (Training-free)", "dataset": "LMEB 8-task mean", "model": "Qwen-0.6B / Qwen-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "74.5/61.6 · 75.7/62.3 (Ours)", "proposed": "74.2/61.1 · 73.8/59.9", "delta": "-0.3/-0.5 · -1.9/-2.4"},
+        {"exp": "w/o local–global fusion (เฉพาะ sparse)", "dataset": "LMEB 8-task mean", "model": "Qwen-0.6B / Qwen-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "74.5/61.6 · 75.7/62.3 (Ours)", "proposed": "73.5/60.1 · 74.5/60.6", "delta": "-1.0/-1.5 · -1.2/-1.7"},
+        {"exp": "w/o sparse matching (ใช้ MaxSim + fusion)", "dataset": "LMEB 8-task mean", "model": "Qwen-0.6B / Qwen-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "74.5/61.6 · 75.7/62.3 (Ours)", "proposed": "72.6/59.6 · 72.4/60.1", "delta": "-1.9/-2.0 · -3.3/-2.2"}
+      ]
+    },
+    {
+      "title": "Table 10 — ผลของ Exact Search vs HNSW และ Missing-Score Floor (k=64)",
+      "analysis": "การประมาณคะแนนส่วนที่ไม่ได้ถูกดึงมาด้วย fallback floor t_i สำคัญกว่าการแก้ความคลาดเคลื่อนของ HNSW: การเปลี่ยน floor เป็น 0 ทำให้คะแนนตกฮวบ 1.61–7.14 จุด Recall@10 และ 2.57–7.98 จุด NDCG@10 ขณะที่การเปลี่ยนจาก HNSW เป็น Exact search ต่างเพียง -0.06 ถึง +1.62 จุด",
+      "rows": [
+        {"exp": "HNSW + floor vs HNSW + zero", "dataset": "LoCoMo", "model": "Qwen-0.6B / Qwen-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "61.84/47.04 · 60.69/45.60 (zero)", "proposed": "68.69/54.51 · 67.83/53.58 (floor)", "delta": "+6.85/+7.47 · +7.14/+7.98"},
+        {"exp": "HNSW + floor vs HNSW + zero", "dataset": "LongMemEval", "model": "Qwen-0.6B / Qwen-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "92.46/82.35 · 93.99/85.58 (zero)", "proposed": "94.06/87.48 · 95.94/88.15 (floor)", "delta": "+1.60/+5.13 · +1.95/+2.57"},
+        {"exp": "Exact + floor vs HNSW + floor", "dataset": "LoCoMo / LongMemEval", "model": "Qwen-4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "67.83/53.58 · 95.94/88.15 (HNSW)", "proposed": "69.44/55.49 · 95.96/88.68 (Exact)", "delta": "+1.61/+1.91 · +0.02/+0.53"}
+      ]
+    },
+    {
+      "title": "Figure 1 & Appendix D — Top-10 Recovery และ Chunk Window Ablation",
+      "analysis": "บน LoCoMo 1,976 queries โหมด training-free ช่วยกู้คืน query ที่เดิมไม่ติด Top-10 ได้ 607 ครั้ง (เสียไป 84 ครั้ง = กำไรสุทธิ +523 queries) ยกเว้น open-domain (9 vs 10) ส่วนการลดขนาดหน้าต่าง chunking ของ Chunk-MaxP ลงเหลือ 128/64/32 tokens ก็ยังตามหลังวิธีนี้อย่างมาก",
+      "rows": [
+        {"exp": "Top-10 recovery (1,976 LoCoMo queries)", "dataset": "LoCoMo", "model": "Qwen3-Embedding-4B (TF)", "metric": "Hit queries count", "baseline": "84 reverse transitions", "proposed": "607 recoveries (249 S-hop, 67 Multi, 79 Temp, 9 Open, 203 Adv)", "delta": "+523 net hit queries"},
+        {"exp": "Chunk-MaxP (32–128 tok) vs Ours (TF)", "dataset": "LoCoMo", "model": "Qwen3-Embedding-0.6B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "44.99–46.87 / 33.42–34.23", "proposed": "67.98 / 53.42", "delta": "+21.11 / +19.19"}
+      ]
+    },
+    {
+      "title": "Figures 3–5 — Sensitivity ต่อ Budget K, Token Budget k และ Weight α",
+      "analysis": "วิธีของเราชนะ Original ทุกค่า K ∈ {4, 8, 10, 16} บนทั้ง 8 backbones; ความไวต่อ k ∈ {16..128} ต่ำมาก (LongMemEval แกว่ง <1.6 จุด Recall, <0.9 จุด NDCG แต่ training-free Qwen-4B บน LoCoMo เริ่มตกเมื่อ k > 32); และ α = 0.25–0.5 ให้ผลดีและเสถียรที่สุดก่อนดิ่งลงเมื่อ α → 1 (เหลือแค่ whole-memory)",
+      "rows": [
+        {"exp": "Budget K ∈ {4, 8, 10, 16}", "dataset": "LoCoMo & LongMemEval", "model": "ทั้ง 8 backbones", "metric": "Recall@K / NDCG@K", "baseline": "Original embedding", "proposed": "Ours", "delta": "ชนะทุกค่า K ทั้ง 8 backbones"},
+        {"exp": "Token budget k ∈ {16, 32, 64, 128}", "dataset": "LongMemEval / LoCoMo", "model": "Qwen-0.6B / 4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "k=16..128", "proposed": "เลือก default k=64", "delta": "LongMemEval แกว่ง <1.6R / <0.9N"},
+        {"exp": "Fusion weight α ∈ {0, 0.25, 0.5, 0.75, 1}", "dataset": "LoCoMo & LongMemEval", "model": "Qwen-0.6B / 4B", "metric": "Recall@10 / NDCG@10 [%]", "baseline": "α=1 (whole-memory only)", "proposed": "α=0.25–0.5 (default 0.5)", "delta": "α=0.25–0.5 สูงและเสถียรสุด"}
+      ]
+    },
+    {
+      "title": "Tables 5, 12, 13 — ประสิทธิภาพ, การบีบอัด Index (SQ4 / RP128 / Pool), Storage และ Latency",
+      "analysis": "SQ4 เป็นจุดคุ้มค่าที่สุด: ลดขนาด token index ลง 81.4–85.9% จาก Full โดยรักษาคุณภาพได้แทบเท่าเดิม (+0.33/+0.19 จุดเฉลี่ยข้าม 2 โมเดล 8 ชุด) และเพิ่ม latency บน LoCoMo เพียง ~5–10 ms จาก Original embedding ขณะที่ RP128+SQ4 และ Pool 4/8/16 ลดพื้นที่ได้มากกว่าแต่เสียคุณภาพมากกว่า",
+      "rows": [
+        {"exp": "LoCoMo (Full vs SQ4 vs RP128+SQ4)", "dataset": "LoCoMo (568-cand bank)", "model": "Qwen3-Embedding-0.6B", "metric": "R@10 / N@10 · MiB · ms", "baseline": "46.87/34.24 · 2.23 · 16.66 (Orig)", "proposed": "Full: 68.53/54.45·153.93·29.21 | SQ4: 68.37/54.31·26.17·21.68", "delta": "SQ4: -83.0% MiB vs Full, +5.02 ms vs Orig"},
+        {"exp": "LoCoMo (Full vs SQ4 vs RP128+SQ4)", "dataset": "LoCoMo (568-cand bank)", "model": "Qwen3-Embedding-4B", "metric": "R@10 / N@10 · MiB · ms", "baseline": "41.60/29.95 · 5.56 · 22.71 (Orig)", "proposed": "Full: 67.93/53.50·376.65·35.12 | SQ4: 68.51/54.11·57.27·33.15", "delta": "SQ4: -84.8% MiB vs Full, +10.44 ms vs Orig"},
+        {"exp": "LongMemEval Compression (Full vs SQ4 vs Pool 4)", "dataset": "LongMemEval", "model": "Qwen3-Embedding-4B", "metric": "R@10 / N@10 · MiB", "baseline": "95.9/88.2 · 1,460.4 MiB (Full)", "proposed": "SQ4: 96.2/88.6 · 205.8 MiB | Pool4: 92.8/80.6 · 24.2 MiB", "delta": "SQ4: -85.9% MiB โดยคุณภาพเพิ่มเล็กน้อย"}
+      ]
+    }
+  ],
+  "results": "",
+  "results_nf": false,
+  "limitations": "• ขนาด Index และ Latency โตขึ้นมากเมื่อเทียบกับ single-vector: แม้เก็บ token states แบบ FP16 ก็ใช้พื้นที่ใหญ่กว่า Original embedding หลายสิบเท่า (LoCoMo Qwen-0.6B: 2.23 → 153.93 MiB; Qwen-4B: 5.56 → 376.65 MiB; LongMemEval Qwen-4B: 1,460.4 MiB) แม้ SQ4 จะช่วยลดลง 81.4–85.9% แต่ยังใหญ่กว่าเดิม ~10 เท่า (26.17 และ 57.27 MiB)\n• Query adaptation ไม่ได้ช่วยทุกโมเดลและทุกงาน: บน Llama-NV-Embed-Reasoning-3B ค่าเฉลี่ยลดลงเล็กน้อยเทียบ training-free (79.6/67.4 → 79.5/66.8), EmbeddingGemma-300M แทบไม่เปลี่ยนหลังปัดทศนิยม, และ Qwen3-8B บน ESG-Reports ลดลง (65.1 → 58.3 Recall@10)\n• ในบางงานยังแพ้ระบบเฉพาะทางหรือ lexical: บน PeerQA ตามหลัง ColBERTv2 (44.3/34.9 vs 44.5/36.0 บน 0.6B) และบน MLDR ตามหลัง BM25 ด้าน Recall@10 (96.0 vs 100.0) และ XTR ด้าน NDCG@10 (82.5 vs 88.2)\n• หมวดหมู่เฉพาะและ QA บางจุดไม่เพิ่มสุทธิ: LoCoMo open-domain มี 9 recoveries แต่ 10 reverse transitions (สุทธิ -1), LongMemEval QA บน Qwen3-8B accuracy ลดลง (74.0 → 73.8%), และบน LoCoMo training-free Qwen-4B คะแนนลดลงเมื่อ k > 32\n• ขอบเขตการประเมิน: ทดลองเฉพาะชุด LMEB 8 ชุด (ไม่ทดสอบหลายภาษา/ไทย), ไม่ระบุรุ่น GPU ที่ใช้จับเวลา, และไม่ได้ทดลองเทียบกับ Late Chunking (Günther et al., 2024) หรือ InSeNT (Conti et al., 2025) โดยตรงในตารางผลลัพธ์",
+  "limitations_nf": false,
+  "code_url": "",
+  "code_url_nf": true,
+  "relevance": "⭐ น่าสนใจ — ต่อยอดได้",
+  "free_note": "เชื่อมโยงกับโปรเจกต์เรา (beyondfinal2026.md `## เกี่ยวกับงานเรา`, status: read full PDF, reproduced: partial [R69]):\n- แก้ปัญหาหลักเดียวกันคือ whole-vector pooling กลืน/ยุบรายละเอียดเฉพาะจุด (local evidence) แบบ training-free แต่แก้คนละขั้น: เราแก้ก่อน/ระหว่าง pooling (`N2 / P-pool + z-max`) เพื่อคงขนาด index แบบ single-vector (`O(M·d)`) ส่วนงานนี้เก็บ contextual token states ทั้งหมดไว้จับคู่ระดับ token (`O(Nd + M·d)`) แล้วทำ sparse matching + missing-score fallback (`t_i`)\n- จุดร่วม/จุดต่อยอดสำคัญ: งานนี้ใช้ **query-wise z-score standardization** (`s_hat = (s - μ)/σ`) เพื่อรวมคะแนน local token matching กับ global pooled score ซึ่งสอดคล้องกับแนวคิด normalization (`z-max`) ของเรา และยืนยันว่า frozen token states มีสัญญาณ local evidence ที่แม่นยำซ่อนอยู่แล้ว\n- ข้อสังเกตสำหรับงานเรา: งานนี้ต้องแลกด้วยพื้นที่เก็บ index ระดับ token ที่ใหญ่กว่า single-vector มาก (5.56 → 376.65 MiB บน Qwen-4B LoCoMo หรือ 57.27 MiB หลัง SQ4) จึงเป็นเหตุผลสนับสนุนว่าทำไมแนวทางของเรายังมีจุดแข็งด้าน storage และใน paper นี้ยังไม่ได้เทียบกับ Late Chunking (Günther 2024) โดยตรง\n\n[R69 Clean Repro & Transfer Summary — beyondfinal_eval.py]:\n- Part A (Qwen3-8B 4-bit + Jina-v3): บน covid-qa (n=1,111) ทำซ้ำผลได้ตรง (78.6/63.8 → 83.0/67.1, +4.4 R@10 / +3.3 N@10); per-dim SQ4 รักษาคะแนนใกล้ FP16 (66.4 vs 67.1, แต่ per-token SQ4 พังเหลือ 53.0 เพราะ outlier activation ใน Qwen3); บน esg-reports ConTEB Jina-v3 พุ่ง +12.0 (39.3 → 51.3) แต่ Qwen3-8B ตก (-12.9) จาก causal dilution\n- Part B (Jina-v3 ConTEB 5 + NitiBench): BeyondFinal ชนะขาดเมื่อคำตอบครบใน chunk (covid-qa 68.4 vs z(n,N2) 51.5, narrative-qa 82.2 vs 73.4, niti 78.0 vs 68.4; ALL6 mean 48.1 → 56.4, SQ4 56.4) แต่แพ้ขาดเมื่อขาดบริบทหัวเอกสาร (football 27.1 vs 65.1, geography 68.6 vs 90.1, insurance 14.4 vs 86.0) และใช้ index 80–180× (FP16) / 21–45× (SQ4) เทียบ 2× ของ z(n,N2); ส่วน Late-BF ยก football ขึ้น 53.6 → 63.6",
+  "updated_at": "อ่านฉบับเต็ม + ทำซ้ำ clean implementation ใน R69 (reproduced: partial)"
+}

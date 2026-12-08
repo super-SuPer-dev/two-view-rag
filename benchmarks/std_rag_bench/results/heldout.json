@@ -1,0 +1,173 @@
+{
+ "us-presidents / J2s": {
+  "naive": 68.22,
+  "late": 81.61,
+  "N2": 87.29,
+  "z-max": 83.39,
+  "zmax_vs_naive_CI": [
+   11.72,
+   18.67
+  ]
+ },
+ "scientists / J2s": {
+  "naive": 76.66,
+  "late": 75.02,
+  "N2": 84.82,
+  "z-max": 84.08,
+  "zmax_vs_naive_CI": [
+   3.76,
+   11.09
+  ]
+ },
+ "companies / J2s": {
+  "naive": 67.27,
+  "late": 78.88,
+  "N2": 84.38,
+  "z-max": 81.38,
+  "zmax_vs_naive_CI": [
+   10.83,
+   17.52
+  ]
+ },
+ "physicists / J2s": {
+  "naive": 56.66,
+  "late": 73.45,
+  "N2": 76.95,
+  "z-max": 74.1,
+  "zmax_vs_naive_CI": [
+   13.51,
+   21.19
+  ]
+ },
+ "authors / J2s": {
+  "naive": 68.56,
+  "late": 75.37,
+  "N2": 82.01,
+  "z-max": 77.97,
+  "zmax_vs_naive_CI": [
+   6.54,
+   12.29
+  ]
+ },
+ "dates / J2s": {
+  "naive": 27.3,
+  "late": 22.59,
+  "N2": 44.59,
+  "z-max": 40.06,
+  "zmax_vs_naive_CI": [
+   11.8,
+   13.69
+  ]
+ },
+ "tech-qa / J2s": {
+  "naive": 34.28,
+  "late": 32.53,
+  "N2": 42.52,
+  "z-max": 42.06,
+  "zmax_vs_naive_CI": [
+   4.11,
+   11.62
+  ]
+ },
+ "maritime-qa / J2s": {
+  "naive": 43.47,
+  "late": 32.11,
+  "N2": 44.86,
+  "z-max": 45.61,
+  "zmax_vs_naive_CI": [
+   -2.11,
+   6.73
+  ]
+ },
+ "us-presidents / J3": {
+  "naive": 66.25,
+  "late": 89.37,
+  "N2": 91.78,
+  "z-max": 86.37,
+  "zmax_vs_naive_CI": [
+   16.38,
+   23.84
+  ]
+ },
+ "scientists / J3": {
+  "naive": 69.12,
+  "late": 92.25,
+  "N2": 92.91,
+  "z-max": 78.07,
+  "zmax_vs_naive_CI": [
+   5.87,
+   12.01
+  ]
+ },
+ "companies / J3": {
+  "naive": 70.04,
+  "late": 88.4,
+  "N2": 88.64,
+  "z-max": 86.66,
+  "zmax_vs_naive_CI": [
+   13.26,
+   20.25
+  ]
+ },
+ "physicists / J3": {
+  "naive": 51.04,
+  "late": 89.07,
+  "N2": 88.89,
+  "z-max": 74.55,
+  "zmax_vs_naive_CI": [
+   19.63,
+   27.73
+  ]
+ },
+ "authors / J3": {
+  "naive": 65.04,
+  "late": 91.53,
+  "N2": 90.35,
+  "z-max": 80.58,
+  "zmax_vs_naive_CI": [
+   12.32,
+   18.67
+  ]
+ },
+ "dates / J3": {
+  "naive": 41.13,
+  "late": 37.58,
+  "N2": 64.6,
+  "z-max": 64.41,
+  "zmax_vs_naive_CI": [
+   21.82,
+   24.73
+  ]
+ },
+ "tech-qa / J3": {
+  "naive": 42.68,
+  "late": 41.94,
+  "N2": 50.53,
+  "z-max": 50.75,
+  "zmax_vs_naive_CI": [
+   3.69,
+   12.5
+  ]
+ },
+ "maritime-qa / J3": {
+  "naive": 53.75,
+  "late": 23.06,
+  "N2": 56.77,
+  "z-max": 57.06,
+  "zmax_vs_naive_CI": [
+   -2.87,
+   10.07
+  ]
+ },
+ "FiQA/J2s": {
+  "naive": 33.26,
+  "N2": 33.73,
+  "z-max": 33.4,
+  "late": 33.84
+ },
+ "summary": {
+  "mean_regret": 3.83,
+  "max_regret": 14.84,
+  "n": 17
+ }
+}

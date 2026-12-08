@@ -1,0 +1,59 @@
+# REPORT บทคัดย่อ → {{v}} / {{calc}} (ใช้ path เดียวกับหัวข้อที่อ้างถึง; ค่าตั้งเช่น 64–128 token, 1,000 เวกเตอร์, 0.30 คงเป็นข้อความ)
+# ข้อ 1 [R4, R18] — 3.1 / 3.2
+REPORT.md ;; (cosine ระหว่างมาตราติดกัน ⟦0.76⟧ → 0.98 ;; v diag_late_niti.json :: short (<= 8,192 token) :: late-self :: adj_cos | .2f
+REPORT.md ;; (cosine ระหว่างมาตราติดกัน 0.76 → ⟦0.98⟧ ;; v diag_late_niti.json :: short (<= 8,192 token) :: late-law :: adj_cos | .2f
+REPORT.md ;; NitiBench jina-v3 MRR@10 ⟦0.688⟧ → 0.291) ;; v head_local.json :: niti_J3 :: naive :: score | .3f
+REPORT.md ;; NitiBench jina-v3 MRR@10 0.688 → ⟦0.291⟧) ;; v head_local.json :: niti_J3 :: ทั้งเอกสาร :: score | .3f
+REPORT.md ;; (ConTEB football ⟦26.0⟧ → 53.6) ;; v head_local.json :: conteb_football_J3 :: naive :: score | .1f
+REPORT.md ;; (ConTEB football 26.0 → ⟦53.6⟧) ;; v head_local.json :: conteb_football_J3 :: ทั้งเอกสาร :: score | .1f
+# ข้อ 2 [R27, R34, R35] — 4.1 / 4.5
+REPORT.md ;; (NitiBench ⟦65.8⟧ vs 46.0) ;; v prefix_baseline.json :: NitiBench / J3 :: P-pool | .1f
+REPORT.md ;; (NitiBench 65.8 vs ⟦46.0⟧) ;; v prefix_baseline.json :: NitiBench / J3 :: P-text | .1f
+REPORT.md ;; ConTEB insurance (⟦12⟧ → 89), squad ;; v prefix_baseline.json :: ConTEB insurance / J3 :: P-pool | .0f
+REPORT.md ;; ConTEB insurance (12 → ⟦89⟧), squad ;; v prefix_baseline.json :: ConTEB insurance / J3 :: N2 | .0f
+REPORT.md ;; squad (⟦63⟧ → 69) ;; v groupD.json :: squad-conteb-eval/J2s :: P-pool | .0f
+REPORT.md ;; squad (63 → ⟦69⟧) ;; v groupD.json :: squad-conteb-eval/J2s :: N2 | .0f
+REPORT.md ;; (naive ⟦10⟧ → ±32 21–23) ;; v crawler_eval.json :: J3 :: naive :: ndcg10 | .0f
+REPORT.md ;; (naive 10 → ±32 ⟦21⟧–23) ;; v crawler_eval.json :: * :: ±32 :: ndcg10 | min .0f
+REPORT.md ;; (naive 10 → ±32 21–⟦23⟧) ;; v crawler_eval.json :: * :: ±32 :: ndcg10 | max .0f
+# ข้อ 3 [R24, R25, R34, R36, R41] — 4.4 / 4.5
+REPORT.md ;; บน ⟦25⟧ การทดลองที่ไม่ได้ใช้เลือกค่า ;; v zpool.json :: summary :: held-out รวม B+C :: n | d
+REPORT.md ;; ดีกว่า naive ได้ถึง ⟦+23.5⟧ จุด ;; calc max([v["z(n,N2)"] - v["naive"] for v in [zpool.json :: B :: *] + [zpool.json :: C :: *]]) | +.1f
+REPORT.md ;; (⟦−5.4⟧, us_constitution; ;; calc min([v["z(n,N2)"] - v["naive"] for v in [zpool.json :: B :: *] + [zpool.json :: C :: *]]) | .1f
+REPORT.md ;; jina-v3 บน mldr ⟦−2.5⟧ [R41]) ;; calc [big_j3.json :: mldr-conteb-eval :: z(n,N2)] - [big_j3.json :: mldr-conteb-eval :: naive] | .1f
+REPORT.md ;; ยืนยันอีกรอบกับ ⟦9⟧ การทดลอง ;; v groupD.json :: *-summary | count d
+REPORT.md ;; (แย่กว่า naive ไม่เกิน ⟦2.0⟧) ;; calc -[groupD.json :: summary :: z(n,N2) :: worst_vs_naive] | .1f
+REPORT.md ;; ดีกว่า naive เฉลี่ย ⟦+15⟧ ถึง +22 จุด ;; calc min(mean([v["z(n,N2)"] - v["naive"] for v in [strong_models.json :: *~Nom15]]), mean([v["z(n,N2)"] - v["naive"] for v in [strong_models.json :: *~ME5L]])) | +.0f
+REPORT.md ;; ดีกว่า naive เฉลี่ย +15 ถึง ⟦+22⟧ จุด ;; calc max(mean([v["z(n,N2)"] - v["naive"] for v in [strong_models.json :: *~Nom15]]), mean([v["z(n,N2)"] - v["naive"] for v in [strong_models.json :: *~ME5L]])) | +.0f
+# ข้อ 4 [R22, R44, R45] — เสียมากสุดของ z-max เทียบ max(naive, N2) บนกลุ่ม B (scientists J3)
+REPORT.md ;; ระหว่าง naive กับ N2 ได้ถึง ⟦15⟧ จุดบนชุดชีวประวัติ ;; calc max([max(v["naive"], v["N2"]) - v["z(n,N2)"] for v in [zpool.json :: B :: *]]) | .0f
+REPORT.md ;; ชนะ z-max ทั้ง 4 ตัววัดบน ⟦69⟧ การทดลอง ;; calc count([v for v in [corpus_select.json :: *] if "score" in v]) | d
+REPORT.md ;; กับโมเดลใหม่ 3 ตัว (⟦63⟧ การทดลอง) ;; calc count([v for v in [validate_rule.json :: *] if "score" in v]) | d
+REPORT.md ;; ต่ำกว่าเกณฑ์เพียง ⟦0.003⟧) ;; calc 0.30 - [validate_rule.json :: C|mldr-conteb-eval|Nom :: stats :: first_gap] | .3f
+# ข้อ 5 [R26, R37]
+REPORT.md ;; top-5) ตอบถูก ⟦17⟧ → 46 จาก 49 ;; v e2e_manual_review.json :: football :: naive :: correct | d
+REPORT.md ;; top-5) ตอบถูก 17 → ⟦46⟧ จาก 49 ;; v e2e_manual_review.json :: football :: z-max :: correct | d
+REPORT.md ;; top-5) ตอบถูก 17 → 46 จาก ⟦49⟧ ;; v e2e_manual_review.json :: football :: n_differ | d
+REPORT.md ;; คำตอบผิดอย่างมั่นใจลดจาก ⟦11⟧ เหลือ 1; ;; v e2e_manual_review.json :: football :: naive :: wrong_confident | d
+REPORT.md ;; คำตอบผิดอย่างมั่นใจลดจาก 11 เหลือ ⟦1⟧; ;; v e2e_manual_review.json :: football :: N2 :: wrong | d
+REPORT.md ;; ด้วยคำถามใหม่อีก ⟦120⟧ ข้อต่อชุด ;; v e2e_big_scores.json :: football :: n | d
+REPORT.md ;; (ตอบไม่ทราบ ⟦48⟧% → 23%) ;; v e2e_big_scores.json :: football :: naive :: unknown | %.0f
+REPORT.md ;; (ตอบไม่ทราบ 48% → ⟦23⟧%) ;; v e2e_big_scores.json :: football :: z-max :: unknown | %.0f
+# ข้อ 6 [R28]
+REPORT.md ;; (football ⟦63.9⟧ vs 25.3) ;; v paper_reported.json :: conti2025_insent :: InSeNT :: football | .1f
+REPORT.md ;; (football 63.9 vs ⟦25.3⟧) ;; v insent_eval_p1_e1.json :: football :: InSeNT-late | .1f
+# ข้อ 7 [R48–R53]
+REPORT.md ;; cross-encoder reranker, ⟦22⟧ ชุด) ;; v std_pipeline.json :: * | count d
+REPORT.md ;; (football ⟦37.3⟧ vs dense z-max ;; v std_pipeline.json :: A|football :: STD :: nDCG@10 | .1f
+REPORT.md ;; vs dense z-max ⟦65.9⟧) ;; v std_pipeline.json :: A|football :: D-z :: nDCG@10 | .1f
+REPORT.md ;; ร่วมกับ dense z-max ได้ nDCG@10 ⟦69.7⟧ → 74.4 ;; v std_pipeline.json :: * :: STD :: nDCG@10 | mean .1f
+REPORT.md ;; ร่วมกับ dense z-max ได้ nDCG@10 69.7 → ⟦74.4⟧ ;; v std_pipeline.json :: * :: STD+ours+zR :: nDCG@10 | mean .1f
+REPORT.md ;; (ดีขึ้นมีนัยสำคัญ ⟦14⟧ / แย่ลง 1 จาก 22 ชุด; ;; calc count([c for c in [std_pipeline.json :: * :: STD+ours+zR − STD] if c[1] > 0]) | d
+REPORT.md ;; (ดีขึ้นมีนัยสำคัญ 14 / แย่ลง ⟦1⟧ จาก 22 ชุด; ;; calc count([c for c in [std_pipeline.json :: * :: STD+ours+zR − STD] if c[2] < 0]) | d
+REPORT.md ;; (ดีขึ้นมีนัยสำคัญ 14 / แย่ลง 1 จาก ⟦22⟧ ชุด; ;; v std_pipeline.json :: * | count d
+REPORT.md ;; คำตอบ covid-qa แย่ลงเล็กน้อย (⟦−0.029⟧ F1) ;; v std_pipeline_scores.json :: covid-qa :: STD+ours+zR − STD :: 0 | .3f
+REPORT.md ;; (แบบที่ล็อกก่อนรัน) ได้ ⟦76.3⟧ และแก้ insurance ;; v std_pipeline2.json :: * :: STD+ours+zN2R :: nDCG@10 | mean .1f
+REPORT.md ;; ที่พังทุกแบบ (⟦10.6⟧ → 70.8) ;; v std_pipeline2.json :: A|insurance :: STD+ours+zR :: nDCG@10 | .1f
+REPORT.md ;; ที่พังทุกแบบ (10.6 → ⟦70.8⟧) ;; v std_pipeline2.json :: A|insurance :: STD+ours+zN2R :: nDCG@10 | .1f
+REPORT.md ;; และ covid-qa ⟦572⟧ ข้อไม่ต่างจาก STD ;; v e2e_more_scores.json :: covid-qa :: n | d
+REPORT.md ;; ข้อไม่ต่างจาก STD (⟦−0.003⟧) (หัวข้อ 5.1) ;; v e2e_more_scores.json :: covid-qa :: STD+ours+zsumN2 − STD :: 0 | .3f

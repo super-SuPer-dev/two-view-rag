@@ -1,0 +1,3089 @@
+{
+ "delta": 0.5,
+ "guard": 2.0,
+ "per_set": {
+  "gte": {
+   "B|scientists": {
+    "n_q": 108,
+    "n_chunks": 47,
+    "level": {
+     "naive|c": 84.2475,
+     "naive|zsum(c,n2)": 93.793,
+     "z|c": 84.2475,
+     "z|zsum(c,n2)": 93.793,
+     "n2only|c": 84.2475,
+     "n2only|zsum(c,n2)": 93.793
+    }
+   },
+   "A|insurance": {
+    "n_q": 120,
+    "n_chunks": 60,
+    "level": {
+     "naive|c": 16.1442,
+     "naive|zsum(c,n2)": 78.9176,
+     "z|c": 16.1807,
+     "z|zsum(c,n2)": 78.9176,
+     "n2only|c": 16.4216,
+     "n2only|zsum(c,n2)": 78.8085
+    }
+   },
+   "D|us_constitution:hard_test_8k": {
+    "n_q": 59,
+    "n_chunks": 77,
+    "level": {
+     "naive|c": 74.5322,
+     "naive|zsum(c,n2)": 76.3242,
+     "z|c": 74.6065,
+     "z|zsum(c,n2)": 76.2067,
+     "n2only|c": 74.5119,
+     "n2only|zsum(c,n2)": 76.6782
+    }
+   },
+   "D|us_constitution:test_8k": {
+    "n_q": 77,
+    "n_chunks": 77,
+    "level": {
+     "naive|c": 78.8778,
+     "naive|zsum(c,n2)": 81.3795,
+     "z|c": 78.9347,
+     "z|zsum(c,n2)": 81.2895,
+     "n2only|c": 78.8622,
+     "n2only|zsum(c,n2)": 81.6507
+    }
+   },
+   "B|physicists": {
+    "n_q": 171,
+    "n_chunks": 78,
+    "level": {
+     "naive|c": 65.621,
+     "naive|zsum(c,n2)": 84.0547,
+     "z|c": 65.5444,
+     "z|zsum(c,n2)": 83.6601,
+     "n2only|c": 65.6548,
+     "n2only|zsum(c,n2)": 83.4699
+    }
+   },
+   "B|authors": {
+    "n_q": 159,
+    "n_chunks": 72,
+    "level": {
+     "naive|c": 83.7962,
+     "naive|zsum(c,n2)": 95.5312,
+     "z|c": 83.6219,
+     "z|zsum(c,n2)": 95.5312,
+     "n2only|c": 83.823,
+     "n2only|zsum(c,n2)": 95.5312
+    }
+   },
+   "B|companies": {
+    "n_q": 174,
+    "n_chunks": 76,
+    "level": {
+     "naive|c": 76.2158,
+     "naive|zsum(c,n2)": 83.4017,
+     "z|c": 77.6373,
+     "z|zsum(c,n2)": 86.1586,
+     "n2only|c": 77.7758,
+     "n2only|zsum(c,n2)": 85.8209
+    }
+   },
+   "B|us_constitution": {
+    "n_q": 111,
+    "n_chunks": 111,
+    "level": {
+     "naive|c": 70.9842,
+     "naive|zsum(c,n2)": 74.0828,
+     "z|c": 71.2737,
+     "z|zsum(c,n2)": 74.1738,
+     "n2only|c": 71.3527,
+     "n2only|zsum(c,n2)": 74.2267
+    }
+   },
+   "B|us-presidents": {
+    "n_q": 183,
+    "n_chunks": 79,
+    "level": {
+     "naive|c": 77.9597,
+     "naive|zsum(c,n2)": 95.5708,
+     "z|c": 78.2138,
+     "z|zsum(c,n2)": 96.2235,
+     "n2only|c": 78.8068,
+     "n2only|zsum(c,n2)": 96.2474
+    }
+   },
+   "D|football-max:train": {
+    "n_q": 161,
+    "n_chunks": 242,
+    "level": {
+     "naive|c": 44.3918,
+     "naive|zsum(c,n2)": 46.7522,
+     "z|c": 45.4531,
+     "z|zsum(c,n2)": 46.6477,
+     "n2only|c": 44.8988,
+     "n2only|zsum(c,n2)": 46.5515
+    }
+   },
+   "B|maritime-qa": {
+    "n_q": 51,
+    "n_chunks": 834,
+    "level": {
+     "naive|c": 76.5159,
+     "naive|zsum(c,n2)": 79.097,
+     "z|c": 76.5159,
+     "z|zsum(c,n2)": 80.3492,
+     "n2only|c": 76.5393,
+     "n2only|zsum(c,n2)": 78.7811
+    }
+   },
+   "D|narrative_qa_non_0:train": {
+    "n_q": 500,
+    "n_chunks": 1750,
+    "level": {
+     "naive|c": 90.5279,
+     "naive|zsum(c,n2)": 93.0162,
+     "z|c": 90.5279,
+     "z|zsum(c,n2)": 93.0355,
+     "n2only|c": 90.417,
+     "n2only|zsum(c,n2)": 92.7837
+    }
+   },
+   "B|tech-qa": {
+    "n_q": 119,
+    "n_chunks": 2309,
+    "level": {
+     "naive|c": 43.9819,
+     "naive|zsum(c,n2)": 51.219,
+     "z|c": 44.5645,
+     "z|zsum(c,n2)": 51.8418,
+     "n2only|c": 44.9432,
+     "n2only|zsum(c,n2)": 50.9739
+    }
+   },
+   "B|dates": {
+    "n_q": 500,
+    "n_chunks": 1507,
+    "level": {
+     "naive|c": 77.7953,
+     "naive|zsum(c,n2)": 86.5798,
+     "z|c": 83.9281,
+     "z|zsum(c,n2)": 95.829,
+     "n2only|c": 84.5788,
+     "n2only|zsum(c,n2)": 95.7629
+    }
+   },
+   "A|covid-qa": {
+    "n_q": 572,
+    "n_chunks": 3351,
+    "level": {
+     "naive|c": 80.3265,
+     "naive|zsum(c,n2)": 81.966,
+     "z|c": 80.437,
+     "z|zsum(c,n2)": 82.2283,
+     "n2only|c": 80.3912,
+     "n2only|zsum(c,n2)": 81.7185
+    }
+   },
+   "B|esg-reports": {
+    "n_q": 36,
+    "n_chunks": 3702,
+    "level": {
+     "naive|c": 50.3467,
+     "naive|zsum(c,n2)": 55.7669,
+     "z|c": 51.1438,
+     "z|zsum(c,n2)": 57.4613,
+     "n2only|c": 51.0803,
+     "n2only|zsum(c,n2)": 58.5937
+    }
+   },
+   "A|football": {
+    "n_q": 592,
+    "n_chunks": 6259,
+    "level": {
+     "naive|c": 37.6907,
+     "naive|zsum(c,n2)": 62.8327,
+     "z|c": 45.3501,
+     "z|zsum(c,n2)": 74.3329,
+     "n2only|c": 46.2802,
+     "n2only|zsum(c,n2)": 74.4766
+    }
+   },
+   "X|CRAwLeR-DK": {
+    "n_q": 158,
+    "n_chunks": 7743,
+    "level": {
+     "naive|c": 12.7058,
+     "naive|zsum(c,n2)": 16.445,
+     "z|c": 13.4368,
+     "z|zsum(c,n2)": 17.9706,
+     "n2only|c": 13.8094,
+     "n2only|zsum(c,n2)": 17.7294
+    }
+   },
+   "C|WangchanX": {
+    "n_q": 500,
+    "n_chunks": 5127,
+    "level": {
+     "naive|c": 58.6238,
+     "naive|zsum(c,n2)": 61.9943,
+     "z|c": 58.7383,
+     "z|zsum(c,n2)": 61.926,
+     "n2only|c": 58.5446,
+     "n2only|zsum(c,n2)": 61.9049
+    }
+   },
+   "A|NitiBench": {
+    "n_q": 610,
+    "n_chunks": 5127,
+    "level": {
+     "naive|c": 64.3342,
+     "naive|zsum(c,n2)": 68.9571,
+     "z|c": 64.5182,
+     "z|zsum(c,n2)": 68.7904,
+     "n2only|c": 65.1107,
+     "n2only|zsum(c,n2)": 68.6988
+    }
+   },
+   "C|mldr": {
+    "n_q": 500,
+    "n_chunks": 49069,
+    "level": {
+     "naive|c": 89.3107,
+     "naive|zsum(c,n2)": 89.026,
+     "z|c": 89.3117,
+     "z|zsum(c,n2)": 89.0254,
+     "n2only|c": 89.1178,
+     "n2only|zsum(c,n2)": 88.9342
+    }
+   },
+   "D|squad": {
+    "n_q": 500,
+    "n_chunks": 152586,
+    "level": {
+     "naive|c": 65.0906,
+     "naive|zsum(c,n2)": 70.8443,
+     "z|c": 67.1087,
+     "z|zsum(c,n2)": 73.6164,
+     "n2only|c": 67.8877,
+     "n2only|zsum(c,n2)": 73.3412
+    }
+   }
+  },
+  "bge": {
+   "B|scientists": {
+    "n_q": 108,
+    "n_chunks": 47,
+    "level": {
+     "naive|c": 87.8742,
+     "naive|zsum(c,n2)": 94.0402,
+     "z|c": 87.8742,
+     "z|zsum(c,n2)": 94.0402,
+     "n2only|c": 87.8742,
+     "n2only|zsum(c,n2)": 94.0402
+    }
+   },
+   "A|insurance": {
+    "n_q": 120,
+    "n_chunks": 60,
+    "level": {
+     "naive|c": 14.5492,
+     "naive|zsum(c,n2)": 77.5462,
+     "z|c": 14.79,
+     "z|zsum(c,n2)": 77.5462,
+     "n2only|c": 14.79,
+     "n2only|zsum(c,n2)": 77.5462
+    }
+   },
+   "D|us_constitution:hard_test_8k": {
+    "n_q": 59,
+    "n_chunks": 77,
+    "level": {
+     "naive|c": 81.6373,
+     "naive|zsum(c,n2)": 83.5425,
+     "z|c": 81.6373,
+     "z|zsum(c,n2)": 83.5425,
+     "n2only|c": 81.7116,
+     "n2only|zsum(c,n2)": 83.5425
+    }
+   },
+   "D|us_constitution:test_8k": {
+    "n_q": 77,
+    "n_chunks": 77,
+    "level": {
+     "naive|c": 85.2805,
+     "naive|zsum(c,n2)": 87.3897,
+     "z|c": 85.2805,
+     "z|zsum(c,n2)": 87.3897,
+     "n2only|c": 85.3374,
+     "n2only|zsum(c,n2)": 87.3897
+    }
+   },
+   "B|physicists": {
+    "n_q": 171,
+    "n_chunks": 78,
+    "level": {
+     "naive|c": 67.5827,
+     "naive|zsum(c,n2)": 81.8995,
+     "z|c": 67.5827,
+     "z|zsum(c,n2)": 81.8738,
+     "n2only|c": 67.6007,
+     "n2only|zsum(c,n2)": 81.658
+    }
+   },
+   "B|authors": {
+    "n_q": 159,
+    "n_chunks": 72,
+    "level": {
+     "naive|c": 82.7672,
+     "naive|zsum(c,n2)": 93.1753,
+     "z|c": 82.7672,
+     "z|zsum(c,n2)": 93.2577,
+     "n2only|c": 82.7857,
+     "n2only|zsum(c,n2)": 93.2577
+    }
+   },
+   "B|companies": {
+    "n_q": 174,
+    "n_chunks": 76,
+    "level": {
+     "naive|c": 77.2405,
+     "naive|zsum(c,n2)": 84.1807,
+     "z|c": 77.2556,
+     "z|zsum(c,n2)": 86.8425,
+     "n2only|c": 77.3436,
+     "n2only|zsum(c,n2)": 87.0203
+    }
+   },
+   "B|us_constitution": {
+    "n_q": 111,
+    "n_chunks": 111,
+    "level": {
+     "naive|c": 81.286,
+     "naive|zsum(c,n2)": 81.2686,
+     "z|c": 80.9535,
+     "z|zsum(c,n2)": 80.8805,
+     "n2only|c": 80.8879,
+     "n2only|zsum(c,n2)": 80.8399
+    }
+   },
+   "B|us-presidents": {
+    "n_q": 183,
+    "n_chunks": 79,
+    "level": {
+     "naive|c": 84.9977,
+     "naive|zsum(c,n2)": 93.9085,
+     "z|c": 85.1994,
+     "z|zsum(c,n2)": 93.9085,
+     "n2only|c": 85.271,
+     "n2only|zsum(c,n2)": 93.9085
+    }
+   },
+   "D|football-max:train": {
+    "n_q": 161,
+    "n_chunks": 242,
+    "level": {
+     "naive|c": 49.2513,
+     "naive|zsum(c,n2)": 49.0867,
+     "z|c": 50.1876,
+     "z|zsum(c,n2)": 50.5256,
+     "n2only|c": 51.0269,
+     "n2only|zsum(c,n2)": 50.4862
+    }
+   },
+   "B|maritime-qa": {
+    "n_q": 51,
+    "n_chunks": 834,
+    "level": {
+     "naive|c": 86.3491,
+     "naive|zsum(c,n2)": 83.2495,
+     "z|c": 85.8424,
+     "z|zsum(c,n2)": 83.2845,
+     "n2only|c": 85.8424,
+     "n2only|zsum(c,n2)": 83.9031
+    }
+   },
+   "D|narrative_qa_non_0:train": {
+    "n_q": 500,
+    "n_chunks": 1750,
+    "level": {
+     "naive|c": 92.8712,
+     "naive|zsum(c,n2)": 94.2898,
+     "z|c": 92.9716,
+     "z|zsum(c,n2)": 94.4827,
+     "n2only|c": 92.8107,
+     "n2only|zsum(c,n2)": 94.3704
+    }
+   },
+   "B|tech-qa": {
+    "n_q": 119,
+    "n_chunks": 2309,
+    "level": {
+     "naive|c": 40.8064,
+     "naive|zsum(c,n2)": 47.3531,
+     "z|c": 41.3109,
+     "z|zsum(c,n2)": 48.5331,
+     "n2only|c": 41.0476,
+     "n2only|zsum(c,n2)": 48.1526
+    }
+   },
+   "B|dates": {
+    "n_q": 500,
+    "n_chunks": 1507,
+    "level": {
+     "naive|c": 80.4745,
+     "naive|zsum(c,n2)": 86.633,
+     "z|c": 86.6538,
+     "z|zsum(c,n2)": 95.4397,
+     "n2only|c": 87.287,
+     "n2only|zsum(c,n2)": 95.3886
+    }
+   },
+   "A|covid-qa": {
+    "n_q": 572,
+    "n_chunks": 3351,
+    "level": {
+     "naive|c": 82.3167,
+     "naive|zsum(c,n2)": 83.9949,
+     "z|c": 82.4406,
+     "z|zsum(c,n2)": 84.0852,
+     "n2only|c": 82.2275,
+     "n2only|zsum(c,n2)": 83.7473
+    }
+   },
+   "B|esg-reports": {
+    "n_q": 36,
+    "n_chunks": 3702,
+    "level": {
+     "naive|c": 55.725,
+     "naive|zsum(c,n2)": 60.385,
+     "z|c": 56.6524,
+     "z|zsum(c,n2)": 61.4152,
+     "n2only|c": 56.6573,
+     "n2only|zsum(c,n2)": 62.5984
+    }
+   },
+   "A|football": {
+    "n_q": 592,
+    "n_chunks": 6259,
+    "level": {
+     "naive|c": 37.3207,
+     "naive|zsum(c,n2)": 61.693,
+     "z|c": 43.0267,
+     "z|zsum(c,n2)": 71.2785,
+     "n2only|c": 44.2321,
+     "n2only|zsum(c,n2)": 71.4307
+    }
+   },
+   "X|CRAwLeR-DK": {
+    "n_q": 158,
+    "n_chunks": 7743,
+    "level": {
+     "naive|c": 22.0618,
+     "naive|zsum(c,n2)": 26.4276,
+     "z|c": 24.2201,
+     "z|zsum(c,n2)": 30.9946,
+     "n2only|c": 24.712,
+     "n2only|zsum(c,n2)": 31.6579
+    }
+   },
+   "C|WangchanX": {
+    "n_q": 500,
+    "n_chunks": 5127,
+    "level": {
+     "naive|c": 78.9954,
+     "naive|zsum(c,n2)": 78.931,
+     "z|c": 79.1675,
+     "z|zsum(c,n2)": 78.8654,
+     "n2only|c": 78.7243,
+     "n2only|zsum(c,n2)": 78.2808
+    }
+   },
+   "A|NitiBench": {
+    "n_q": 610,
+    "n_chunks": 5127,
+    "level": {
+     "naive|c": 84.8878,
+     "naive|zsum(c,n2)": 84.4622,
+     "z|c": 84.6186,
+     "z|zsum(c,n2)": 84.2281,
+     "n2only|c": 84.7608,
+     "n2only|zsum(c,n2)": 84.2002
+    }
+   },
+   "C|mldr": {
+    "n_q": 500,
+    "n_chunks": 49069,
+    "level": {
+     "naive|c": 89.0392,
+     "naive|zsum(c,n2)": 90.4938,
+     "z|c": 89.0063,
+     "z|zsum(c,n2)": 90.6168,
+     "n2only|c": 88.9356,
+     "n2only|zsum(c,n2)": 90.4343
+    }
+   },
+   "D|squad": {
+    "n_q": 500,
+    "n_chunks": 152586,
+    "level": {
+     "naive|c": 71.486,
+     "naive|zsum(c,n2)": 74.3635,
+     "z|c": 72.8152,
+     "z|zsum(c,n2)": 77.9157,
+     "n2only|c": 73.5469,
+     "n2only|zsum(c,n2)": 78.5365
+    }
+   }
+  }
+ },
+ "summary": {
+  "gte": {
+   "all": {
+    "n_sets": 22,
+    "level": {
+     "naive|c": 64.5464,
+     "naive|zsum(c,n2)": 73.9796,
+     "z|c": 65.5134,
+     "z|zsum(c,n2)": 75.4095,
+     "n2only|c": 65.6843,
+     "n2only|zsum(c,n2)": 75.2944
+    },
+    "diff": {
+     "n2only − z|c": {
+      "mean": 0.1709,
+      "ci_lo": 0.0426,
+      "ci_hi": 0.2964,
+      "sig_up": 5,
+      "sig_down": 0,
+      "worst": -0.5542,
+      "worst_set": "D|football-max:train",
+      "best": 0.9302,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.2409,
+        0.0,
+        0.7227
+       ],
+       "D|us_constitution:hard_test_8k": [
+        -0.0946,
+        -0.2634,
+        0.0
+       ],
+       "D|us_constitution:test_8k": [
+        -0.0725,
+        -0.2018,
+        0.0
+       ],
+       "B|physicists": [
+        0.1104,
+        -0.2118,
+        0.5251
+       ],
+       "B|authors": [
+        0.2011,
+        -0.3636,
+        0.909
+       ],
+       "B|companies": [
+        0.1385,
+        -0.0784,
+        0.516
+       ],
+       "B|us_constitution": [
+        0.079,
+        0.0,
+        0.1818
+       ],
+       "B|us-presidents": [
+        0.5929,
+        0.1736,
+        1.1316
+       ],
+       "D|football-max:train": [
+        -0.5542,
+        -1.7411,
+        0.4964
+       ],
+       "B|maritime-qa": [
+        0.0235,
+        0.0,
+        0.0704
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.1109,
+        -0.3786,
+        0.0351
+       ],
+       "B|tech-qa": [
+        0.3786,
+        -0.9299,
+        1.7046
+       ],
+       "B|dates": [
+        0.6507,
+        0.182,
+        1.1629
+       ],
+       "A|covid-qa": [
+        -0.0457,
+        -0.7472,
+        0.6175
+       ],
+       "B|esg-reports": [
+        -0.0635,
+        -0.1906,
+        0.0
+       ],
+       "A|football": [
+        0.9302,
+        0.5409,
+        1.3609
+       ],
+       "X|CRAwLeR-DK": [
+        0.3726,
+        -1.0118,
+        1.6535
+       ],
+       "C|WangchanX": [
+        -0.1938,
+        -0.6574,
+        0.2546
+       ],
+       "A|NitiBench": [
+        0.5926,
+        0.0047,
+        1.204
+       ],
+       "C|mldr": [
+        -0.1939,
+        -0.6046,
+        0.0275
+       ],
+       "D|squad": [
+        0.779,
+        0.0369,
+        1.495
+       ]
+      }
+     },
+     "n2only − z|zsum(c,n2)": {
+      "mean": -0.1151,
+      "ci_lo": -0.3224,
+      "ci_hi": 0.0993,
+      "sig_up": 0,
+      "sig_down": 1,
+      "worst": -1.5681,
+      "worst_set": "B|maritime-qa",
+      "best": 1.1324,
+      "best_set": "B|esg-reports",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        -0.1091,
+        -0.3273,
+        0.0
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.4715,
+        -1.5505,
+        2.5598
+       ],
+       "D|us_constitution:test_8k": [
+        0.3612,
+        -1.217,
+        1.9993
+       ],
+       "B|physicists": [
+        -0.1902,
+        -0.6475,
+        0.0769
+       ],
+       "B|authors": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|companies": [
+        -0.3377,
+        -0.8624,
+        -0.0252
+       ],
+       "B|us_constitution": [
+        0.0529,
+        -0.7446,
+        0.8579
+       ],
+       "B|us-presidents": [
+        0.0239,
+        0.0,
+        0.0718
+       ],
+       "D|football-max:train": [
+        -0.0961,
+        -0.7988,
+        0.5626
+       ],
+       "B|maritime-qa": [
+        -1.5681,
+        -3.8751,
+        0.1359
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.2518,
+        -0.6133,
+        0.022
+       ],
+       "B|tech-qa": [
+        -0.8678,
+        -2.1388,
+        0.11
+       ],
+       "B|dates": [
+        -0.0661,
+        -0.364,
+        0.163
+       ],
+       "A|covid-qa": [
+        -0.5098,
+        -1.2163,
+        0.1744
+       ],
+       "B|esg-reports": [
+        1.1324,
+        -0.1643,
+        3.4441
+       ],
+       "A|football": [
+        0.1438,
+        -0.0046,
+        0.3318
+       ],
+       "X|CRAwLeR-DK": [
+        -0.2412,
+        -1.3463,
+        0.804
+       ],
+       "C|WangchanX": [
+        -0.0212,
+        -0.4418,
+        0.4085
+       ],
+       "A|NitiBench": [
+        -0.0916,
+        -0.5526,
+        0.3679
+       ],
+       "C|mldr": [
+        -0.0912,
+        -0.6039,
+        0.3089
+       ],
+       "D|squad": [
+        -0.2751,
+        -1.0776,
+        0.4444
+       ]
+      }
+     },
+     "z − naive|c": {
+      "mean": 0.967,
+      "ci_lo": 0.7967,
+      "ci_hi": 1.1538,
+      "sig_up": 5,
+      "sig_down": 0,
+      "worst": -0.1743,
+      "worst_set": "B|authors",
+      "best": 7.6594,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.0365,
+        0.0,
+        0.1096
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.0743,
+        0.0,
+        0.2228
+       ],
+       "D|us_constitution:test_8k": [
+        0.0569,
+        0.0,
+        0.1707
+       ],
+       "B|physicists": [
+        -0.0766,
+        -0.2297,
+        0.0
+       ],
+       "B|authors": [
+        -0.1743,
+        -0.5454,
+        0.0226
+       ],
+       "B|companies": [
+        1.4215,
+        0.4921,
+        2.5973
+       ],
+       "B|us_constitution": [
+        0.2895,
+        0.0,
+        0.8395
+       ],
+       "B|us-presidents": [
+        0.2541,
+        0.0079,
+        0.6565
+       ],
+       "D|football-max:train": [
+        1.0613,
+        -0.2554,
+        2.8091
+       ],
+       "B|maritime-qa": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|tech-qa": [
+        0.5826,
+        -0.5212,
+        1.8123
+       ],
+       "B|dates": [
+        6.1329,
+        4.4556,
+        7.9589
+       ],
+       "A|covid-qa": [
+        0.1105,
+        -0.0054,
+        0.2804
+       ],
+       "B|esg-reports": [
+        0.7971,
+        0.0,
+        2.3276
+       ],
+       "A|football": [
+        7.6594,
+        6.2922,
+        9.0888
+       ],
+       "X|CRAwLeR-DK": [
+        0.731,
+        -0.5048,
+        2.0366
+       ],
+       "C|WangchanX": [
+        0.1145,
+        -0.1758,
+        0.3924
+       ],
+       "A|NitiBench": [
+        0.184,
+        -0.1126,
+        0.509
+       ],
+       "C|mldr": [
+        0.001,
+        -0.0107,
+        0.0137
+       ],
+       "D|squad": [
+        2.0181,
+        1.2187,
+        2.9238
+       ]
+      }
+     },
+     "z − naive|zsum(c,n2)": {
+      "mean": 1.4298,
+      "ci_lo": 1.1872,
+      "ci_hi": 1.6801,
+      "sig_up": 8,
+      "sig_down": 1,
+      "worst": -0.3946,
+      "worst_set": "B|physicists",
+      "best": 11.5002,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:hard_test_8k": [
+        -0.1175,
+        -0.3525,
+        0.0
+       ],
+       "D|us_constitution:test_8k": [
+        -0.09,
+        -0.2701,
+        0.0
+       ],
+       "B|physicists": [
+        -0.3946,
+        -0.9423,
+        -0.0256
+       ],
+       "B|authors": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|companies": [
+        2.757,
+        1.3285,
+        4.3969
+       ],
+       "B|us_constitution": [
+        0.0911,
+        -1.0083,
+        1.3245
+       ],
+       "B|us-presidents": [
+        0.6526,
+        0.0476,
+        1.4117
+       ],
+       "D|football-max:train": [
+        -0.1045,
+        -1.2608,
+        1.1729
+       ],
+       "B|maritime-qa": [
+        1.2522,
+        0.0,
+        3.0922
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.0193,
+        -0.3034,
+        0.3711
+       ],
+       "B|tech-qa": [
+        0.6228,
+        -0.7273,
+        2.2978
+       ],
+       "B|dates": [
+        9.2492,
+        6.8851,
+        11.7841
+       ],
+       "A|covid-qa": [
+        0.2622,
+        0.0277,
+        0.5628
+       ],
+       "B|esg-reports": [
+        1.6944,
+        0.223,
+        3.5863
+       ],
+       "A|football": [
+        11.5002,
+        9.1306,
+        13.9729
+       ],
+       "X|CRAwLeR-DK": [
+        1.5256,
+        0.0182,
+        3.1811
+       ],
+       "C|WangchanX": [
+        -0.0682,
+        -0.4731,
+        0.3278
+       ],
+       "A|NitiBench": [
+        -0.1667,
+        -0.5065,
+        0.1549
+       ],
+       "C|mldr": [
+        -0.0005,
+        -0.4409,
+        0.4582
+       ],
+       "D|squad": [
+        2.7721,
+        1.4646,
+        4.1901
+       ]
+      }
+     },
+     "n2only − naive|c": {
+      "mean": 1.138,
+      "ci_lo": 0.9335,
+      "ci_hi": 1.3519,
+      "sig_up": 7,
+      "sig_down": 0,
+      "worst": -0.1929,
+      "worst_set": "C|mldr",
+      "best": 8.5895,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.2774,
+        0.0,
+        0.7957
+       ],
+       "D|us_constitution:hard_test_8k": [
+        -0.0203,
+        -0.0608,
+        0.0
+       ],
+       "D|us_constitution:test_8k": [
+        -0.0155,
+        -0.0466,
+        0.0
+       ],
+       "B|physicists": [
+        0.0338,
+        -0.3063,
+        0.5071
+       ],
+       "B|authors": [
+        0.0268,
+        -0.5186,
+        0.5605
+       ],
+       "B|companies": [
+        1.56,
+        0.533,
+        2.7391
+       ],
+       "B|us_constitution": [
+        0.3685,
+        0.0276,
+        0.9952
+       ],
+       "B|us-presidents": [
+        0.8471,
+        0.3146,
+        1.5042
+       ],
+       "D|football-max:train": [
+        0.507,
+        -1.1092,
+        2.46
+       ],
+       "B|maritime-qa": [
+        0.0235,
+        0.0,
+        0.0704
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.1109,
+        -0.3786,
+        0.0351
+       ],
+       "B|tech-qa": [
+        0.9612,
+        -0.7479,
+        2.7441
+       ],
+       "B|dates": [
+        6.7835,
+        5.0464,
+        8.7109
+       ],
+       "A|covid-qa": [
+        0.0648,
+        -0.6524,
+        0.743
+       ],
+       "B|esg-reports": [
+        0.7335,
+        0.0,
+        2.2006
+       ],
+       "A|football": [
+        8.5895,
+        7.2096,
+        10.0277
+       ],
+       "X|CRAwLeR-DK": [
+        1.1036,
+        -0.5177,
+        2.6651
+       ],
+       "C|WangchanX": [
+        -0.0792,
+        -0.6403,
+        0.439
+       ],
+       "A|NitiBench": [
+        0.7766,
+        0.1135,
+        1.4707
+       ],
+       "C|mldr": [
+        -0.1929,
+        -0.6036,
+        0.025
+       ],
+       "D|squad": [
+        2.7971,
+        1.7074,
+        3.8845
+       ]
+      }
+     },
+     "n2only − naive|zsum(c,n2)": {
+      "mean": 1.3148,
+      "ci_lo": 0.9982,
+      "ci_hi": 1.6401,
+      "sig_up": 6,
+      "sig_down": 1,
+      "worst": -0.5848,
+      "worst_set": "B|physicists",
+      "best": 11.644,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        -0.1091,
+        -0.3273,
+        0.0
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.354,
+        -1.6678,
+        2.5312
+       ],
+       "D|us_constitution:test_8k": [
+        0.2712,
+        -1.3087,
+        1.9598
+       ],
+       "B|physicists": [
+        -0.5848,
+        -1.3089,
+        -0.0766
+       ],
+       "B|authors": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|companies": [
+        2.4192,
+        0.9517,
+        4.0888
+       ],
+       "B|us_constitution": [
+        0.144,
+        -1.1599,
+        1.5772
+       ],
+       "B|us-presidents": [
+        0.6766,
+        0.0715,
+        1.4833
+       ],
+       "D|football-max:train": [
+        -0.2007,
+        -1.4868,
+        1.2373
+       ],
+       "B|maritime-qa": [
+        -0.3159,
+        -2.8947,
+        1.991
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.2325,
+        -0.711,
+        0.2262
+       ],
+       "B|tech-qa": [
+        -0.2451,
+        -2.0985,
+        1.6895
+       ],
+       "B|dates": [
+        9.1831,
+        6.8201,
+        11.7252
+       ],
+       "A|covid-qa": [
+        -0.2475,
+        -1.005,
+        0.4716
+       ],
+       "B|esg-reports": [
+        2.8268,
+        0.5127,
+        5.7146
+       ],
+       "A|football": [
+        11.644,
+        9.2847,
+        14.1234
+       ],
+       "X|CRAwLeR-DK": [
+        1.2844,
+        -0.3786,
+        3.1294
+       ],
+       "C|WangchanX": [
+        -0.0894,
+        -0.6662,
+        0.4807
+       ],
+       "A|NitiBench": [
+        -0.2583,
+        -0.7706,
+        0.2545
+       ],
+       "C|mldr": [
+        -0.0918,
+        -0.7399,
+        0.5083
+       ],
+       "D|squad": [
+        2.497,
+        0.9819,
+        4.0458
+       ]
+      }
+     }
+    }
+   },
+   "large": {
+    "n_sets": 14,
+    "level": {
+     "naive|c": 61.6161,
+     "naive|zsum(c,n2)": 67.0414,
+     "z|c": 63.022,
+     "z|zsum(c,n2)": 69.0877,
+     "n2only|c": 63.2108,
+     "n2only|zsum(c,n2)": 68.8912
+    },
+    "diff": {
+     "n2only − z|c": {
+      "mean": 0.1889,
+      "ci_lo": -0.0031,
+      "ci_hi": 0.376,
+      "sig_up": 3,
+      "sig_down": 0,
+      "worst": -0.5542,
+      "worst_set": "D|football-max:train",
+      "best": 0.9302,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        0.079,
+        0.0,
+        0.1818
+       ],
+       "D|football-max:train": [
+        -0.5542,
+        -1.7526,
+        0.5404
+       ],
+       "B|maritime-qa": [
+        0.0235,
+        0.0,
+        0.0704
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.1109,
+        -0.3786,
+        0.0351
+       ],
+       "B|tech-qa": [
+        0.3786,
+        -0.9799,
+        1.6634
+       ],
+       "B|dates": [
+        0.6507,
+        0.1864,
+        1.1569
+       ],
+       "A|covid-qa": [
+        -0.0457,
+        -0.7422,
+        0.608
+       ],
+       "B|esg-reports": [
+        -0.0635,
+        -0.1906,
+        0.0
+       ],
+       "A|football": [
+        0.9302,
+        0.5387,
+        1.3568
+       ],
+       "X|CRAwLeR-DK": [
+        0.3726,
+        -0.9802,
+        1.6207
+       ],
+       "C|WangchanX": [
+        -0.1938,
+        -0.6753,
+        0.2347
+       ],
+       "A|NitiBench": [
+        0.5926,
+        -0.0189,
+        1.183
+       ],
+       "C|mldr": [
+        -0.1939,
+        -0.6046,
+        0.023
+       ],
+       "D|squad": [
+        0.779,
+        0.0078,
+        1.5159
+       ]
+      }
+     },
+     "n2only − z|zsum(c,n2)": {
+      "mean": -0.1965,
+      "ci_lo": -0.4645,
+      "ci_hi": 0.072,
+      "sig_up": 0,
+      "sig_down": 0,
+      "worst": -1.5681,
+      "worst_set": "B|maritime-qa",
+      "best": 1.1324,
+      "best_set": "B|esg-reports",
+      "per_set": {
+       "B|us_constitution": [
+        0.0529,
+        -0.7575,
+        0.8549
+       ],
+       "D|football-max:train": [
+        -0.0961,
+        -0.7764,
+        0.5765
+       ],
+       "B|maritime-qa": [
+        -1.5681,
+        -3.8751,
+        0.1359
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.2518,
+        -0.6171,
+        0.022
+       ],
+       "B|tech-qa": [
+        -0.8678,
+        -2.0931,
+        0.11
+       ],
+       "B|dates": [
+        -0.0661,
+        -0.3659,
+        0.1688
+       ],
+       "A|covid-qa": [
+        -0.5098,
+        -1.2456,
+        0.1575
+       ],
+       "B|esg-reports": [
+        1.1324,
+        -0.1643,
+        3.4441
+       ],
+       "A|football": [
+        0.1438,
+        -0.0047,
+        0.3359
+       ],
+       "X|CRAwLeR-DK": [
+        -0.2412,
+        -1.3257,
+        0.8029
+       ],
+       "C|WangchanX": [
+        -0.0212,
+        -0.4436,
+        0.4033
+       ],
+       "A|NitiBench": [
+        -0.0916,
+        -0.5601,
+        0.371
+       ],
+       "C|mldr": [
+        -0.0912,
+        -0.6389,
+        0.3214
+       ],
+       "D|squad": [
+        -0.2751,
+        -1.0873,
+        0.4544
+       ]
+      }
+     },
+     "z − naive|c": {
+      "mean": 1.4059,
+      "ci_lo": 1.1479,
+      "ci_hi": 1.6794,
+      "sig_up": 3,
+      "sig_down": 0,
+      "worst": 0.0,
+      "worst_set": "B|maritime-qa",
+      "best": 7.6594,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        0.2895,
+        0.0,
+        0.8333
+       ],
+       "D|football-max:train": [
+        1.0613,
+        -0.2607,
+        2.8365
+       ],
+       "B|maritime-qa": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|tech-qa": [
+        0.5826,
+        -0.5013,
+        1.8054
+       ],
+       "B|dates": [
+        6.1329,
+        4.4134,
+        7.9336
+       ],
+       "A|covid-qa": [
+        0.1105,
+        -0.0066,
+        0.28
+       ],
+       "B|esg-reports": [
+        0.7971,
+        0.0,
+        2.3276
+       ],
+       "A|football": [
+        7.6594,
+        6.3108,
+        9.1101
+       ],
+       "X|CRAwLeR-DK": [
+        0.731,
+        -0.4961,
+        2.0486
+       ],
+       "C|WangchanX": [
+        0.1145,
+        -0.1799,
+        0.3913
+       ],
+       "A|NitiBench": [
+        0.184,
+        -0.1112,
+        0.5063
+       ],
+       "C|mldr": [
+        0.001,
+        -0.0107,
+        0.0137
+       ],
+       "D|squad": [
+        2.0181,
+        1.2187,
+        2.9158
+       ]
+      }
+     },
+     "z − naive|zsum(c,n2)": {
+      "mean": 2.0464,
+      "ci_lo": 1.6807,
+      "ci_hi": 2.4176,
+      "sig_up": 6,
+      "sig_down": 0,
+      "worst": -0.1667,
+      "worst_set": "A|NitiBench",
+      "best": 11.5002,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        0.0911,
+        -1.0136,
+        1.3298
+       ],
+       "D|football-max:train": [
+        -0.1045,
+        -1.2699,
+        1.2023
+       ],
+       "B|maritime-qa": [
+        1.2522,
+        0.0,
+        3.0331
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.0193,
+        -0.3063,
+        0.3736
+       ],
+       "B|tech-qa": [
+        0.6228,
+        -0.7373,
+        2.2704
+       ],
+       "B|dates": [
+        9.2492,
+        6.8251,
+        11.8279
+       ],
+       "A|covid-qa": [
+        0.2622,
+        0.0279,
+        0.5552
+       ],
+       "B|esg-reports": [
+        1.6944,
+        0.213,
+        3.6295
+       ],
+       "A|football": [
+        11.5002,
+        9.1082,
+        13.9575
+       ],
+       "X|CRAwLeR-DK": [
+        1.5256,
+        0.0487,
+        3.1759
+       ],
+       "C|WangchanX": [
+        -0.0682,
+        -0.4776,
+        0.316
+       ],
+       "A|NitiBench": [
+        -0.1667,
+        -0.504,
+        0.1542
+       ],
+       "C|mldr": [
+        -0.0005,
+        -0.4372,
+        0.4527
+       ],
+       "D|squad": [
+        2.7721,
+        1.4613,
+        4.2057
+       ]
+      }
+     },
+     "n2only − naive|c": {
+      "mean": 1.5947,
+      "ci_lo": 1.2865,
+      "ci_hi": 1.9085,
+      "sig_up": 5,
+      "sig_down": 0,
+      "worst": -0.1929,
+      "worst_set": "C|mldr",
+      "best": 8.5895,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        0.3685,
+        0.0276,
+        0.9921
+       ],
+       "D|football-max:train": [
+        0.507,
+        -1.1534,
+        2.4321
+       ],
+       "B|maritime-qa": [
+        0.0235,
+        0.0,
+        0.0704
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.1109,
+        -0.3786,
+        0.0351
+       ],
+       "B|tech-qa": [
+        0.9612,
+        -0.7685,
+        2.6998
+       ],
+       "B|dates": [
+        6.7835,
+        5.0252,
+        8.6336
+       ],
+       "A|covid-qa": [
+        0.0648,
+        -0.6526,
+        0.7589
+       ],
+       "B|esg-reports": [
+        0.7335,
+        0.0,
+        2.2006
+       ],
+       "A|football": [
+        8.5895,
+        7.2061,
+        10.0703
+       ],
+       "X|CRAwLeR-DK": [
+        1.1036,
+        -0.506,
+        2.6819
+       ],
+       "C|WangchanX": [
+        -0.0792,
+        -0.6404,
+        0.4489
+       ],
+       "A|NitiBench": [
+        0.7766,
+        0.1154,
+        1.4673
+       ],
+       "C|mldr": [
+        -0.1929,
+        -0.6071,
+        0.025
+       ],
+       "D|squad": [
+        2.7971,
+        1.7318,
+        3.904
+       ]
+      }
+     },
+     "n2only − naive|zsum(c,n2)": {
+      "mean": 1.8499,
+      "ci_lo": 1.4058,
+      "ci_hi": 2.2996,
+      "sig_up": 4,
+      "sig_down": 0,
+      "worst": -0.3159,
+      "worst_set": "B|maritime-qa",
+      "best": 11.644,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        0.144,
+        -1.1483,
+        1.5475
+       ],
+       "D|football-max:train": [
+        -0.2007,
+        -1.5254,
+        1.2217
+       ],
+       "B|maritime-qa": [
+        -0.3159,
+        -2.8947,
+        2.127
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.2325,
+        -0.7173,
+        0.2262
+       ],
+       "B|tech-qa": [
+        -0.2451,
+        -2.0962,
+        1.6875
+       ],
+       "B|dates": [
+        9.1831,
+        6.827,
+        11.6961
+       ],
+       "A|covid-qa": [
+        -0.2475,
+        -1.0063,
+        0.4738
+       ],
+       "B|esg-reports": [
+        2.8268,
+        0.5559,
+        5.8099
+       ],
+       "A|football": [
+        11.644,
+        9.3059,
+        14.095
+       ],
+       "X|CRAwLeR-DK": [
+        1.2844,
+        -0.3883,
+        3.1167
+       ],
+       "C|WangchanX": [
+        -0.0894,
+        -0.6484,
+        0.4806
+       ],
+       "A|NitiBench": [
+        -0.2583,
+        -0.7663,
+        0.247
+       ],
+       "C|mldr": [
+        -0.0918,
+        -0.7401,
+        0.5015
+       ],
+       "D|squad": [
+        2.497,
+        0.9719,
+        4.0753
+       ]
+      }
+     }
+    }
+   },
+   "verdict": {
+    "H1": true,
+    "G": true,
+    "H2": true,
+    "broken_sets": [],
+    "result": "ยืนยัน"
+   }
+  },
+  "bge": {
+   "all": {
+    "n_sets": 22,
+    "level": {
+     "naive|c": 69.7637,
+     "naive|zsum(c,n2)": 77.1961,
+     "z|c": 70.557,
+     "z|zsum(c,n2)": 78.6794,
+     "n2only|c": 70.7006,
+     "n2only|zsum(c,n2)": 78.745
+    },
+    "diff": {
+     "n2only − z|c": {
+      "mean": 0.1436,
+      "ci_lo": 0.002,
+      "ci_hi": 0.2753,
+      "sig_up": 3,
+      "sig_down": 0,
+      "worst": -0.4432,
+      "worst_set": "C|WangchanX",
+      "best": 1.2054,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.0743,
+        0.0,
+        0.2228
+       ],
+       "D|us_constitution:test_8k": [
+        0.0569,
+        0.0,
+        0.1707
+       ],
+       "B|physicists": [
+        0.0179,
+        0.0,
+        0.0538
+       ],
+       "B|authors": [
+        0.0185,
+        -0.0272,
+        0.0827
+       ],
+       "B|companies": [
+        0.088,
+        0.0,
+        0.2158
+       ],
+       "B|us_constitution": [
+        -0.0655,
+        -0.2196,
+        0.026
+       ],
+       "B|us-presidents": [
+        0.0715,
+        0.0,
+        0.2146
+       ],
+       "D|football-max:train": [
+        0.8394,
+        -0.0779,
+        1.8343
+       ],
+       "B|maritime-qa": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.1609,
+        -0.4903,
+        0.0481
+       ],
+       "B|tech-qa": [
+        -0.2633,
+        -2.3391,
+        1.048
+       ],
+       "B|dates": [
+        0.6332,
+        0.226,
+        1.097
+       ],
+       "A|covid-qa": [
+        -0.2131,
+        -0.9584,
+        0.4871
+       ],
+       "B|esg-reports": [
+        0.0049,
+        -0.1203,
+        0.1349
+       ],
+       "A|football": [
+        1.2054,
+        0.8,
+        1.6706
+       ],
+       "X|CRAwLeR-DK": [
+        0.4919,
+        -1.3613,
+        2.1508
+       ],
+       "C|WangchanX": [
+        -0.4432,
+        -1.0606,
+        0.0763
+       ],
+       "A|NitiBench": [
+        0.1422,
+        -0.2001,
+        0.4926
+       ],
+       "C|mldr": [
+        -0.0707,
+        -0.5712,
+        0.2558
+       ],
+       "D|squad": [
+        0.7317,
+        0.1348,
+        1.4221
+       ]
+      }
+     },
+     "n2only − z|zsum(c,n2)": {
+      "mean": 0.0656,
+      "ci_lo": -0.0897,
+      "ci_hi": 0.2171,
+      "sig_up": 0,
+      "sig_down": 1,
+      "worst": -0.5845,
+      "worst_set": "C|WangchanX",
+      "best": 1.1831,
+      "best_set": "B|esg-reports",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:test_8k": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|physicists": [
+        -0.2158,
+        -0.6475,
+        0.0
+       ],
+       "B|authors": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|companies": [
+        0.1779,
+        -0.0097,
+        0.5322
+       ],
+       "B|us_constitution": [
+        -0.0406,
+        -0.1088,
+        0.0
+       ],
+       "B|us-presidents": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|football-max:train": [
+        -0.0394,
+        -1.0228,
+        0.8841
+       ],
+       "B|maritime-qa": [
+        0.6186,
+        0.0,
+        1.8557
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.1123,
+        -0.3786,
+        0.0416
+       ],
+       "B|tech-qa": [
+        -0.3805,
+        -1.6276,
+        0.3774
+       ],
+       "B|dates": [
+        -0.0511,
+        -0.2311,
+        0.0752
+       ],
+       "A|covid-qa": [
+        -0.338,
+        -1.1346,
+        0.3768
+       ],
+       "B|esg-reports": [
+        1.1831,
+        0.0,
+        2.711
+       ],
+       "A|football": [
+        0.1523,
+        -0.0167,
+        0.3969
+       ],
+       "X|CRAwLeR-DK": [
+        0.6633,
+        -1.4154,
+        2.5689
+       ],
+       "C|WangchanX": [
+        -0.5845,
+        -1.2393,
+        -0.048
+       ],
+       "A|NitiBench": [
+        -0.0279,
+        -0.3516,
+        0.2906
+       ],
+       "C|mldr": [
+        -0.1826,
+        -0.6,
+        0.0416
+       ],
+       "D|squad": [
+        0.6208,
+        -0.0025,
+        1.3278
+       ]
+      }
+     },
+     "z − naive|c": {
+      "mean": 0.7933,
+      "ci_lo": 0.6066,
+      "ci_hi": 0.9855,
+      "sig_up": 4,
+      "sig_down": 0,
+      "worst": -0.5067,
+      "worst_set": "B|maritime-qa",
+      "best": 6.1793,
+      "best_set": "B|dates",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.2409,
+        0.0,
+        0.7227
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:test_8k": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|physicists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|authors": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|companies": [
+        0.0152,
+        0.0,
+        0.0455
+       ],
+       "B|us_constitution": [
+        -0.3325,
+        -0.9975,
+        0.0
+       ],
+       "B|us-presidents": [
+        0.2017,
+        0.0,
+        0.605
+       ],
+       "D|football-max:train": [
+        0.9363,
+        -0.1388,
+        2.5804
+       ],
+       "B|maritime-qa": [
+        -0.5067,
+        -1.7004,
+        0.1803
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.1004,
+        -0.0058,
+        0.2803
+       ],
+       "B|tech-qa": [
+        0.5045,
+        -0.5848,
+        1.6771
+       ],
+       "B|dates": [
+        6.1793,
+        4.2928,
+        8.2132
+       ],
+       "A|covid-qa": [
+        0.1238,
+        -0.0125,
+        0.3229
+       ],
+       "B|esg-reports": [
+        0.9274,
+        -0.2136,
+        2.5552
+       ],
+       "A|football": [
+        5.706,
+        4.5529,
+        6.9241
+       ],
+       "X|CRAwLeR-DK": [
+        2.1582,
+        0.416,
+        3.9914
+       ],
+       "C|WangchanX": [
+        0.1722,
+        -0.0991,
+        0.4657
+       ],
+       "A|NitiBench": [
+        -0.2693,
+        -0.7239,
+        0.0574
+       ],
+       "C|mldr": [
+        -0.0329,
+        -0.0941,
+        0.0
+       ],
+       "D|squad": [
+        1.3292,
+        0.475,
+        2.2303
+       ]
+      }
+     },
+     "z − naive|zsum(c,n2)": {
+      "mean": 1.4833,
+      "ci_lo": 1.2538,
+      "ci_hi": 1.7262,
+      "sig_up": 7,
+      "sig_down": 1,
+      "worst": -0.3881,
+      "worst_set": "B|us_constitution",
+      "best": 9.5855,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:test_8k": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|physicists": [
+        -0.0256,
+        -0.0769,
+        0.0
+       ],
+       "B|authors": [
+        0.0823,
+        0.0,
+        0.247
+       ],
+       "B|companies": [
+        2.6618,
+        1.2494,
+        4.2708
+       ],
+       "B|us_constitution": [
+        -0.3881,
+        -1.0925,
+        0.0
+       ],
+       "B|us-presidents": [
+        0.0,
+        -0.605,
+        0.605
+       ],
+       "D|football-max:train": [
+        1.4389,
+        0.2234,
+        2.9245
+       ],
+       "B|maritime-qa": [
+        0.035,
+        0.0,
+        0.1051
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.1929,
+        0.0,
+        0.5119
+       ],
+       "B|tech-qa": [
+        1.18,
+        0.0058,
+        2.5422
+       ],
+       "B|dates": [
+        8.8067,
+        6.448,
+        11.3017
+       ],
+       "A|covid-qa": [
+        0.0904,
+        -0.1475,
+        0.3911
+       ],
+       "B|esg-reports": [
+        1.0302,
+        -0.2159,
+        2.6394
+       ],
+       "A|football": [
+        9.5855,
+        7.4373,
+        11.7277
+       ],
+       "X|CRAwLeR-DK": [
+        4.567,
+        2.2637,
+        7.0306
+       ],
+       "C|WangchanX": [
+        -0.0657,
+        -0.3175,
+        0.1471
+       ],
+       "A|NitiBench": [
+        -0.2341,
+        -0.5409,
+        -0.0021
+       ],
+       "C|mldr": [
+        0.123,
+        -0.0313,
+        0.3441
+       ],
+       "D|squad": [
+        3.5522,
+        2.2686,
+        4.8756
+       ]
+      }
+     },
+     "n2only − naive|c": {
+      "mean": 0.9369,
+      "ci_lo": 0.7068,
+      "ci_hi": 1.1709,
+      "sig_up": 6,
+      "sig_down": 0,
+      "worst": -0.5067,
+      "worst_set": "B|maritime-qa",
+      "best": 6.9114,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.2409,
+        0.0,
+        0.7227
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.0743,
+        0.0,
+        0.2228
+       ],
+       "D|us_constitution:test_8k": [
+        0.0569,
+        0.0,
+        0.1707
+       ],
+       "B|physicists": [
+        0.0179,
+        0.0,
+        0.0538
+       ],
+       "B|authors": [
+        0.0185,
+        -0.0272,
+        0.0827
+       ],
+       "B|companies": [
+        0.1032,
+        0.0083,
+        0.2298
+       ],
+       "B|us_constitution": [
+        -0.398,
+        -1.1416,
+        0.013
+       ],
+       "B|us-presidents": [
+        0.2732,
+        0.0,
+        0.7481
+       ],
+       "D|football-max:train": [
+        1.7756,
+        0.2405,
+        3.6287
+       ],
+       "B|maritime-qa": [
+        -0.5067,
+        -1.7004,
+        0.1803
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.0605,
+        -0.4129,
+        0.2288
+       ],
+       "B|tech-qa": [
+        0.2412,
+        -2.0794,
+        2.1814
+       ],
+       "B|dates": [
+        6.8125,
+        4.8375,
+        8.9565
+       ],
+       "A|covid-qa": [
+        -0.0893,
+        -0.8935,
+        0.6281
+       ],
+       "B|esg-reports": [
+        0.9323,
+        -0.265,
+        2.6669
+       ],
+       "A|football": [
+        6.9114,
+        5.6824,
+        8.2171
+       ],
+       "X|CRAwLeR-DK": [
+        2.6502,
+        0.237,
+        5.0423
+       ],
+       "C|WangchanX": [
+        -0.2711,
+        -0.9075,
+        0.2857
+       ],
+       "A|NitiBench": [
+        -0.1271,
+        -0.6712,
+        0.3431
+       ],
+       "C|mldr": [
+        -0.1036,
+        -0.6,
+        0.2404
+       ],
+       "D|squad": [
+        2.0609,
+        1.1158,
+        3.0787
+       ]
+      }
+     },
+     "n2only − naive|zsum(c,n2)": {
+      "mean": 1.5489,
+      "ci_lo": 1.2724,
+      "ci_hi": 1.8268,
+      "sig_up": 6,
+      "sig_down": 2,
+      "worst": -0.6502,
+      "worst_set": "C|WangchanX",
+      "best": 9.7378,
+      "best_set": "A|football",
+      "per_set": {
+       "B|scientists": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "A|insurance": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:hard_test_8k": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|us_constitution:test_8k": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "B|physicists": [
+        -0.2415,
+        -0.6987,
+        0.0
+       ],
+       "B|authors": [
+        0.0823,
+        0.0,
+        0.247
+       ],
+       "B|companies": [
+        2.8396,
+        1.3959,
+        4.4755
+       ],
+       "B|us_constitution": [
+        -0.4287,
+        -1.1798,
+        -0.013
+       ],
+       "B|us-presidents": [
+        0.0,
+        -0.605,
+        0.605
+       ],
+       "D|football-max:train": [
+        1.3995,
+        -0.052,
+        3.0504
+       ],
+       "B|maritime-qa": [
+        0.6536,
+        0.0,
+        1.9257
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.0805,
+        -0.298,
+        0.4591
+       ],
+       "B|tech-qa": [
+        0.7995,
+        -0.9902,
+        2.5846
+       ],
+       "B|dates": [
+        8.7556,
+        6.3608,
+        11.2944
+       ],
+       "A|covid-qa": [
+        -0.2476,
+        -1.0798,
+        0.5151
+       ],
+       "B|esg-reports": [
+        2.2134,
+        0.5252,
+        4.2181
+       ],
+       "A|football": [
+        9.7378,
+        7.5896,
+        11.967
+       ],
+       "X|CRAwLeR-DK": [
+        5.2303,
+        2.3738,
+        8.1736
+       ],
+       "C|WangchanX": [
+        -0.6502,
+        -1.2969,
+        -0.1011
+       ],
+       "A|NitiBench": [
+        -0.262,
+        -0.6713,
+        0.09
+       ],
+       "C|mldr": [
+        -0.0595,
+        -0.5508,
+        0.3051
+       ],
+       "D|squad": [
+        4.173,
+        2.7801,
+        5.6284
+       ]
+      }
+     }
+    }
+   },
+   "large": {
+    "n_sets": 14,
+    "level": {
+     "naive|c": 68.0622,
+     "naive|zsum(c,n2)": 71.6166,
+     "z|c": 69.2762,
+     "z|zsum(c,n2)": 73.7533,
+     "n2only|c": 69.4785,
+     "n2only|zsum(c,n2)": 73.8591
+    },
+    "diff": {
+     "n2only − z|c": {
+      "mean": 0.2023,
+      "ci_lo": -0.028,
+      "ci_hi": 0.411,
+      "sig_up": 3,
+      "sig_down": 0,
+      "worst": -0.4432,
+      "worst_set": "C|WangchanX",
+      "best": 1.2054,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        -0.0655,
+        -0.2196,
+        0.026
+       ],
+       "D|football-max:train": [
+        0.8394,
+        -0.0582,
+        1.8692
+       ],
+       "B|maritime-qa": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.1609,
+        -0.4903,
+        0.0481
+       ],
+       "B|tech-qa": [
+        -0.2633,
+        -2.292,
+        1.077
+       ],
+       "B|dates": [
+        0.6332,
+        0.2289,
+        1.0874
+       ],
+       "A|covid-qa": [
+        -0.2131,
+        -0.9829,
+        0.4838
+       ],
+       "B|esg-reports": [
+        0.0049,
+        -0.1203,
+        0.1349
+       ],
+       "A|football": [
+        1.2054,
+        0.8019,
+        1.6511
+       ],
+       "X|CRAwLeR-DK": [
+        0.4919,
+        -1.4152,
+        2.1597
+       ],
+       "C|WangchanX": [
+        -0.4432,
+        -1.0604,
+        0.0667
+       ],
+       "A|NitiBench": [
+        0.1422,
+        -0.1942,
+        0.4955
+       ],
+       "C|mldr": [
+        -0.0707,
+        -0.5503,
+        0.2587
+       ],
+       "D|squad": [
+        0.7317,
+        0.1279,
+        1.4395
+       ]
+      }
+     },
+     "n2only − z|zsum(c,n2)": {
+      "mean": 0.1058,
+      "ci_lo": -0.1297,
+      "ci_hi": 0.3459,
+      "sig_up": 0,
+      "sig_down": 1,
+      "worst": -0.5845,
+      "worst_set": "C|WangchanX",
+      "best": 1.1831,
+      "best_set": "B|esg-reports",
+      "per_set": {
+       "B|us_constitution": [
+        -0.0406,
+        -0.1088,
+        0.0
+       ],
+       "D|football-max:train": [
+        -0.0394,
+        -0.9921,
+        0.8909
+       ],
+       "B|maritime-qa": [
+        0.6186,
+        0.0,
+        1.8557
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.1123,
+        -0.3786,
+        0.0416
+       ],
+       "B|tech-qa": [
+        -0.3805,
+        -1.5923,
+        0.3864
+       ],
+       "B|dates": [
+        -0.0511,
+        -0.2363,
+        0.0751
+       ],
+       "A|covid-qa": [
+        -0.338,
+        -1.1081,
+        0.3863
+       ],
+       "B|esg-reports": [
+        1.1831,
+        0.0,
+        2.711
+       ],
+       "A|football": [
+        0.1523,
+        -0.0146,
+        0.3898
+       ],
+       "X|CRAwLeR-DK": [
+        0.6633,
+        -1.3652,
+        2.5865
+       ],
+       "C|WangchanX": [
+        -0.5845,
+        -1.2243,
+        -0.0569
+       ],
+       "A|NitiBench": [
+        -0.0279,
+        -0.3455,
+        0.2802
+       ],
+       "C|mldr": [
+        -0.1826,
+        -0.5964,
+        0.0416
+       ],
+       "D|squad": [
+        0.6208,
+        -0.0079,
+        1.3292
+       ]
+      }
+     },
+     "z − naive|c": {
+      "mean": 1.214,
+      "ci_lo": 0.9363,
+      "ci_hi": 1.5155,
+      "sig_up": 4,
+      "sig_down": 0,
+      "worst": -0.5067,
+      "worst_set": "B|maritime-qa",
+      "best": 6.1793,
+      "best_set": "B|dates",
+      "per_set": {
+       "B|us_constitution": [
+        -0.3325,
+        -0.9975,
+        0.0
+       ],
+       "D|football-max:train": [
+        0.9363,
+        -0.1388,
+        2.6036
+       ],
+       "B|maritime-qa": [
+        -0.5067,
+        -1.7004,
+        0.1803
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.1004,
+        -0.0058,
+        0.2832
+       ],
+       "B|tech-qa": [
+        0.5045,
+        -0.6138,
+        1.6863
+       ],
+       "B|dates": [
+        6.1793,
+        4.2697,
+        8.2234
+       ],
+       "A|covid-qa": [
+        0.1238,
+        -0.0125,
+        0.3213
+       ],
+       "B|esg-reports": [
+        0.9274,
+        -0.213,
+        2.6067
+       ],
+       "A|football": [
+        5.706,
+        4.5234,
+        6.9667
+       ],
+       "X|CRAwLeR-DK": [
+        2.1582,
+        0.438,
+        4.0218
+       ],
+       "C|WangchanX": [
+        0.1722,
+        -0.1023,
+        0.4602
+       ],
+       "A|NitiBench": [
+        -0.2693,
+        -0.7454,
+        0.053
+       ],
+       "C|mldr": [
+        -0.0329,
+        -0.0941,
+        0.0
+       ],
+       "D|squad": [
+        1.3292,
+        0.4801,
+        2.2058
+       ]
+      }
+     },
+     "z − naive|zsum(c,n2)": {
+      "mean": 2.1367,
+      "ci_lo": 1.7961,
+      "ci_hi": 2.4925,
+      "sig_up": 5,
+      "sig_down": 1,
+      "worst": -0.3881,
+      "worst_set": "B|us_constitution",
+      "best": 9.5855,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        -0.3881,
+        -1.0925,
+        0.0
+       ],
+       "D|football-max:train": [
+        1.4389,
+        0.2358,
+        2.8882
+       ],
+       "B|maritime-qa": [
+        0.035,
+        0.0,
+        0.1051
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.1929,
+        0.0,
+        0.5119
+       ],
+       "B|tech-qa": [
+        1.18,
+        -0.019,
+        2.5695
+       ],
+       "B|dates": [
+        8.8067,
+        6.423,
+        11.2671
+       ],
+       "A|covid-qa": [
+        0.0904,
+        -0.1497,
+        0.3828
+       ],
+       "B|esg-reports": [
+        1.0302,
+        -0.2159,
+        2.6669
+       ],
+       "A|football": [
+        9.5855,
+        7.4554,
+        11.8179
+       ],
+       "X|CRAwLeR-DK": [
+        4.567,
+        2.2733,
+        7.0843
+       ],
+       "C|WangchanX": [
+        -0.0657,
+        -0.3151,
+        0.1441
+       ],
+       "A|NitiBench": [
+        -0.2341,
+        -0.5413,
+        -0.0018
+       ],
+       "C|mldr": [
+        0.123,
+        -0.0313,
+        0.3476
+       ],
+       "D|squad": [
+        3.5522,
+        2.2969,
+        4.9193
+       ]
+      }
+     },
+     "n2only − naive|c": {
+      "mean": 1.4163,
+      "ci_lo": 1.0574,
+      "ci_hi": 1.777,
+      "sig_up": 5,
+      "sig_down": 0,
+      "worst": -0.5067,
+      "worst_set": "B|maritime-qa",
+      "best": 6.9114,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        -0.398,
+        -1.1416,
+        0.013
+       ],
+       "D|football-max:train": [
+        1.7756,
+        0.2578,
+        3.6554
+       ],
+       "B|maritime-qa": [
+        -0.5067,
+        -1.7004,
+        0.1803
+       ],
+       "D|narrative_qa_non_0:train": [
+        -0.0605,
+        -0.4103,
+        0.2313
+       ],
+       "B|tech-qa": [
+        0.2412,
+        -2.1205,
+        2.1647
+       ],
+       "B|dates": [
+        6.8125,
+        4.8919,
+        8.927
+       ],
+       "A|covid-qa": [
+        -0.0893,
+        -0.8725,
+        0.6434
+       ],
+       "B|esg-reports": [
+        0.9323,
+        -0.2652,
+        2.6452
+       ],
+       "A|football": [
+        6.9114,
+        5.6799,
+        8.1922
+       ],
+       "X|CRAwLeR-DK": [
+        2.6502,
+        0.2364,
+        4.9943
+       ],
+       "C|WangchanX": [
+        -0.2711,
+        -0.9353,
+        0.2844
+       ],
+       "A|NitiBench": [
+        -0.1271,
+        -0.6656,
+        0.3498
+       ],
+       "C|mldr": [
+        -0.1036,
+        -0.6,
+        0.2402
+       ],
+       "D|squad": [
+        2.0609,
+        1.1106,
+        3.0822
+       ]
+      }
+     },
+     "n2only − naive|zsum(c,n2)": {
+      "mean": 2.2425,
+      "ci_lo": 1.8196,
+      "ci_hi": 2.6617,
+      "sig_up": 5,
+      "sig_down": 2,
+      "worst": -0.6502,
+      "worst_set": "C|WangchanX",
+      "best": 9.7378,
+      "best_set": "A|football",
+      "per_set": {
+       "B|us_constitution": [
+        -0.4287,
+        -1.1988,
+        -0.013
+       ],
+       "D|football-max:train": [
+        1.3995,
+        -0.0996,
+        3.1255
+       ],
+       "B|maritime-qa": [
+        0.6536,
+        0.0,
+        1.9257
+       ],
+       "D|narrative_qa_non_0:train": [
+        0.0805,
+        -0.298,
+        0.473
+       ],
+       "B|tech-qa": [
+        0.7995,
+        -1.0065,
+        2.5252
+       ],
+       "B|dates": [
+        8.7556,
+        6.393,
+        11.2987
+       ],
+       "A|covid-qa": [
+        -0.2476,
+        -1.067,
+        0.5174
+       ],
+       "B|esg-reports": [
+        2.2134,
+        0.5401,
+        4.2831
+       ],
+       "A|football": [
+        9.7378,
+        7.6057,
+        11.9768
+       ],
+       "X|CRAwLeR-DK": [
+        5.2303,
+        2.2284,
+        8.2147
+       ],
+       "C|WangchanX": [
+        -0.6502,
+        -1.2907,
+        -0.0927
+       ],
+       "A|NitiBench": [
+        -0.262,
+        -0.6594,
+        0.0996
+       ],
+       "C|mldr": [
+        -0.0595,
+        -0.5656,
+        0.3061
+       ],
+       "D|squad": [
+        4.173,
+        2.8193,
+        5.5836
+       ]
+      }
+     }
+    }
+   },
+   "verdict": {
+    "H1": true,
+    "G": true,
+    "H2": true,
+    "broken_sets": [],
+    "result": "ยืนยัน"
+   }
+  }
+ },
+ "check": {
+  "rerank_confirm": {
+   "n": 132,
+   "max_abs": 0.005,
+   "mean_abs": 0.0026
+  }
+ }
+}

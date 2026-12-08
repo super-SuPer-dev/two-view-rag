@@ -1,0 +1,174 @@
+{
+  "_seeded": true,
+  "problem": "การแบ่งเอกสาร (document chunking) เป็นขั้นตอนสำคัญของระบบ dense retrieval เพราะ chunk ที่เล็กเกินไปจะขาดบริบท ขณะที่ chunk ที่ใหญ่เกินไปจะทำให้เนื้อหาที่เกี่ยวข้องถูกเจือจางด้วยข้อมูลที่ไม่เกี่ยวหรือตัดแบ่งเนื้อหาที่เชื่อมโยงกัน แม้จะมีงานวิจัยเสนอวิธีใหม่ๆ หลายแนวทาง เช่น LLM-guided chunking (DenseX, LumberChunker) และ contextualized chunking (Late Chunking) แต่งานเหล่านี้ถูกพัฒนาและประเมินแยกกันบน benchmark และ embedding model ที่แทบไม่ซ้อนทับกัน: LumberChunker ทดสอบเฉพาะ in-document retrieval (GutenQA) ด้วย text-embedding-ada-002 โดยไม่ทดสอบ in-corpus retrieval หรือ contextualized chunking ส่วน Late Chunking ทดสอบเฉพาะ segmentation แบบง่าย (fixed-size, sentence, semantic) บน in-corpus retrieval (BEIR 4 ชุด) โดยไม่ทดสอบร่วมกับ LLM-guided segmentation หรือ in-document retrieval นอกจากนี้ งานก่อนหน้ายังไม่ควบคุมตัวแปรแฝงเรื่องขนาด chunk (chunk size) เพื่อแยกผลของคุณภาพการแบ่งขอบเขตออกจากความยาว chunk เอง",
+  "problem_nf": false,
+  "method": "งานวิจัยเชิง Taxonomy, Reproducibility และ Systematic Evaluation ที่จัดกรอบวิธี chunking ตาม 2 แกนหลัก (Figure 1):\n1) Segmentation Methods (6 วิธี ใน 2 ตระกูล):\n   - Structure-based: Paragraph (แบ่งที่ newline และลบ chunk ว่าง), Fixed-size (256 tokens, overlap 0), Sentence (regex แบ่งประโยคแล้วรวม 5 ประโยค/chunk)\n   - Semantic & LLM-guided: Semantic (LlamaIndex 0.13.6 SemanticSplitterNodeParser ใช้ jina-embeddings-v2-small-en, percentile threshold 95), Proposition (ใช้ Gemini-2.5-Flash ที่ T=0.0 แตกข้อความเป็น atomic facts), LumberChunker (ใช้ Gemini-2.5-Flash ที่ T=0.0 หา breakpoint ระหว่างย่อหน้าเมื่อเปลี่ยนหัวข้อ)\n2) Embedding-Chunking Ordering (2 รูปแบบ):\n   - Pre-embedding chunking (Pre-C): แบ่ง chunk ก่อนแล้ว embed แยกทีละ chunk\n   - Contextualized / Post-embedding chunking (Con-C / Late Chunking): ป้อนข้อความเข้าโมเดลตาม max context window (8,192 tokens หรือ 512 สำหรับ E5-large; ถ้ายาวกว่าให้แบ่งเป็นจำนวน window น้อยที่สุด) เพื่อสร้าง token-level embeddings ก่อนทำ mean pooling ตามขอบเขต chunk\nการประเมินผลทำซ้ำ (Reproducibility) และขยายผลบน 2 ภารกิจ: In-document retrieval (GutenQA, DCG@10, นับ overlap กับ ground-truth paragraph) และ In-corpus retrieval (BEIR 6 ชุด, nDCG@10, ใช้ MaxP รวมคะแนนระดับเอกสาร) ด้วย 4 mean-pooling models รวมถึงวิเคราะห์สหสัมพันธ์ขนาด chunk ต่อ query (RQ4, ประมาณ token ด้วย Jina-v3 tokenizer)",
+  "method_nf": false,
+  "chunking_methods": [
+    "Fixed-size / Token-based",
+    "Sentence-based",
+    "Structure / Section / Markdown-aware",
+    "Semantic Chunking (Embedding Similarity)",
+    "Proposition-based (Dense X)",
+    "Neural / LLM Boundary Classifier (LumberChunker, Chonky)",
+    "Late Chunking (Mean Pooling)"
+  ],
+  "chunking_methods_nf": false,
+  "chunk_config": "Paragraph: แบ่งที่อักขระขึ้นบรรทัดใหม่และลบ chunk ว่าง · Fixed-size: 256 tokens (overlap 0) · Sentence: regex splitter รวม 5 ประโยค/chunk · Semantic: LlamaIndex 0.13.6 SemanticSplitterNodeParser (jina-embeddings-v2-small-en, percentile threshold 95) · Proposition & LumberChunker: Gemini-2.5-Flash (T=0.0) · Con-C: max_ctx 8,192 tokens (Jina-v2, Jina-v3, Nomic) หรือ 512 tokens (E5-large) หากเกินแบ่งเป็นจำนวน window น้อยที่สุด · RQ4: ประมาณความยาว chunk ด้วย Jina-v3 tokenizer",
+  "chunk_config_nf": false,
+  "retrieval_mechanisms": [
+    "Dense Bi-Encoder (Cosine / Dot)",
+    "Post-hoc Pooling / Weighting / Whitening"
+  ],
+  "retrieval_mechanisms_nf": false,
+  "domains": [
+    "English (EN)",
+    "Long Narrative / Books",
+    "Finance / Reports",
+    "Medical / Clinical",
+    "Scientific / Academic Papers",
+    "Argumentative / Debate (ArguAna)"
+  ],
+  "domains_nf": false,
+  "datasets": [
+    {
+      "name": "GutenQA",
+      "url": "https://huggingface.co/datasets/LumberChunker/GutenQA"
+    },
+    {
+      "name": "BEIR (FiQA, ArguAna, SciDocs, TREC-COVID, SciFact, NFCorpus)",
+      "url": "https://github.com/beir-cellar/beir"
+    }
+  ],
+  "datasets_nf": false,
+  "models": [
+    {
+      "name": "jina-embeddings-v2-small-en",
+      "url": "https://huggingface.co/jinaai/jina-embeddings-v2-small-en"
+    },
+    {
+      "name": "jina-embeddings-v3",
+      "url": "https://huggingface.co/jinaai/jina-embeddings-v3"
+    },
+    {
+      "name": "nomic-embed-text-v1",
+      "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1"
+    },
+    {
+      "name": "multilingual-e5-large",
+      "url": "https://huggingface.co/intfloat/multilingual-e5-large"
+    },
+    {
+      "name": "text-embedding-ada-002 (OpenAI — Table 1 repro)",
+      "url": "https://platform.openai.com/docs/guides/embeddings"
+    },
+    {
+      "name": "Gemini-2.5-Flash (LLM-guided segmentation)",
+      "url": "https://ai.google.dev/"
+    }
+  ],
+  "models_nf": false,
+  "baselines": [
+    "Naive / Traditional Chunking",
+    "Late Chunking (Original / Jina)",
+    "Semantic Chunking",
+    "LumberChunker",
+    "Dense X (Propositions)"
+  ],
+  "baselines_nf": false,
+  "metrics": [
+    "nDCG@10",
+    "DCG@10",
+    "Throughput (docs/s)",
+    "Pearson Correlation (r)"
+  ],
+  "metrics_nf": false,
+  "need_train": "ไม่เกี่ยวข้อง (เช่น dataset / survey)",
+  "need_train_nf": false,
+  "need_llm": "ใช้ LLM ตอน Index / Chunking",
+  "need_llm_nf": false,
+  "cost_hw": "Processing Speed บน SciDocs: Paragraph-based 1,854 docs/s vs. LumberChunker 1.11 docs/s (ไม่ระบุสเปก GPU / หน่วยความจำ / ต้นทุน API)",
+  "cost_hw_nf": false,
+  "results_tables": [
+    {
+      "title": "Table 1 — ทำซ้ำผล LumberChunker บน GutenQA (text-embedding-ada-002)",
+      "analysis": "ยืนยันผลเดิมของ Duarte et al. (2024) ได้สำเร็จ: แม้ค่า DCG@10 สัมบูรณ์ต่างเล็กน้อยจากการเปลี่ยน Gemini-1.0-Pro เป็น Gemini-2.5-Flash และความไม่ deterministic ของ OpenAI API แต่อันดับยังเหมือนเดิม โดย LumberChunker ชนะวิธีอื่นทั้งหมด (0.5953 vs Paragraph 0.4879)",
+      "rows": [
+        {"exp": "Paragraph", "dataset": "GutenQA", "model": "text-embedding-ada-002", "metric": "DCG@10", "baseline": "0.4772 (Original)", "proposed": "0.4879 (Reproduced)", "delta": "+0.0107"},
+        {"exp": "Semantic (Jina-v2)", "dataset": "GutenQA", "model": "text-embedding-ada-002", "metric": "DCG@10", "baseline": "0.4314 (Original)", "proposed": "0.4457 (Reproduced)", "delta": "+0.0143"},
+        {"exp": "Proposition", "dataset": "GutenQA", "model": "text-embedding-ada-002", "metric": "DCG@10", "baseline": "0.4565 (Original)", "proposed": "0.4687 (Reproduced)", "delta": "+0.0122"},
+        {"exp": "LumberChunker", "dataset": "GutenQA", "model": "text-embedding-ada-002", "metric": "DCG@10", "baseline": "0.6099 (Original)", "proposed": "0.5953 (Reproduced)", "delta": "-0.0146 (อันดับ 1 คงเดิม)"}
+      ]
+    },
+    {
+      "title": "Table 2 — ทำซ้ำผล Late Chunking บน BEIR 4 ชุด (Jina-v2, Pre-C vs Con-C)",
+      "analysis": "ยืนยันผลของ Günther et al. (2024) ว่า Con-C ชนะ Pre-C อย่างสม่ำเสมอสำหรับ Fixed-size และ Sentence (เช่น NFCorpus Fixed-size 0.226 → 0.304) ยกเว้น Semantic splitting บน FiQA (0.303 → 0.223) และ TREC-COVID (0.662 → 0.625) ซึ่งคาดว่าเกิดจากความต่างของเวอร์ชัน LlamaIndex 0.13.6",
+      "rows": [
+        {"exp": "scifact — Fixed-size", "dataset": "SciFact", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.638 (Repro Pre-C; Orig 0.642)", "proposed": "0.652 (Repro Con-C; Orig 0.661)", "delta": "+0.014 (Orig +0.019)"},
+        {"exp": "scifact — Sentence", "dataset": "SciFact", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.655 (Repro Pre-C; Orig 0.647)", "proposed": "0.660 (Repro Con-C; Orig 0.652)", "delta": "+0.005 (Orig +0.005)"},
+        {"exp": "scifact — Semantic", "dataset": "SciFact", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.645 (Repro Pre-C; Orig 0.643)", "proposed": "0.650 (Repro Con-C; Orig 0.650)", "delta": "+0.005 (Orig +0.007)"},
+        {"exp": "nfcorpus — Fixed-size", "dataset": "NFCorpus", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.226 (Repro Pre-C; Orig 0.235)", "proposed": "0.304 (Repro Con-C; Orig 0.300)", "delta": "+0.078 (Orig +0.065)"},
+        {"exp": "nfcorpus — Sentence", "dataset": "NFCorpus", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.285 (Repro Pre-C; Orig 0.283)", "proposed": "0.302 (Repro Con-C; Orig 0.300)", "delta": "+0.017 (Orig +0.017)"},
+        {"exp": "nfcorpus — Semantic", "dataset": "NFCorpus", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.275 (Repro Pre-C; Orig 0.274)", "proposed": "0.293 (Repro Con-C; Orig 0.293)", "delta": "+0.018 (Orig +0.019)"},
+        {"exp": "fiqa — Fixed-size", "dataset": "FiQA", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.331 (Repro Pre-C; Orig 0.333)", "proposed": "0.337 (Repro Con-C; Orig 0.338)", "delta": "+0.006 (Orig +0.005)"},
+        {"exp": "fiqa — Sentence", "dataset": "FiQA", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.310 (Repro Pre-C; Orig 0.304)", "proposed": "0.341 (Repro Con-C; Orig 0.339)", "delta": "+0.031 (Orig +0.035)"},
+        {"exp": "fiqa — Semantic", "dataset": "FiQA", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.303 (Repro Pre-C; Orig 0.303)", "proposed": "0.223 (Repro Con-C; Orig 0.337)", "delta": "-0.080 (Orig +0.034)"},
+        {"exp": "trec-covid — Fixed-size", "dataset": "TREC-COVID", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.626 (Repro Pre-C; Orig 0.634)", "proposed": "0.647 (Repro Con-C; Orig 0.647)", "delta": "+0.021 (Orig +0.013)"},
+        {"exp": "trec-covid — Sentence", "dataset": "TREC-COVID", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.667 (Repro Pre-C; Orig 0.665)", "proposed": "0.665 (Repro Con-C; Orig 0.666)", "delta": "-0.002 (Orig +0.001)"},
+        {"exp": "trec-covid — Semantic", "dataset": "TREC-COVID", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.662 (Repro Pre-C; Orig 0.662)", "proposed": "0.625 (Repro Con-C; Orig 0.663)", "delta": "-0.037 (Orig +0.001)"}
+      ]
+    },
+    {
+      "title": "Table 3 — ประสิทธิภาพภายใต้ Pre-embedding Chunking (Pre-C) 4 โมเดล × 6 วิธี",
+      "analysis": "อันดับวิธีแบ่ง chunk กลับหัวระหว่างสองภารกิจ: สำหรับ In-corpus (BEIR Avg) วิธี structure-based ชนะขาด (Paragraph ดีสุดใน Jina-v2 0.4303, Jina-v3 0.4948, E5-Large 0.4997; Fixed-size ดีสุดใน Nomic 0.4801) ส่วน Proposition แย่สุดทุกโมเดล (0.3484–0.3937) ขณะที่ In-document (GutenQA) LumberChunker ชนะทุกโมเดล (0.4659–0.6016) ทิ้งห่าง Paragraph 10–30%",
+      "rows": [
+        {"exp": "Jina-v2: In-doc Best vs Paragraph vs Worst", "dataset": "GutenQA", "model": "Jina-v2", "metric": "DCG@10", "baseline": "0.3892 (Paragraph) / 0.3261 (Sentence)", "proposed": "0.4659 (LumberChunker)", "delta": "+0.0767 vs Paragraph"},
+        {"exp": "Jina-v2: In-corpus Avg (Best vs Lumber vs Worst)", "dataset": "BEIR 6 ชุด (Avg)", "model": "Jina-v2", "metric": "nDCG@10", "baseline": "0.3484 (Proposition) / 0.4270 (Lumber)", "proposed": "0.4303 (Paragraph)", "delta": "+0.0819 vs Prop / +0.0033 vs Lumber"},
+        {"exp": "Jina-v3: In-doc Best vs Paragraph vs Worst", "dataset": "GutenQA", "model": "Jina-v3", "metric": "DCG@10", "baseline": "0.4574 (Paragraph) / 0.3877 (Sentence)", "proposed": "0.5640 (LumberChunker)", "delta": "+0.1066 vs Paragraph"},
+        {"exp": "Jina-v3: In-corpus Avg (Best vs Fixed vs Lumber vs Worst)", "dataset": "BEIR 6 ชุด (Avg)", "model": "Jina-v3", "metric": "nDCG@10", "baseline": "0.3888 (Prop) / 0.4690 (Lumber) / 0.4849 (Fixed)", "proposed": "0.4948 (Paragraph)", "delta": "+0.1060 vs Prop / +0.0258 vs Lumber"},
+        {"exp": "Nomic: In-doc Best vs Paragraph vs Worst", "dataset": "GutenQA", "model": "Nomic", "metric": "DCG@10", "baseline": "0.4892 (Paragraph) / 0.4146 (Sentence)", "proposed": "0.6016 (LumberChunker)", "delta": "+0.1124 vs Paragraph"},
+        {"exp": "Nomic: In-corpus Avg (Best vs Paragraph vs Lumber vs Worst)", "dataset": "BEIR 6 ชุด (Avg)", "model": "Nomic", "metric": "nDCG@10", "baseline": "0.3937 (Prop) / 0.4762 (Lumber) / 0.4787 (Para)", "proposed": "0.4801 (Fixed-size)", "delta": "+0.0864 vs Prop / +0.0039 vs Lumber"},
+        {"exp": "E5-Large: In-doc Best vs Paragraph vs Worst", "dataset": "GutenQA", "model": "E5-Large", "metric": "DCG@10", "baseline": "0.4663 (Paragraph) / 0.3186 (Semantic)", "proposed": "0.5495 (LumberChunker)", "delta": "+0.0832 vs Paragraph"},
+        {"exp": "E5-Large: In-corpus Avg (Best vs Fixed vs Lumber vs Worst)", "dataset": "BEIR 6 ชุด (Avg)", "model": "E5-Large", "metric": "nDCG@10", "baseline": "0.3883 (Prop) / 0.4830 (Lumber) / 0.4863 (Fixed)", "proposed": "0.4997 (Paragraph)", "delta": "+0.1114 vs Prop / +0.0167 vs Lumber"}
+      ]
+    },
+    {
+      "title": "Table 4 — การเปลี่ยนแปลงสัมพัทธ์ (%) จาก Pre-C ไป Con-C",
+      "analysis": "Con-C ช่วย in-corpus ได้มากที่สุดกับวิธี LLM-guided โดยเฉพาะ Proposition (+15.62% ถึง +27.11%) และ LumberChunker (+2.42% ถึง +4.80%) แต่กลับทำร้าย in-document (GutenQA) แทบทุกการตั้งค่า (เฉลี่ย Nomic -53.17%, Jina-v3 -29.82%, Jina-v2 -5.16%, E5-Large -3.83%) นอกจากนี้ Semantic บน FiQA ตกลงหนักทุกโมเดล (-23.56% ถึง -26.73%)",
+      "rows": [
+        {"exp": "Jina-v2: Avg (ทุกวิธี) & ไฮไลต์ Proposition / Semantic-FiQA", "dataset": "GutenQA / BEIR Avg", "model": "Jina-v2", "metric": "% Change (Pre-C → Con-C)", "baseline": "Pre-C", "proposed": "Con-C", "delta": "GutenQA Avg -5.16% | BEIR Avg +6.41% (Prop +22.87%, Lumber +4.68%, Sem-FiQA -26.37%*)"},
+        {"exp": "Jina-v3: Avg (ทุกวิธี) & ไฮไลต์ Proposition / Semantic-FiQA", "dataset": "GutenQA / BEIR Avg", "model": "Jina-v3", "metric": "% Change (Pre-C → Con-C)", "baseline": "Pre-C", "proposed": "Con-C", "delta": "GutenQA Avg -29.82% | BEIR Avg +6.05% (Prop +27.11%, Lumber +4.80%, Sem-FiQA -26.73%*)"},
+        {"exp": "Nomic: Avg (ทุกวิธี) & ไฮไลต์ Proposition / Semantic-FiQA", "dataset": "GutenQA / BEIR Avg", "model": "Nomic", "metric": "% Change (Pre-C → Con-C)", "baseline": "Pre-C", "proposed": "Con-C", "delta": "GutenQA Avg -53.17% | BEIR Avg +2.78% (Prop +15.62%, Lumber +2.42%, Sem-FiQA -25.43%*)"},
+        {"exp": "E5-Large: Avg (ทุกวิธี) & ไฮไลต์ Proposition / Semantic-FiQA", "dataset": "GutenQA / BEIR Avg", "model": "E5-Large", "metric": "% Change (Pre-C → Con-C)", "baseline": "Pre-C", "proposed": "Con-C", "delta": "GutenQA Avg -3.83% | BEIR Avg +5.96% (Prop +26.94%, Lumber +4.32%, Sem-FiQA -23.56%*)"}
+      ]
+    },
+    {
+      "title": "Table 5 — ประสิทธิภาพสัมบูรณ์ภายใต้ Contextualized Chunking (Con-C)",
+      "analysis": "แม้ Proposition จะได้ % gain สูงสุดจาก Con-C แต่ค่าสัมบูรณ์บน BEIR Avg ยังแพ้วิธีโครงสร้างและ LumberChunker ในทุกโมเดล (เช่น Jina-v3: Proposition 0.4785 vs Paragraph 0.4949) โดยคะแนนรวม BEIR Avg สูงสุดอยู่ที่ E5-Large + Fixed-size (0.5010) ส่วน GutenQA คะแนนตกลงมากเมื่อเทียบกับ Pre-C",
+      "rows": [
+        {"exp": "Jina-v2 (Con-C): In-doc Best vs BEIR Avg Best", "dataset": "GutenQA / BEIR Avg", "model": "Jina-v2", "metric": "DCG@10 / nDCG@10", "baseline": "Pre-C GutenQA 0.4659 / BEIR 0.4303", "proposed": "GutenQA 0.4172 (Lumber) / BEIR 0.4398 (Lumber)", "delta": "Prop BEIR 0.4148 (ยังแพ้ Para 0.4303)"},
+        {"exp": "Jina-v3 (Con-C): In-doc Best vs BEIR Avg Best", "dataset": "GutenQA / BEIR Avg", "model": "Jina-v3", "metric": "DCG@10 / nDCG@10", "baseline": "Pre-C GutenQA 0.5640 / BEIR 0.4948", "proposed": "GutenQA 0.3655 (Lumber) / BEIR 0.4949 (Para)", "delta": "Prop BEIR 0.4785 (ยังแพ้ Para 0.4949)"},
+        {"exp": "Nomic (Con-C): In-doc Best vs BEIR Avg Best", "dataset": "GutenQA / BEIR Avg", "model": "Nomic", "metric": "DCG@10 / nDCG@10", "baseline": "Pre-C GutenQA 0.6016 / BEIR 0.4801", "proposed": "GutenQA 0.3351 (Prop) / BEIR 0.4855 (Lumber)", "delta": "GutenQA ร่วงหนักทุกวิธี (Avg 0.4750 → 0.2197)"},
+        {"exp": "E5-Large (Con-C): In-doc Best vs BEIR Avg Best", "dataset": "GutenQA / BEIR Avg", "model": "E5-Large", "metric": "DCG@10 / nDCG@10", "baseline": "Pre-C GutenQA 0.5495 / BEIR 0.4997", "proposed": "GutenQA 0.5326 (Lumber) / BEIR 0.5010 (Fixed)", "delta": "E5-Large + Fixed-size ได้ BEIR Avg สูงสุดในตาราง"}
+      ]
+    },
+    {
+      "title": "Figure 2 — สหสัมพันธ์ต่อ Query ระหว่างขนาด Chunk กับประสิทธิภาพ (Jina-v3)",
+      "analysis": "ภายใต้ Pre-C ขนาด chunk สัมพันธ์ระดับปานกลางกับ In-document (Paragraph r=0.57*, Sentence r=0.52*, Proposition r=0.41*) แต่สัมพันธ์อ่อนมากกับ In-corpus (r=0.07* ถึง 0.16*) แสดงว่าผลต่างใน RQ1 ไม่ได้เกิดจากขนาด chunk เพียงอย่างเดียว และเมื่อใช้ Con-C สหสัมพันธ์ใน GutenQA ลดลง (Paragraph 0.57→0.44*, Sentence 0.52→0.35*) เพราะบริบทช่วยชดเชย chunk เล็ก ส่วน % การดีขึ้นของ Con-C แทบไม่ขึ้นกับขนาด chunk บน In-corpus (r=-0.07* ถึง nan)",
+      "rows": [
+        {"exp": "Pre-C: In-doc (GutenQA) vs In-corpus (BEIR)", "dataset": "GutenQA vs BEIR", "model": "Jina-v3", "metric": "Pearson r (p<0.05*)", "baseline": "In-doc: Para 0.57*, Sent 0.52*, Prop 0.41*, Sem 0.10, Lumber -0.04, Fixed 0.00", "proposed": "In-corpus: Prop 0.16*, Sem 0.15*, Para 0.12*, Fixed 0.08*, Lumber 0.08*, Sent 0.07*", "delta": "In-doc สัมพันธ์ปานกลาง; In-corpus อ่อนมาก"},
+        {"exp": "Con-C: In-doc (GutenQA) vs In-corpus (BEIR)", "dataset": "GutenQA vs BEIR", "model": "Jina-v3", "metric": "Pearson r (p<0.05*)", "baseline": "In-doc: Para 0.44*, Prop 0.40*, Sent 0.35*, Sem 0.26*, Fixed 0.20*, Lumber 0.06", "proposed": "In-corpus: Para 0.12*, Sem 0.10*, Fixed 0.08*, Sent 0.05*, Lumber 0.04*, Prop 0.04*", "delta": "Con-C ลดสหสัมพันธ์ความยาวใน In-doc"},
+        {"exp": "% Improvement: In-doc vs In-corpus", "dataset": "GutenQA vs BEIR", "model": "Jina-v3", "metric": "Pearson r (p<0.05*)", "baseline": "In-doc: Fixed 0.23*, Sem 0.23*, Lumber 0.05, Para -0.05, Prop -0.07, Sent -0.11", "proposed": "In-corpus: Sent -0.02, Sem -0.03, Lumber -0.05*, Prop -0.07*, Para/Fixed nan", "delta": "ประโยชน์ของ Con-C บน In-corpus ไม่ขึ้นกับขนาด chunk"}
+      ]
+    }
+  ],
+  "results": "",
+  "results_nf": false,
+  "limitations": "• ทดสอบเฉพาะภาษาอังกฤษ (GutenQA 100 เรื่อง และ BEIR 6 ชุดที่มีขนาดคลังกะทัดรัดเพื่อให้รัน LLM-guided chunking ได้) ยังไม่ครอบคลุมคลังขนาดใหญ่หรือภาษาอื่น\n• ใช้ Gemini-2.5-Flash (T=0.0) แทน Gemini-1.0-Pro ที่ถูก deprecated และใช้ LlamaIndex 0.13.6 (SemanticSplitterNodeParser) ซึ่งพฤติกรรมขึ้นกับเวอร์ชัน (ทำให้ผล Semantic บน FiQA/TREC-COVID ใน Table 2 ต่างจากต้นฉบับ Late Chunking)\n• ตัด Recursive Chunking และ HyDE จากงาน LumberChunker ออกเพราะไม่มีรายละเอียดเพียงพอสำหรับทำซ้ำ\n• การประเมินผล in-corpus ใช้ MaxP ระดับเอกสาร และ in-document นับจาก overlap กับย่อหน้าคำตอบ ไม่ได้วัดระดับขอบเขต chunk หรือวัดระยะห่าง cosine ระหว่าง chunk ภายในเอกสาร\n• เสนอสมมติฐานว่า Con-C ทำร้าย in-document เพราะลดความสามารถในการแยกแยะ (discriminability) ระหว่าง chunk ในเอกสารเดียวกัน แต่ไม่ได้วัดเชิงปริมาณเพื่อพิสูจน์กลไกนี้\n• ไม่รายงานสเปก GPU, การใช้หน่วยความจำ หรือค่าใช้จ่าย API ของ LLM (รายงานเฉพาะความเร็ว docs/s บน SciDocs)\n• จำกัดการทดสอบเฉพาะ embedding models แบบ mean pooling (4 โมเดลหลัก)",
+  "limitations_nf": false,
+  "code_url": "",
+  "code_url_nf": true,
+  "relevance": "🔥 สำคัญมาก — ใช้เทียบ / อ้างอิงหลัก",
+  "free_note": "เชื่อมโยงโดยตรงกับหัวข้อ R3 (3.1) ของโปรเจกต์เรา:\n- ข้อค้นพบหลักตรงกับงานเราทุกประการ: Contextualized/Late Chunking ช่วยการค้นทั้งคลัง (BEIR Avg +2.78% ถึง +6.41%) แต่ทำร้ายการค้นภายในเอกสาร (GutenQA) ในทุกโมเดล (Nomic -53.17%, Jina-v3 -29.82%, Jina-v2 -5.16%, E5-Large -3.83%)\n- จุดต่างและโอกาสต่อยอดของงานเรา: ผู้เขียนตั้งสมมติฐานว่า Con-C ทำให้ embedding เข้ารหัสธีมกว้างของทั้งเอกสารจนลด discriminability ระหว่าง chunk ในเอกสารเดียวกัน แต่ไม่ได้วัดกลไกนี้เชิงปริมาณ — ในขณะที่งานเราพิสูจน์กลไกนี้ด้วย cosine similarity ระหว่าง chunk ติดกันว่า embedding กลืนกัน (cosine collapse) และเสนอวิธีคุมขอบเขต/น้ำหนักบริบทแบบ training-free\n- ข้อสังเกตเชิง baseline: ใน Pre-C แบบ in-corpus วิธีโครงสร้างง่ายๆ (Paragraph / Fixed-size) ชนะ LLM-guided และเร็วกว่ามหาศาล (1,854 vs 1.11 docs/s), และการผสาน Semantic splitting (LlamaIndex) กับ Con-C พังหนักบน FiQA (-23.56% ถึง -26.73%)",
+  "updated_at": "อ่านฉบับเต็มจาก 2026_Beyond_Chunk_Then_Embed.pdf (arXiv:2602.16974v1, 19 Feb 2026)"
+}

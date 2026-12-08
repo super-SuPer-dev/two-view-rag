@@ -1,0 +1,165 @@
+{
+  "_seeded": true,
+  "problem": "การประเมินระบบ RAG สำหรับบทความชีวการแพทย์ฉบับเต็ม (full-text biomedical literature) มักพึ่งพาตัววัดการจัดอันดับอย่าง Mean Reciprocal Rank (MRR) และ Recall@k ซึ่งวัดเฉพาะ retrieval precision (การหา chunk ที่ตรงที่สุดเพียงชิ้นเดียว) แต่ละเลย retrieval breadth (การดึงหลักฐานให้ครอบคลุมหลาย section ตามโครงสร้าง IMRaD ที่จำเป็นต่อ cross-referential reasoning เช่น เชื่อม Methods กับ Results)\nนอกจากนี้ กลยุทธ์ chunking เดิมยังติดข้อจำกัด 2 ด้านแยกกัน: Fixed-size chunking ทำให้บริบทแตกกระจายและทำลายโครงสร้างเอกสาร; Late Chunking (Günther et al., 2024) รักษาบริบทข้าม chunk ได้ดี (context-rich) แต่มองเอกสารเป็นลำดับ token แบนๆ ไม่รู้โครงสร้าง (structure-blind); ส่วน GraphRAG (เช่น GraphRAG, LightRAG, MedGraphRAG, KG-RAG) ใช้โครงสร้างกราฟและความรู้ (structure-rich) แต่ตัด chunk ก่อน embed ทำให้เสียบริบท (context-fragmented) จึงยังขาดกรอบที่ผสานโครงสร้างเอกสารและความรู้ชีวการแพทย์ (UMLS) เข้ากับ Late Chunking ระดับ chunk",
+  "problem_nf": false,
+  "method": "เสนอ GraLC-RAG (Graph-aware Late Chunking for Retrieval-Augmented Generation) ที่ขยาย Late Chunking ด้วยโครงสร้างเอกสารและ Knowledge Graph ผ่าน 5 ขั้นตอน:\n1) Document Parsing & Graph Construction (จาก PubMed Central JATS XML): สร้าง Document Structure Graph G_s = (V_s, E_s) ที่มีโหนดระดับ section (v^sec), subsection (v^sub), paragraph (v^par), citation (v^cit) และเส้นเชื่อม hierarchical (e^hier), sequential (e^seq), citation (e^cit), cross-reference (e^xref) พร้อมสกัด Biomedical Knowledge Subgraph G_k = (V_k, E_k) จาก UMLS โดยจับคู่ศัพท์แบบ longest-match dictionary กับ MeSH descriptor terms จำนวน 41,774 คำ เพื่อเชื่อมไปยัง CUI และดึง 1-hop neighborhood (semantic types, is_a, part_of, may_treat, causes)\n2) Full-Document Encoding: นำเอกสารทั้งฉบับ D=(t_1,...,t_N) ผ่าน long-context transformer encoder (ในงานใช้ all-MiniLM-L6-v2 384-dim) เพื่อสร้าง contextualized token embeddings H ∈ R^{N×d} หากยาวเกิน context window (8,192 tokens) ใช้ sliding window แบบมี overlap และ linear distance-weighted averaging\n3) Knowledge Graph Infusion (ก่อนทำ chunk pooling): ดึง concept embedding u_j (768-dim จาก SapBERT ลดมิติเป็น 384-dim ด้วย PCA) แล้วใช้ lightweight Graph Attention Network (GAT) บน G_k คำนวณ u'_j ก่อนหลอมรวมเข้ากับ token embedding ภายใน span ของ entity (s_j, f_j) ด้วยสมการ h'_i = h_i + λ · MLP(u'_j) โดยค่าเริ่มต้น λ = 0.1\n4) Structure-Aware Chunk Boundary Detection & Mean Pooling: คำนวณคะแนนขอบเขต b_i = α_1·b_i^struct + α_2·b_i^sem + α_3·b_i^entity โดย b_i^struct ให้ 1.0 (section), 0.7 (subsection), 0.4 (paragraph); b_i^sem = 1 − cos(h̄_{i-w:i}, h̄_{i:i+w}); และ b_i^entity = −γ·I[entity span crosses i] เพื่อไม่ให้ตัดกลาง entity ใช้ α_1=0.5, α_2=0.3, α_3=1.0, γ=0.5 แล้วทำ peak detection ที่ threshold τ=0.3 (ขนาด chunk 128–1024 tokens) จากนั้น mean pooling บน h'_i ภายในแต่ละ span\n5) Graph-Guided Hybrid Retrieval: ค้นคืนด้วย FAISS IndexFlatIP โดยถ่วงน้ำหนักคะแนน score(q, C_k) = β·sim(q, c_k) + (1−β)·kg_prox(E_q, E_{C_k}) เมื่อ β = 0.7 และ kg_prox คือค่าเฉลี่ยของ maximum cosine similarity ระหว่าง entity embeddings ของคำถามกับ chunk",
+  "method_nf": false,
+  "chunking_methods": [
+    "Late Chunking + Boundary / Graph Refinement",
+    "Late Chunking (Mean Pooling)",
+    "Structure / Section / Markdown-aware",
+    "Semantic Chunking (Embedding Similarity)",
+    "Fixed-size / Token-based",
+    "Sliding Window (with Overlap)",
+    "Sentence-based"
+  ],
+  "chunking_methods_nf": false,
+  "chunk_config": "Naive fixed-size: 256 tokens, overlap 32 tokens (ตาราง 1, 2, 4, 5, 6) และ 512 tokens (ตาราง 3 Efficiency) · Semantic Chunking: embedding similarity threshold 0.75 · Late Chunking: แบ่งขอบเขตระดับประโยค (sentence-level boundaries) · GraLC-RAG / Structure-Aware: α_1=0.5 (struct: section 1.0, subsection 0.7, paragraph 0.4), α_2=0.3 (semantic), α_3=1.0 (entity coherence, γ=0.5), peak detection τ=0.3, min/max chunk size = 128/1024 tokens · KG & Retrieval: MeSH 41,774 terms, SapBERT 768-dim → PCA 384-dim, gating λ=0.1, hybrid weight β=0.7, FAISS IndexFlatIP · Long-context sliding window: 8,192 tokens (~62% ของบทความ full-text เกิน 8,192 tokens)",
+  "chunk_config_nf": false,
+  "retrieval_mechanisms": [
+    "Dense Bi-Encoder (Cosine / Dot)",
+    "Graph-based Embedding Refinement",
+    "Post-hoc Pooling / Weighting / Whitening"
+  ],
+  "retrieval_mechanisms_nf": false,
+  "domains": [
+    "English (EN)",
+    "Medical / Clinical",
+    "Scientific / Academic Papers"
+  ],
+  "domains_nf": false,
+  "datasets": [
+    {
+      "name": "PubMedQA (PubMedQA* — 1,000 Qs / 1,000 abstracts)",
+      "url": "https://pubmedqa.github.io/"
+    },
+    {
+      "name": "PubMed Central Open Access (2,359 IMRaD articles / 200 efficiency)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+    },
+    {
+      "name": "Cross-Section QA Benchmark (2,033 template questions)",
+      "url": "https://github.com/pouriamrt/gralc-rag"
+    }
+  ],
+  "datasets_nf": false,
+  "models": [
+    {
+      "name": "all-MiniLM-L6-v2",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+    },
+    {
+      "name": "SapBERT (cambridgeltl/SapBERT-from-PubMedBERT-fulltext)",
+      "url": "https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext"
+    },
+    {
+      "name": "GPT-4o-mini (ใช้เฉพาะ Section 3.5 Generation Eval)",
+      "url": "https://platform.openai.com/docs/models/gpt-4o-mini"
+    }
+  ],
+  "models_nf": false,
+  "baselines": [
+    "Naive / Traditional Chunking",
+    "Semantic Chunking",
+    "Late Chunking (Original / Jina)",
+    "Structure-Aware Late Chunking (no KG)"
+  ],
+  "baselines_nf": false,
+  "metrics": [
+    "MRR",
+    "Recall@1",
+    "Recall@3",
+    "Recall@5",
+    "Recall@10",
+    "SecCov@5 / SecCov@20 (Section Coverage@k)",
+    "CS Recall@20 (Cross-Section Recall)",
+    "F1",
+    "Section Diversity",
+    "Indexing Time (s)"
+  ],
+  "metrics_nf": false,
+  "need_train": "ไม่ train (Training-free)",
+  "need_train_nf": false,
+  "need_llm": "ใช้ LLM ตอน Generate เท่านั้น",
+  "need_llm_nf": false,
+  "cost_hw": "CPU-only (16 GB RAM, ไม่ระบุรุ่น CPU); ดัชนี 200 บทความ full-text PMC (Table 3, all-MiniLM-L6-v2): Naive (512-tok) 44.6s (1,109 chunks), Late Chunking 313.7s (3,055 chunks), Semantic 535.1s (6,765 chunks), Structure-Aware 1,044.1s (2,139 chunks), GraLC-RAG (+KG) 2,566.1s / 42.8 นาที (2,139 chunks); Token รวมช่วง Generation 50 ข้อ (Table 6): Naive 169,466 / Semantic 29,748 / Late 71,506 / Structure-Aware 86,060 / GraLC (KG) 77,930 / GraLC (+Graph) 85,659 tokens (ไม่รายงาน query latency)",
+  "cost_hw_nf": false,
+  "results_tables": [
+    {
+      "title": "Table 1 & Figure 2–3 — Retrieval บน PubMedQA* (1,000 คำถาม, คลัง 1,000 abstracts)",
+      "analysis": "ทุกวิธีทำ MRR > 0.95 (near-ceiling effect) โดย Semantic Chunking สูงสุด (MRR 0.9802, R@1 0.9710) ขณะที่ GraLC-RAG (+KG และ +Graph) ลดลงเหลือ 0.9687 และ 0.9502 แสดงว่าบนบทคัดย่อสั้นๆ (~200 คำ) สัญญาณโครงสร้างและ KG เพิ่ม noise มากกว่าสัญญาณ ส่วน Recall@10 ทุกวิธีลู่เข้า >0.99",
+      "rows": [
+        {"exp": "Naive (256-token, 32 overlap)", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@3 / R@5 / R@10", "baseline": "0.9787 / 0.9690 / 0.9880 / 0.9900 / 0.9960", "proposed": "—", "delta": "—"},
+        {"exp": "Semantic Chunking (thr 0.75)", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@3 / R@5 / R@10", "baseline": "0.9802 / 0.9710 / 0.9880 / 0.9910 / 0.9950", "proposed": "—", "delta": "สูงสุดด้าน MRR, R@1"},
+        {"exp": "Late Chunking (sentence)", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@3 / R@5 / R@10", "baseline": "0.9768 / 0.9660 / 0.9860 / 0.9920 / 0.9960", "proposed": "—", "delta": "สูงสุด R@5, R@10"},
+        {"exp": "Structure-Aware (no KG)", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@3 / R@5 / R@10", "baseline": "—", "proposed": "0.9765 / 0.9660 / 0.9850 / 0.9890 / 0.9940", "delta": "−0.0003 MRR vs Late"},
+        {"exp": "GraLC-RAG (KG infusion)", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "MRR / R@1 / R@3 / R@5 / R@10", "baseline": "—", "proposed": "0.9687 / 0.9520 / 0.9830 / 0.9880 / 0.9930", "delta": "−0.0081 MRR vs Late"},
+        {"exp": "GraLC-RAG + Graph Retrieval", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "MRR / R@1 / R@3 / R@5 / R@10", "baseline": "—", "proposed": "0.9502 / 0.9260 / 0.9700 / 0.9820 / 0.9930", "delta": "−0.0266 MRR vs Late"}
+      ]
+    },
+    {
+      "title": "Table 2 & Figure 4 — Ablation ผลกระทบแต่ละองค์ประกอบของ GraLC-RAG บน PubMedQA*",
+      "analysis": "การเพิ่มขอบเขตตามโครงสร้างแทบไม่กระทบ MRR (−0.0003) บนข้อความสั้น แต่การใส่ KG (λ=0.1) และ Graph-Guided Retrieval (β=0.7) ลด MRR ลงสะสม −0.0081 และ −0.0266 ตามลำดับ เพราะ KG proximity ไปลดทอนสัญญาณ dense similarity ที่แม่นอยู่แล้วบนข้อความสั้น",
+      "rows": [
+        {"exp": "Late Chunking (base)", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@5", "baseline": "0.9768 / 0.9660 / 0.9920", "proposed": "—", "delta": "—"},
+        {"exp": "+ Structure Boundaries", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@5", "baseline": "0.9768 (Late)", "proposed": "0.9765 / 0.9660 / 0.9890", "delta": "−0.0003 MRR"},
+        {"exp": "+ KG Infusion (λ=0.1)", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "MRR / R@1 / R@5", "baseline": "0.9768 (Late)", "proposed": "0.9687 / 0.9520 / 0.9880", "delta": "−0.0081 MRR"},
+        {"exp": "+ Graph-Guided Retrieval (β=0.7)", "dataset": "PubMedQA*", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "MRR / R@1 / R@5", "baseline": "0.9768 (Late)", "proposed": "0.9502 / 0.9260 / 0.9820", "delta": "−0.0266 MRR"}
+      ]
+    },
+    {
+      "title": "Table 3 & Figure 5 — Indexing Efficiency (200 บทความ Full-text PMC, CPU-only)",
+      "analysis": "GraLC-RAG (+KG) สร้างจำนวน chunk เท่ากับ Structure-Aware (2,139 chunks) แต่ใช้เวลา index นาน 2,566.1 วินาที (42.8 นาที) หรือ ~2.5× ของ Structure-Aware จากขั้นตอน SapBERT entity encoding และ MeSH dictionary matching (41,774 terms) ส่วน Semantic สร้าง chunk มากที่สุด (6,765 chunks)",
+      "rows": [
+        {"exp": "Naive (512-token)", "dataset": "200 PMC Full-text", "model": "all-MiniLM-L6-v2 (CPU)", "metric": "Chunks / Time (s)", "baseline": "1,109 / 44.6", "proposed": "—", "delta": "เร็วสุด"},
+        {"exp": "Late Chunking", "dataset": "200 PMC Full-text", "model": "all-MiniLM-L6-v2 (CPU)", "metric": "Chunks / Time (s)", "baseline": "3,055 / 313.7", "proposed": "—", "delta": "7.0× ของ Naive"},
+        {"exp": "Semantic", "dataset": "200 PMC Full-text", "model": "all-MiniLM-L6-v2 (CPU)", "metric": "Chunks / Time (s)", "baseline": "6,765 / 535.1", "proposed": "—", "delta": "12.0× ของ Naive"},
+        {"exp": "Structure-Aware", "dataset": "200 PMC Full-text", "model": "all-MiniLM-L6-v2 (CPU)", "metric": "Chunks / Time (s)", "baseline": "—", "proposed": "2,139 / 1,044.1", "delta": "23.4× ของ Naive"},
+        {"exp": "GraLC-RAG (+ KG)", "dataset": "200 PMC Full-text", "model": "all-MiniLM-L6-v2 + SapBERT (CPU)", "metric": "Chunks / Time (s)", "baseline": "—", "proposed": "2,139 / 2,566.1", "delta": "2.5× ของ Struct-Aware (~42.8 min)"}
+      ]
+    },
+    {
+      "title": "Table 4 & Figure 6 — Retrieval ข้ามระดับความยาวเอกสาร (2,359 บทความ PMC, 2,033 คำถาม)",
+      "analysis": "Semantic Chunking ครองอันดับ 1 ด้าน MRR ในทุกความยาวเอกสาร (Intro 0.488, Partial 0.555, Full-text 0.517) โดยไม่เกิดจุดตัด (no MRR crossover) ที่ GraLC-RAG จะแซงได้ ส่วนบน Partial และ Full-text การใส่ +Graph retrieval ช่วยดึง MRR ของ GraLC-RAG ขึ้นจาก +KG เล็กน้อย (0.323 → 0.332 บน Full-text) และ Structure-Aware (no KG) ได้ MRR สูงสุดในกลุ่มโครงสร้าง (0.365 บน Full-text)",
+      "rows": [
+        {"exp": "Introduction (~500–1K w): Naive / Semantic / Late", "dataset": "PMC Intro (2,325 docs)", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@5", "baseline": "0.398 / 0.488 / 0.379 (MRR)", "proposed": "R@1: 0.327 / 0.430 / 0.313", "delta": "Semantic นำทุก metric (R@5=0.553)"},
+        {"exp": "Introduction: Struct-Aware / GraLC (KG) / (+Graph)", "dataset": "PMC Intro (2,325 docs)", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "MRR / R@1 / R@5", "baseline": "0.488 (Semantic MRR)", "proposed": "0.393 / 0.364 / 0.347 (MRR)", "delta": "−0.095 ถึง −0.141 vs Semantic"},
+        {"exp": "Partial (~2–4K w): Naive / Semantic / Late", "dataset": "PMC Partial (2,353 docs)", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@5", "baseline": "0.361 / 0.555 / 0.339 (MRR)", "proposed": "R@1: 0.288 / 0.489 / 0.267", "delta": "Semantic นำขาด (R@5=0.637)"},
+        {"exp": "Partial: Struct-Aware / GraLC (KG) / (+Graph)", "dataset": "PMC Partial (2,353 docs)", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "MRR / R@1 / R@5", "baseline": "0.555 (Semantic MRR)", "proposed": "0.387 / 0.339 / 0.358 (MRR)", "delta": "R@5: 0.469 / 0.429 / 0.454"},
+        {"exp": "Full-text (~5–8K w): Naive / Semantic / Late", "dataset": "PMC Full-text (2,359 docs)", "model": "all-MiniLM-L6-v2", "metric": "MRR / R@1 / R@5", "baseline": "0.344 / 0.517 / 0.326 (MRR)", "proposed": "R@1: 0.268 / 0.448 / 0.263", "delta": "Semantic R@5=0.607"},
+        {"exp": "Full-text: Struct-Aware / GraLC (KG) / (+Graph)", "dataset": "PMC Full-text (2,359 docs)", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "MRR / R@1 / R@5", "baseline": "0.517 (Semantic MRR)", "proposed": "0.365 / 0.323 / 0.332 (MRR)", "delta": "R@5: 0.446 / 0.397 / 0.407"}
+      ]
+    },
+    {
+      "title": "Table 5 & Figure 7 — Section Coverage (SecCov@k) และ Cross-Section Recall@20",
+      "analysis": "ตามรายงานใน paper กลุ่ม content-only (Naive, Semantic, Late Chunking) ได้ SecCov = 1.00 เสมอไม่ว่าเอกสารจะยาวขึ้นหรือ k=20 ขณะที่ GraLC-RAG เพิ่มจาก 2.33→4.46 (k=5) และ 3.95→15.57 (k=20) บน Full-text (ต่าง 15.6×) แต่ CS Recall@20 เป็น 0.000 ทุกวิธีและทุกเงื่อนไข (หมายเหตุจากการทำซ้ำของเรา: ค่า 1.00 และ 0.000 ในตารางนี้เกิดจาก bug ในสคริปต์วัดผลของ paper)",
+      "rows": [
+        {"exp": "Naive / Semantic / Late Chunking (Intro/Partial/Full)", "dataset": "PMC (2,359 docs)", "model": "all-MiniLM-L6-v2", "metric": "SecCov@5 / SecCov@20 / CSR@20", "baseline": "1.00 / 1.00 / 0.000 (ทุกเงื่อนไข)", "proposed": "—", "delta": "คงที่ 1.00 ทุกความยาว"},
+        {"exp": "Structure-Aware (Intro / Partial / Full)", "dataset": "PMC (2,359 docs)", "model": "all-MiniLM-L6-v2", "metric": "SecCov@5 / SecCov@20 / CSR@20", "baseline": "1.00 (Content-only)", "proposed": "SecCov@5: 2.32/3.52/4.26 · @20: 3.97/10.08/14.43", "delta": "CSR@20 = 0.000"},
+        {"exp": "GraLC-RAG (KG) (Intro / Partial / Full)", "dataset": "PMC (2,359 docs)", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "SecCov@5 / SecCov@20 / CSR@20", "baseline": "1.00 (Content-only)", "proposed": "SecCov@5: 2.33/3.74/4.46 · @20: 3.95/10.84/15.57", "delta": "สูงสุด 4.46× (@5) และ 15.6× (@20), CSR=0.000"},
+        {"exp": "GraLC-RAG (+Graph) (Intro / Partial / Full)", "dataset": "PMC (2,359 docs)", "model": "all-MiniLM-L6-v2 + SapBERT", "metric": "SecCov@5 / SecCov@20 / CSR@20", "baseline": "1.00 (Content-only)", "proposed": "SecCov@5: 2.35/3.63/4.36 · @20: 3.95/10.84/15.57", "delta": "CSR@20 = 0.000"}
+      ]
+    },
+    {
+      "title": "Table 6 — Generation Quality บน 50 คำถาม Cross-Section (Full-text, GPT-4o-mini)",
+      "analysis": "Semantic Chunking ได้ proxy F1 สูงสุด (0.403) ด้วย section diversity 1.00 และใช้ token น้อยสุด (29,748) ขณะที่ GraLC-RAG (+KG และ +Graph) ได้ F1 = 0.394 และ 0.395 (ช่องว่าง ΔF1 เหลือ 0.008–0.009) โดยดึงจากเฉลี่ย 4.62 และ 4.48 sections และชนะทั้ง Naive (0.389) และ Structure-Aware แบบไม่มี KG (0.381) ชี้ว่า KG ช่วยให้ LLM ใช้บริบทหลาย section ได้ดีขึ้น แต่การสังเคราะห์ข้ามหลาย section ยังเป็นคอขวด",
+      "rows": [
+        {"exp": "Naive (top-5)", "dataset": "50 Cross-Section Qs (Full)", "model": "GPT-4o-mini", "metric": "Avg F1 / SecDiv / Tokens", "baseline": "0.389 / 1.00 / 169,466", "proposed": "—", "delta": "ใช้ token มากสุด"},
+        {"exp": "Semantic (top-5)", "dataset": "50 Cross-Section Qs (Full)", "model": "GPT-4o-mini", "metric": "Avg F1 / SecDiv / Tokens", "baseline": "0.403 / 1.00 / 29,748", "proposed": "—", "delta": "F1 สูงสุด, token น้อยสุด"},
+        {"exp": "Late Chunking (top-5)", "dataset": "50 Cross-Section Qs (Full)", "model": "GPT-4o-mini", "metric": "Avg F1 / SecDiv / Tokens", "baseline": "0.375 / 1.00 / 71,506", "proposed": "—", "delta": "−0.028 vs Semantic"},
+        {"exp": "Structure-Aware (top-5)", "dataset": "50 Cross-Section Qs (Full)", "model": "GPT-4o-mini", "metric": "Avg F1 / SecDiv / Tokens", "baseline": "—", "proposed": "0.381 / 4.48 / 86,060", "delta": "−0.022 vs Semantic"},
+        {"exp": "GraLC-RAG (KG) (top-5)", "dataset": "50 Cross-Section Qs (Full)", "model": "GPT-4o-mini", "metric": "Avg F1 / SecDiv / Tokens", "baseline": "0.403 (Semantic)", "proposed": "0.394 / 4.62 / 77,930", "delta": "ΔF1 = −0.009, SecDiv 4.62×"},
+        {"exp": "GraLC-RAG (+Graph) (top-5)", "dataset": "50 Cross-Section Qs (Full)", "model": "GPT-4o-mini", "metric": "Avg F1 / SecDiv / Tokens", "baseline": "0.403 (Semantic)", "proposed": "0.395 / 4.48 / 85,659", "delta": "ΔF1 = −0.008, SecDiv 4.48×"}
+      ]
+    }
+  ],
+  "results": "",
+  "results_nf": false,
+  "limitations": "• Synthetic benchmark validity: คำถาม 2,033 ข้อสร้างจาก template 5 รูปแบบ อาจไม่สะท้อนการให้เหตุผลข้าม section ที่ซับซ้อนในงานชีวการแพทย์จริง\n• IMRaD filter bias: คัดกรองเหลือ 2,359 จาก 4,992 บทความ (47.3%) โดยตัด review articles, case reports, letters, editorials ออก\n• Shallow retrieval depth: CS Recall = 0.000 ทุกวิธีแม้ที่ k=20 แสดงว่า top-k retrieval เพียงอย่างเดียวไม่พอสำหรับการค้นข้าม section\n• No MRR crossover: Semantic chunking ชนะ MRR ทุกความยาวเอกสาร (ไม่เกิดจุดตัดที่ GraLC-RAG แซงตามสมมติฐานเดิม)\n• Entity linking quality: การจับคู่พจนานุกรม MeSH (41,774 terms) เกิด false positives กับคำพ้องรูป (เช่น 'MS' = multiple sclerosis vs mass spectrometry)\n• Context window constraints: ~62% ของบทความ full-text ยาวเกิน 8,192 tokens จึงต้องใช้ sliding-window approximation\n• Single-language scope: ทดลองเฉพาะวรรณกรรมชีวการแพทย์ภาษาอังกฤษ\n• Generation evaluation scope: ทดสอบเพียง 50 คำถาม และใช้ proxy F1 (token overlap ระหว่างคำตอบกับ *คำถาม* ไม่ใช่ gold-standard answer)\n• No human evaluation & Missing training details: ทุกตัววัดเป็นแบบอัตโนมัติทั้งหมด และใน paper ระบุว่า GAT/MLP (Eq. 2–4) มีพารามิเตอร์ที่เรียนรู้ได้แต่ไม่ได้อธิบายขั้นตอนการ train",
+  "limitations_nf": false,
+  "code_url": "https://github.com/pouriamrt/gralc-rag",
+  "code_url_nf": false,
+  "relevance": "🔥 สำคัญมาก — ใช้เทียบ / อ้างอิงหลัก",
+  "free_note": "จุดเริ่มต้นของโครงงาน (REPORT หัวข้อ 1): เราทำซ้ำงานนี้ใน gralc_repro/ (300 บทความ PMC OA, 1,479 คำถาม; รายละเอียดใน gralc_repro/RESULTS.md และ results/summary.json) แล้วพบว่าข้อสรุปหลักของ paper เรื่อง precision–breadth trade-off ทำซ้ำไม่ได้ เพราะตัวเลขเด่นใน Table 5 มาจาก bug ของโค้ดวัดผลเวอร์ชัน paper (ต่อมาผู้เขียนแก้ใน repo commit af50cde):\n1) Content-only ไม่มี section label จึงถูกนับ \"\" เป็น 1 section เสมอ → SecCov = 1.00 โดยนิยาม\n2) CS Recall เทียบหัวข้อ JATS ดิบกับ canonical label แบบ case-sensitive ('Methods' vs 'methods') ทำให้แม้แต่ oracle ก็ได้ 0.000 (หลังผู้เขียนแก้ได้ 0.392, และเมื่อ map เป็น IMRaD ที่เราแก้ได้ 0.991)\n3) SecCov@20 = 15.57 เป็นการนับหัวข้อ JATS ดิบที่ไม่ซ้ำข้ามหลายบทความใน top-20 ไม่ใช่จำนวน section ในบทความเดียว\nเมื่อแก้ตัววัดให้ถูกต้อง (เช่น SecCov@20_imrad บน full-text: naive 3.72, semantic 3.70, late 3.64 เทียบ GraLC (KG) 3.64; GoldCSR@20 ≈ 0.48–0.53) ความต่างระหว่างวิธีหายไป\nข้อสังเกตเพิ่มเติม: ใน repo ของผู้เขียน (`08_evaluate_fulltext_retrieval.py`) KG infusion บวก `0.1 × mean(entity emb)` เข้าไปที่ระดับ chunk โดยตรง ไม่ใช่ GAT+MLP ระดับ token ตาม Eq. 2–4 และส่งผลให้ MRR ลดลงเพราะ SapBERT (PCA 384-dim) อยู่คนละ embedding space กับ all-MiniLM-L6-v2 — จากผลลัพธ์นี้เราจึงหันมาศึกษาปัญหาของ Late Chunking (Günther et al., 2024) โดยตรง",
+  "updated_at": "อ่านฉบับเต็มจาก 2603.22633v1_GraLC-RAG.pdf (arXiv:2603.22633v1, 23 Mar 2026)"
+}

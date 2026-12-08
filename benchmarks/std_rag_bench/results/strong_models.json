@@ -1,0 +1,116 @@
+{
+ "football/Nom15": {
+  "naive": 24.18,
+  "N2": 68.55,
+  "P-pool": 70.03,
+  "z(n,N2)": 68.55
+ },
+ "geography/Nom15": {
+  "naive": 57.53,
+  "N2": 91.15,
+  "P-pool": 91.29,
+  "z(n,N2)": 89.2
+ },
+ "insurance/Nom15": {
+  "naive": 10.18,
+  "N2": 90.17,
+  "P-pool": 14.26,
+  "z(n,N2)": 79.28
+ },
+ "covid-qa/Nom15": {
+  "naive": 55.25,
+  "N2": 48.21,
+  "P-pool": 53.07,
+  "z(n,N2)": 54.79
+ },
+ "us-presidents/Nom15": {
+  "naive": 74.61,
+  "N2": 93.94,
+  "P-pool": 95.06,
+  "z(n,N2)": 91.18
+ },
+ "scientists/Nom15": {
+  "naive": 73.21,
+  "N2": 93.14,
+  "P-pool": 96.0,
+  "z(n,N2)": 84.92
+ },
+ "physicists/Nom15": {
+  "naive": 55.82,
+  "N2": 90.25,
+  "P-pool": 90.55,
+  "z(n,N2)": 78.96
+ },
+ "us_constitution/Nom15": {
+  "naive": 77.13,
+  "N2": 68.68,
+  "P-pool": 67.62,
+  "z(n,N2)": 74.59
+ },
+ "narrative_qa_non_0:train/Nom15": {
+  "naive": 76.45,
+  "N2": 70.73,
+  "P-pool": 72.78,
+  "z(n,N2)": 77.43
+ },
+ "football/ME5L": {
+  "naive": 25.89,
+  "N2": 62.04,
+  "P-pool": 69.59,
+  "z(n,N2)": 59.14
+ },
+ "geography/ME5L": {
+  "naive": 66.6,
+  "N2": 88.5,
+  "P-pool": 92.72,
+  "z(n,N2)": 85.93
+ },
+ "insurance/ME5L": {
+  "naive": 17.18,
+  "N2": 78.71,
+  "P-pool": 14.89,
+  "z(n,N2)": 78.39
+ },
+ "covid-qa/ME5L": {
+  "naive": 62.88,
+  "N2": 52.98,
+  "P-pool": 58.52,
+  "z(n,N2)": 63.2
+ },
+ "us-presidents/ME5L": {
+  "naive": 80.06,
+  "N2": 92.91,
+  "P-pool": 95.98,
+  "z(n,N2)": 89.69
+ },
+ "scientists/ME5L": {
+  "naive": 82.69,
+  "N2": 90.88,
+  "P-pool": 96.46,
+  "z(n,N2)": 88.05
+ },
+ "physicists/ME5L": {
+  "naive": 55.57,
+  "N2": 88.35,
+  "P-pool": 92.4,
+  "z(n,N2)": 73.03
+ },
+ "us_constitution/ME5L": {
+  "naive": 79.84,
+  "N2": 71.73,
+  "P-pool": 74.9,
+  "z(n,N2)": 81.17
+ },
+ "narrative_qa_non_0:train/ME5L": {
+  "naive": 84.19,
+  "N2": 76.2,
+  "P-pool": 79.95,
+  "z(n,N2)": 84.64
+ },
+ "niti/ME5L": {
+  "naive": 77.49,
+  "N2": 55.19,
+  "P-pool": 67.57,
+  "z(n,N2)": 76.31
+ }
+}

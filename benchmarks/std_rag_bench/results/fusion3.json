@@ -1,0 +1,173 @@
+{
+ "BEIR NFCorpus fixed / J2s": {
+  "naive": 23.6,
+  "N2": 30.41,
+  "max": 23.79,
+  "sum": 29.79,
+  "z-max": 26.39,
+  "z-sum": 29.91,
+  "rrf": 30.39
+ },
+ "BEIR NFCorpus sentences / J2s": {
+  "naive": 28.22,
+  "N2": 30.08,
+  "max": 28.6,
+  "sum": 30.77,
+  "z-max": 29.98,
+  "z-sum": 30.77,
+  "rrf": 30.66
+ },
+ "BEIR SciFact fixed / J2s": {
+  "naive": 64.2,
+  "N2": 66.05,
+  "max": 64.88,
+  "sum": 66.05,
+  "z-max": 65.66,
+  "z-sum": 66.05,
+  "rrf": 66.39
+ },
+ "BEIR SciFact sentences / J2s": {
+  "naive": 64.71,
+  "N2": 66.24,
+  "max": 65.75,
+  "sum": 66.59,
+  "z-max": 66.16,
+  "z-sum": 66.54,
+  "rrf": 65.69
+ },
+ "BEIR SciFact fixed / J3": {
+  "naive": 71.83,
+  "N2": 72.38,
+  "max": 72.33,
+  "sum": 73.42,
+  "z-max": 72.1,
+  "z-sum": 73.42,
+  "rrf": 73.31
+ },
+ "ConTEB football / J2s": {
+  "naive": 19.01,
+  "N2": 49.37,
+  "max": 46.13,
+  "sum": 43.93,
+  "z-max": 48.96,
+  "z-sum": 46.46,
+  "rrf": 36.29
+ },
+ "ConTEB geography / J2s": {
+  "naive": 53.6,
+  "N2": 82.05,
+  "max": 78.2,
+  "sum": 72.79,
+  "z-max": 80.9,
+  "z-sum": 73.01,
+  "rrf": 67.11
+ },
+ "ConTEB insurance / J2s": {
+  "naive": 10.36,
+  "N2": 89.14,
+  "max": 65.68,
+  "sum": 66.68,
+  "z-max": 83.86,
+  "z-sum": 74.89,
+  "rrf": 34.6
+ },
+ "ConTEB covid-qa / J2s": {
+  "naive": 49.84,
+  "N2": 44.06,
+  "max": 50.48,
+  "sum": 49.41,
+  "z-max": 50.08,
+  "z-sum": 49.3,
+  "rrf": 47.73
+ },
+ "ConTEB narrative-qa / J2s": {
+  "naive": 61.25,
+  "N2": 63.14,
+  "max": 64.51,
+  "sum": 64.81,
+  "z-max": 64.81,
+  "z-sum": 64.84,
+  "rrf": 63.59
+ },
+ "ConTEB football / ME5": {
+  "naive": 24.78,
+  "N2": 53.75,
+  "max": 52.52,
+  "sum": 53.33,
+  "z-max": 51.34,
+  "z-sum": 53.74,
+  "rrf": 47.22
+ },
+ "ConTEB geography / ME5": {
+  "naive": 61.54,
+  "N2": 86.68,
+  "max": 85.77,
+  "sum": 79.94,
+  "z-max": 86.11,
+  "z-sum": 79.94,
+  "rrf": 76.66
+ },
+ "ConTEB insurance / ME5": {
+  "naive": 12.91,
+  "N2": 76.12,
+  "max": 35.4,
+  "sum": 79.91,
+  "z-max": 76.3,
+  "z-sum": 80.23,
+  "rrf": 49.48
+ },
+ "ConTEB covid-qa / ME5": {
+  "naive": 61.03,
+  "N2": 54.18,
+  "max": 61.36,
+  "sum": 62.44,
+  "z-max": 60.76,
+  "z-sum": 62.03,
+  "rrf": 59.93
+ },
+ "NitiBench / ME5": {
+  "naive": 71.83,
+  "N2": 47.44,
+  "max": 71.73,
+  "sum": 66.84,
+  "z-max": 70.92,
+  "z-sum": 66.31,
+  "rrf": 59.66
+ },
+ "ConTEB football / J3": {
+  "naive": 26.02,
+  "N2": 65.11,
+  "max": 64.5,
+  "sum": 57.2,
+  "z-max": 65.09,
+  "z-sum": 61.63,
+  "rrf": 53.1
+ },
+ "ConTEB insurance / J3": {
+  "naive": 13.99,
+  "N2": 88.82,
+  "max": 76.22,
+  "sum": 75.86,
+  "z-max": 86.01,
+  "z-sum": 80.65,
+  "rrf": 43.83
+ },
+ "ConTEB covid-qa / J3": {
+  "naive": 51.48,
+  "N2": 42.65,
+  "max": 51.57,
+  "sum": 51.31,
+  "z-max": 51.42,
+  "z-sum": 51.07,
+  "rrf": 49.02
+ },
+ "NitiBench / J3": {
+  "naive": 68.83,
+  "N2": 58.55,
+  "max": 68.91,
+  "sum": 66.78,
+  "z-max": 68.43,
+  "z-sum": 66.47,
+  "rrf": 64.15
+ }
+}

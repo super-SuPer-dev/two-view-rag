@@ -1,0 +1,32 @@
+{
+ "football": {
+  "InSeNT-naive": 12.76,
+  "InSeNT-late": 25.37,
+  "z-max": 12.76
+ },
+ "geography": {
+  "InSeNT-naive": 41.57,
+  "InSeNT-late": 83.27,
+  "z-max": 83.27
+ },
+ "insurance": {
+  "InSeNT-naive": 8.99,
+  "InSeNT-late": 44.34,
+  "z-max": 38.65
+ },
+ "covid-qa": {
+  "InSeNT-naive": 53.58,
+  "InSeNT-late": 35.86,
+  "z-max": 36.59
+ },
+ "narrative-qa": {
+  "InSeNT-naive": 64.46,
+  "InSeNT-late": 64.17,
+  "z-max": 64.17
+ },
+ "niti": {
+  "InSeNT-naive": 0.69,
+  "InSeNT-late": 0.02,
+  "z-max": 0.02
+ }
+}

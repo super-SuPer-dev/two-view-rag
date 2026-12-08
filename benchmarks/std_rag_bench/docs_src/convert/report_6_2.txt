@@ -1,0 +1,35 @@
+# REPORT 6.2–6.3 (ข้อความ) → {{v}} / {{calc}}; ตารางเป็น {{table r6_rl_papers / r46_metrics / r47_qes}} แล้ว
+# ตัวเลขจาก paper อื่น → paper_reported.json
+REPORT.md ;; late ⟦−21⟧ บน CovidQA ;; v paper_reported.json :: conti2025_insent :: late_minus_naive :: covid-qa | .0f
+REPORT.md ;; | ⟦82⟧% ของความผิดพลาด ;; v paper_reported.json :: dclbc2026 :: error_same_doc_pct | d
+REPORT.md ;; (NQ-hard ⟦0⟧ → 34–40) ;; v paper_reported.json :: dapr2024 :: nq_hard_no_title | d
+REPORT.md ;; (NQ-hard 0 → ⟦34⟧–40) ;; v paper_reported.json :: dapr2024 :: nq_hard_with_title :: 0 | d
+REPORT.md ;; (NQ-hard 0 → 34–⟦40⟧) ;; v paper_reported.json :: dapr2024 :: nq_hard_with_title :: 1 | d
+REPORT.md ;; แต่ทำร้าย Genomics (⟦−11.9⟧) ;; v paper_reported.json :: dapr2024 :: genomics_title_minus_none | .1f
+REPORT.md ;; (QA acc ⟦0.564⟧ vs MAL RAG 0.561) ;; v paper_reported.json :: smartchunk2026 :: SmartChunk :: 0 | .3f
+REPORT.md ;; (QA acc 0.564 vs MAL RAG ⟦0.561⟧) ;; v paper_reported.json :: smartchunk2026 :: MAL RAG :: 0 | .3f
+REPORT.md ;; แต่ถูกกว่า ~⟦4⟧ เท่า (6.3) ;; v paper_reported.json :: smartchunk2026 :: cost_ratio | d
+REPORT.md ;; GutenQA MRR ⟦0.683⟧ vs LumberChunker + Merge 0.656 (6.3) ;; v paper_reported.json :: litseg2026 :: LitSeg-Lite :: 0 | .3f
+REPORT.md ;; GutenQA MRR 0.683 vs LumberChunker + Merge ⟦0.656⟧ (6.3) ;; v paper_reported.json :: litseg2026 :: LumberChunker + Merge :: 0 | .3f
+REPORT.md ;; ชนะการตัดตาม paragraph แค่ ⟦+0.016⟧ บน QASPER ;; calc [paper_reported.json :: qeschunker2026 :: QESChunker :: 0] - [paper_reported.json :: qeschunker2026 :: paragraph :: 0] | +.3f
+REPORT.md ;; Contextual Retrieval ที่ใช้ LLM: R@10 ⟦0.551⟧) ;; v paper_reported.json :: crawler2026 :: bge_m3_contextual_R@10 | .3f
+# 6.2 ข้อ 2: RRF ของสอง index เทียบ z-max [R22] (เสียเทียบ max(naive, N2) เฉลี่ย บน fusion3.json)
+REPORT.md ;; เสียเฉลี่ย ⟦10.8⟧ vs z-max 0.9 [R22] ;; calc mean([max(v["naive"], v["N2"]) - v["rrf"] for v in [fusion3.json :: *]]) | .1f !
+REPORT.md ;; เสียเฉลี่ย 10.8 vs z-max ⟦0.9⟧ [R22] ;; calc mean([max(v["naive"], v["N2"]) - v["z-max"] for v in [fusion3.json :: *]]) | .1f
+# 6.3 ส่วนต่างของงานปรับขอบ (วิธีของงาน − baseline ที่ดีที่สุด, ตัววัดแรก)
+REPORT.md ;; ได้เพิ่ม ⟦+0.003⟧ ถึง +0.027 เทียบ baseline ;; calc min([paper_reported.json :: smartchunk2026 :: SmartChunk :: 0] - [paper_reported.json :: smartchunk2026 :: MAL RAG :: 0], [paper_reported.json :: litseg2026 :: LitSeg-Lite :: 0] - [paper_reported.json :: litseg2026 :: LumberChunker + Merge :: 0], [paper_reported.json :: qeschunker2026 :: QESChunker :: 0] - [paper_reported.json :: qeschunker2026 :: paragraph :: 0]) | +.3f
+REPORT.md ;; ได้เพิ่ม +0.003 ถึง ⟦+0.027⟧ เทียบ baseline ;; calc max([paper_reported.json :: smartchunk2026 :: SmartChunk :: 0] - [paper_reported.json :: smartchunk2026 :: MAL RAG :: 0], [paper_reported.json :: litseg2026 :: LitSeg-Lite :: 0] - [paper_reported.json :: litseg2026 :: LumberChunker + Merge :: 0], [paper_reported.json :: qeschunker2026 :: QESChunker :: 0] - [paper_reported.json :: qeschunker2026 :: paragraph :: 0]) | +.3f
+REPORT.md ;; ในตาราง SmartChunk (⟦0.285⟧ → 0.53–0.56) ;; v paper_reported.json :: smartchunk2026 :: fixed-size :: 0 | .3f
+REPORT.md ;; late chunking ดีกว่า fixed-size (⟦0.363⟧ vs 0.285) ;; v paper_reported.json :: smartchunk2026 :: late chunking :: 0 | .3f
+REPORT.md ;; late chunking ดีกว่า fixed-size (0.363 vs ⟦0.285⟧) ;; v paper_reported.json :: smartchunk2026 :: fixed-size :: 0 | .3f
+# 6.3 [R46] metrics_ext.json (132 การทดลอง)
+REPORT.md ;; บนการทดลองของเรา** (⟦132⟧ การทดลองที่มี cache ;; v metrics_ext.json :: * | count d
+REPORT.md ;; ต่ำกว่า N2 (⟦47.8⟧ vs 49.0) ;; v metrics_ext.json :: * :: z :: Hit@1 | mean .1f
+REPORT.md ;; ต่ำกว่า N2 (47.8 vs ⟦49.0⟧) ;; v metrics_ext.json :: * :: N2 :: Hit@1 | mean .1f
+REPORT.md ;; กรณีแย่สุดเทียบ naive ⟦−12.6⟧ (nDCG ;; calc min([v["z"]["Hit@1"] - v["naive"]["Hit@1"] for v in [metrics_ext.json :: *]]) | .1f
+REPORT.md ;; (nDCG ⟦−5.4⟧) — หาเอกสารถูก ;; calc min([v["z"]["nDCG@10"] - v["naive"]["nDCG@10"] for v in [metrics_ext.json :: *]]) | .1f
+REPORT.md ;; (Complete@10 ⟦+10.3⟧ เทียบ naive) ;; calc mean([v["z"]["Complete@10"] - v["naive"]["Complete@10"] for v in [metrics_ext.json :: *] if v["multi_gold"]]) | +.1f
+REPORT.md ;; (Recall@5) z-max ดีกว่า naive ⟦+13.4⟧ ;; calc mean([v["z"]["Recall@5"] - v["naive"]["Recall@5"] for v in [metrics_ext.json :: *]]) | +.1f
+# 6.3 [R47] qes_chunker.json
+REPORT.md ;; การปรับขอบได้เพิ่มแค่ ~⟦2.5⟧ จุด ;; calc [qes_chunker.json :: J2s :: QES-oracle|naive :: EvRecall@300] - [qes_chunker.json :: J2s :: paragraph|naive :: EvRecall@300] | .1f
+REPORT.md ;; วิธีของเราได้ ⟦+12⟧ nDCG เฉลี่ย ;; calc mean([v["z"]["nDCG@10"] - v["naive"]["nDCG@10"] for v in [metrics_ext.json :: *]]) | +.0f

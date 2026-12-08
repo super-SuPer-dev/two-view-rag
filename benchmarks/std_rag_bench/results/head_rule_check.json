@@ -1,0 +1,56 @@
+{
+ "A/first": {
+  "n": 455,
+  "naive": 54.46,
+  "N2": 48.77,
+  "z-max": 48.08,
+  "head-N2": 45.86,
+  "head-min": 38.11,
+  "head-mean": 42.03
+ },
+ "A/rest": {
+  "n": 27742,
+  "naive": 50.5,
+  "N2": 61.53,
+  "z-max": 66.48,
+  "head-N2": 66.9,
+  "head-min": 67.86,
+  "head-mean": 67.39
+ },
+ "B/first": {
+  "n": 540,
+  "naive": 51.94,
+  "N2": 64.37,
+  "z-max": 61.47,
+  "head-N2": 59.43,
+  "head-min": 56.07,
+  "head-mean": 58.13
+ },
+ "B/rest": {
+  "n": 7684,
+  "naive": 41.21,
+  "N2": 60.77,
+  "z-max": 58.1,
+  "head-N2": 59.44,
+  "head-min": 59.72,
+  "head-mean": 58.96
+ },
+ "C/first": {
+  "n": 832,
+  "naive": 89.66,
+  "N2": 82.13,
+  "z-max": 85.96,
+  "head-N2": 79.54,
+  "head-min": 78.51,
+  "head-mean": 83.15
+ },
+ "C/rest": {
+  "n": 5040,
+  "naive": 68.31,
+  "N2": 57.23,
+  "z-max": 68.94,
+  "head-N2": 69.07,
+  "head-min": 69.11,
+  "head-mean": 69.04
+ }
+}

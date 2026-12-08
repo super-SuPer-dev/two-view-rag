@@ -1,0 +1,2854 @@
+{
+ "per_set": {
+  "B|scientists": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 87.87,
+     "MRR@10": 84.26,
+     "Hit@1": 71.3,
+     "Recall@5": 98.15
+    },
+    "STD+ours": {
+     "nDCG@10": 87.87,
+     "MRR@10": 84.26,
+     "Hit@1": 71.3,
+     "Recall@5": 98.15
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 93.01,
+     "MRR@10": 90.59,
+     "Hit@1": 82.41,
+     "Recall@5": 99.07
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 91.35,
+     "MRR@10": 88.38,
+     "Hit@1": 78.7,
+     "Recall@5": 99.07
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 94.04,
+     "MRR@10": 91.98,
+     "Hit@1": 85.19,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2 − STD": [
+     6.17,
+     3.65,
+     8.66
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     1.03,
+     -0.96,
+     3.08
+    ],
+    "STD+ours+zN2R − STD": [
+     3.48,
+     0.57,
+     6.4
+    ],
+    "STD+ours+zR − STD": [
+     5.14,
+     2.85,
+     7.62
+    ],
+    "STD+ours − STD": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -1.66,
+     -3.94,
+     0.59
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 84.25,
+     "MRR@10": 79.43,
+     "Hit@1": 62.96,
+     "Recall@5": 96.3
+    },
+    "STD+ours": {
+     "nDCG@10": 84.25,
+     "MRR@10": 79.43,
+     "Hit@1": 62.96,
+     "Recall@5": 96.3
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 97.5,
+     "MRR@10": 96.67,
+     "Hit@1": 94.44,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 90.04,
+     "MRR@10": 86.57,
+     "Hit@1": 75.0,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 93.79,
+     "MRR@10": 91.98,
+     "Hit@1": 86.11,
+     "Recall@5": 98.15
+    },
+    "STD+ours+zsumN2 − STD": [
+     9.55,
+     6.43,
+     13.24
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -3.7,
+     -6.42,
+     -1.52
+    ],
+    "STD+ours+zN2R − STD": [
+     5.79,
+     2.04,
+     9.84
+    ],
+    "STD+ours+zR − STD": [
+     13.25,
+     9.78,
+     17.23
+    ],
+    "STD+ours − STD": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -7.46,
+     -10.56,
+     -4.68
+    ]
+   }
+  },
+  "A|insurance": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 14.55,
+     "MRR@10": 9.26,
+     "Hit@1": 3.33,
+     "Recall@5": 17.5
+    },
+    "STD+ours": {
+     "nDCG@10": 14.79,
+     "MRR@10": 9.34,
+     "Hit@1": 3.33,
+     "Recall@5": 17.5
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 10.57,
+     "MRR@10": 5.6,
+     "Hit@1": 0.0,
+     "Recall@5": 11.67
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 70.83,
+     "MRR@10": 61.63,
+     "Hit@1": 33.33,
+     "Recall@5": 96.67
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 77.55,
+     "MRR@10": 69.97,
+     "Hit@1": 42.5,
+     "Recall@5": 98.33
+    },
+    "STD+ours+zsumN2 − STD": [
+     63.0,
+     58.23,
+     67.63
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     66.98,
+     62.54,
+     70.9
+    ],
+    "STD+ours+zN2R − STD": [
+     56.28,
+     50.39,
+     61.65
+    ],
+    "STD+ours+zR − STD": [
+     -3.98,
+     -6.05,
+     -2.22
+    ],
+    "STD+ours − STD": [
+     0.24,
+     0.0,
+     0.72
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     60.26,
+     55.2,
+     65.09
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 16.14,
+     "MRR@10": 10.2,
+     "Hit@1": 4.17,
+     "Recall@5": 17.5
+    },
+    "STD+ours": {
+     "nDCG@10": 16.18,
+     "MRR@10": 10.24,
+     "Hit@1": 4.17,
+     "Recall@5": 17.5
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 9.7,
+     "MRR@10": 5.43,
+     "Hit@1": 0.83,
+     "Recall@5": 11.67
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 79.19,
+     "MRR@10": 71.97,
+     "Hit@1": 48.33,
+     "Recall@5": 99.17
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 78.92,
+     "MRR@10": 71.53,
+     "Hit@1": 45.83,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2 − STD": [
+     62.77,
+     57.62,
+     68.17
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     69.22,
+     64.96,
+     73.6
+    ],
+    "STD+ours+zN2R − STD": [
+     63.05,
+     57.09,
+     68.83
+    ],
+    "STD+ours+zR − STD": [
+     -6.45,
+     -9.73,
+     -3.37
+    ],
+    "STD+ours − STD": [
+     0.04,
+     0.0,
+     0.11
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     69.49,
+     64.86,
+     74.29
+    ]
+   }
+  },
+  "D|us_constitution:hard_test_8k": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 81.64,
+     "MRR@10": 77.79,
+     "Hit@1": 67.8,
+     "Recall@5": 91.53
+    },
+    "STD+ours": {
+     "nDCG@10": 81.64,
+     "MRR@10": 77.79,
+     "Hit@1": 67.8,
+     "Recall@5": 91.53
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 80.77,
+     "MRR@10": 76.05,
+     "Hit@1": 64.41,
+     "Recall@5": 93.22
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 77.73,
+     "MRR@10": 71.07,
+     "Hit@1": 55.93,
+     "Recall@5": 91.53
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 83.54,
+     "MRR@10": 78.9,
+     "Hit@1": 69.49,
+     "Recall@5": 88.14
+    },
+    "STD+ours+zsumN2 − STD": [
+     1.91,
+     -2.68,
+     7.27
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     2.78,
+     -1.71,
+     6.92
+    ],
+    "STD+ours+zN2R − STD": [
+     -3.91,
+     -10.17,
+     2.94
+    ],
+    "STD+ours+zR − STD": [
+     -0.87,
+     -6.68,
+     4.54
+    ],
+    "STD+ours − STD": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -3.04,
+     -9.02,
+     2.12
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 74.53,
+     "MRR@10": 68.55,
+     "Hit@1": 55.93,
+     "Recall@5": 86.44
+    },
+    "STD+ours": {
+     "nDCG@10": 74.61,
+     "MRR@10": 68.64,
+     "Hit@1": 55.93,
+     "Recall@5": 86.44
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 70.72,
+     "MRR@10": 62.7,
+     "Hit@1": 42.37,
+     "Recall@5": 89.83
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 71.0,
+     "MRR@10": 63.59,
+     "Hit@1": 44.07,
+     "Recall@5": 89.83
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 76.21,
+     "MRR@10": 70.62,
+     "Hit@1": 57.63,
+     "Recall@5": 88.14
+    },
+    "STD+ours+zsumN2 − STD": [
+     1.67,
+     -4.95,
+     7.75
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     5.49,
+     -0.63,
+     11.21
+    ],
+    "STD+ours+zN2R − STD": [
+     -3.53,
+     -10.28,
+     3.42
+    ],
+    "STD+ours+zR − STD": [
+     -3.81,
+     -10.44,
+     3.63
+    ],
+    "STD+ours − STD": [
+     0.07,
+     0.0,
+     0.22
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     0.28,
+     -6.0,
+     6.77
+    ]
+   }
+  },
+  "D|us_constitution:test_8k": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 85.28,
+     "MRR@10": 82.11,
+     "Hit@1": 74.03,
+     "Recall@5": 93.51
+    },
+    "STD+ours": {
+     "nDCG@10": 85.28,
+     "MRR@10": 82.11,
+     "Hit@1": 74.03,
+     "Recall@5": 93.51
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 85.26,
+     "MRR@10": 81.65,
+     "Hit@1": 72.73,
+     "Recall@5": 94.81
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 82.93,
+     "MRR@10": 77.84,
+     "Hit@1": 66.23,
+     "Recall@5": 93.51
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 87.39,
+     "MRR@10": 83.83,
+     "Hit@1": 76.62,
+     "Recall@5": 90.91
+    },
+    "STD+ours+zsumN2 − STD": [
+     2.11,
+     -1.71,
+     6.47
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     2.13,
+     -1.2,
+     5.57
+    ],
+    "STD+ours+zN2R − STD": [
+     -2.35,
+     -7.41,
+     3.42
+    ],
+    "STD+ours+zR − STD": [
+     -0.02,
+     -4.33,
+     4.78
+    ],
+    "STD+ours − STD": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -2.33,
+     -6.73,
+     1.88
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 78.88,
+     "MRR@10": 73.74,
+     "Hit@1": 62.34,
+     "Recall@5": 89.61
+    },
+    "STD+ours": {
+     "nDCG@10": 78.93,
+     "MRR@10": 73.81,
+     "Hit@1": 62.34,
+     "Recall@5": 89.61
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 76.13,
+     "MRR@10": 69.47,
+     "Hit@1": 51.95,
+     "Recall@5": 92.21
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 76.82,
+     "MRR@10": 70.8,
+     "Hit@1": 54.55,
+     "Recall@5": 92.21
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 81.29,
+     "MRR@10": 76.84,
+     "Hit@1": 66.23,
+     "Recall@5": 90.91
+    },
+    "STD+ours+zsumN2 − STD": [
+     2.41,
+     -2.96,
+     6.93
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     5.16,
+     0.81,
+     9.84
+    ],
+    "STD+ours+zN2R − STD": [
+     -2.06,
+     -7.88,
+     4.33
+    ],
+    "STD+ours+zR − STD": [
+     -2.75,
+     -8.19,
+     2.72
+    ],
+    "STD+ours − STD": [
+     0.06,
+     0.0,
+     0.17
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     0.7,
+     -4.9,
+     5.64
+    ]
+   }
+  },
+  "B|physicists": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 67.58,
+     "MRR@10": 59.14,
+     "Hit@1": 33.92,
+     "Recall@5": 90.06
+    },
+    "STD+ours": {
+     "nDCG@10": 67.58,
+     "MRR@10": 59.14,
+     "Hit@1": 33.92,
+     "Recall@5": 90.06
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 78.31,
+     "MRR@10": 71.7,
+     "Hit@1": 52.05,
+     "Recall@5": 96.49
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 74.57,
+     "MRR@10": 66.48,
+     "Hit@1": 45.61,
+     "Recall@5": 94.74
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 81.87,
+     "MRR@10": 76.26,
+     "Hit@1": 59.06,
+     "Recall@5": 97.08
+    },
+    "STD+ours+zsumN2 − STD": [
+     14.29,
+     11.62,
+     17.43
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     3.57,
+     1.13,
+     6.07
+    ],
+    "STD+ours+zN2R − STD": [
+     6.98,
+     3.81,
+     10.63
+    ],
+    "STD+ours+zR − STD": [
+     10.72,
+     7.71,
+     13.93
+    ],
+    "STD+ours − STD": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -3.74,
+     -6.4,
+     -1.04
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 65.62,
+     "MRR@10": 56.54,
+     "Hit@1": 30.41,
+     "Recall@5": 88.89
+    },
+    "STD+ours": {
+     "nDCG@10": 65.54,
+     "MRR@10": 56.45,
+     "Hit@1": 30.41,
+     "Recall@5": 88.89
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 86.81,
+     "MRR@10": 82.69,
+     "Hit@1": 73.1,
+     "Recall@5": 96.49
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 79.13,
+     "MRR@10": 72.18,
+     "Hit@1": 54.39,
+     "Recall@5": 95.91
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 83.66,
+     "MRR@10": 78.86,
+     "Hit@1": 64.33,
+     "Recall@5": 97.66
+    },
+    "STD+ours+zsumN2 − STD": [
+     18.04,
+     14.65,
+     21.36
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -3.15,
+     -6.41,
+     0.35
+    ],
+    "STD+ours+zN2R − STD": [
+     13.5,
+     9.25,
+     17.78
+    ],
+    "STD+ours+zR − STD": [
+     21.19,
+     17.07,
+     25.35
+    ],
+    "STD+ours − STD": [
+     -0.08,
+     -0.23,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -7.68,
+     -10.69,
+     -4.45
+    ]
+   }
+  },
+  "B|authors": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 82.77,
+     "MRR@10": 77.19,
+     "Hit@1": 61.01,
+     "Recall@5": 95.6
+    },
+    "STD+ours": {
+     "nDCG@10": 82.77,
+     "MRR@10": 77.19,
+     "Hit@1": 61.01,
+     "Recall@5": 95.6
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 94.52,
+     "MRR@10": 92.63,
+     "Hit@1": 86.79,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 90.09,
+     "MRR@10": 86.64,
+     "Hit@1": 74.84,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 93.26,
+     "MRR@10": 90.93,
+     "Hit@1": 83.65,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2 − STD": [
+     10.49,
+     7.65,
+     13.26
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -1.26,
+     -3.35,
+     0.76
+    ],
+    "STD+ours+zN2R − STD": [
+     7.32,
+     4.18,
+     10.45
+    ],
+    "STD+ours+zR − STD": [
+     11.75,
+     8.64,
+     14.86
+    ],
+    "STD+ours − STD": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -4.43,
+     -6.6,
+     -2.29
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 83.8,
+     "MRR@10": 78.81,
+     "Hit@1": 64.78,
+     "Recall@5": 94.34
+    },
+    "STD+ours": {
+     "nDCG@10": 83.62,
+     "MRR@10": 78.75,
+     "Hit@1": 64.78,
+     "Recall@5": 94.34
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 95.56,
+     "MRR@10": 94.03,
+     "Hit@1": 89.31,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 92.18,
+     "MRR@10": 89.47,
+     "Hit@1": 80.5,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 95.53,
+     "MRR@10": 93.97,
+     "Hit@1": 88.68,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2 − STD": [
+     11.74,
+     8.26,
+     15.19
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -0.02,
+     -2.24,
+     2.17
+    ],
+    "STD+ours+zN2R − STD": [
+     8.39,
+     4.55,
+     12.04
+    ],
+    "STD+ours+zR − STD": [
+     11.76,
+     8.14,
+     15.07
+    ],
+    "STD+ours − STD": [
+     -0.17,
+     -0.55,
+     0.02
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -3.37,
+     -5.74,
+     -0.91
+    ]
+   }
+  },
+  "B|companies": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 77.24,
+     "MRR@10": 74.04,
+     "Hit@1": 64.94,
+     "Recall@5": 85.06
+    },
+    "STD+ours": {
+     "nDCG@10": 77.26,
+     "MRR@10": 74.05,
+     "Hit@1": 64.94,
+     "Recall@5": 85.06
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 87.53,
+     "MRR@10": 84.25,
+     "Hit@1": 76.44,
+     "Recall@5": 92.53
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 84.4,
+     "MRR@10": 79.94,
+     "Hit@1": 67.82,
+     "Recall@5": 95.4
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 86.84,
+     "MRR@10": 83.59,
+     "Hit@1": 77.01,
+     "Recall@5": 91.95
+    },
+    "STD+ours+zsumN2 − STD": [
+     9.6,
+     6.9,
+     11.95
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -0.69,
+     -2.51,
+     1.05
+    ],
+    "STD+ours+zN2R − STD": [
+     7.16,
+     3.86,
+     10.74
+    ],
+    "STD+ours+zR − STD": [
+     10.29,
+     7.36,
+     13.7
+    ],
+    "STD+ours − STD": [
+     0.02,
+     0.0,
+     0.05
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -3.13,
+     -5.57,
+     -0.64
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 76.22,
+     "MRR@10": 72.53,
+     "Hit@1": 63.22,
+     "Recall@5": 85.63
+    },
+    "STD+ours": {
+     "nDCG@10": 77.64,
+     "MRR@10": 73.2,
+     "Hit@1": 63.22,
+     "Recall@5": 85.63
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 87.24,
+     "MRR@10": 83.94,
+     "Hit@1": 77.59,
+     "Recall@5": 91.38
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 83.83,
+     "MRR@10": 79.21,
+     "Hit@1": 68.97,
+     "Recall@5": 90.8
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 86.16,
+     "MRR@10": 82.81,
+     "Hit@1": 75.86,
+     "Recall@5": 94.25
+    },
+    "STD+ours+zsumN2 − STD": [
+     9.94,
+     6.71,
+     13.66
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -1.08,
+     -3.02,
+     0.77
+    ],
+    "STD+ours+zN2R − STD": [
+     7.61,
+     4.02,
+     11.58
+    ],
+    "STD+ours+zR − STD": [
+     11.03,
+     7.7,
+     14.74
+    ],
+    "STD+ours − STD": [
+     1.42,
+     0.46,
+     2.57
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -3.42,
+     -5.31,
+     -1.64
+    ]
+   }
+  },
+  "B|us_constitution": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 81.29,
+     "MRR@10": 77.2,
+     "Hit@1": 67.57,
+     "Recall@5": 91.89
+    },
+    "STD+ours": {
+     "nDCG@10": 80.95,
+     "MRR@10": 76.75,
+     "Hit@1": 66.67,
+     "Recall@5": 91.89
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 79.33,
+     "MRR@10": 74.3,
+     "Hit@1": 62.16,
+     "Recall@5": 90.09
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 77.95,
+     "MRR@10": 72.24,
+     "Hit@1": 59.46,
+     "Recall@5": 92.79
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 80.88,
+     "MRR@10": 76.46,
+     "Hit@1": 66.67,
+     "Recall@5": 90.99
+    },
+    "STD+ours+zsumN2 − STD": [
+     -0.41,
+     -3.93,
+     3.21
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     1.55,
+     -0.75,
+     4.14
+    ],
+    "STD+ours+zN2R − STD": [
+     -3.34,
+     -7.28,
+     0.74
+    ],
+    "STD+ours+zR − STD": [
+     -1.96,
+     -5.07,
+     1.32
+    ],
+    "STD+ours − STD": [
+     -0.33,
+     -1.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -1.38,
+     -4.59,
+     1.87
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 70.98,
+     "MRR@10": 64.83,
+     "Hit@1": 51.35,
+     "Recall@5": 80.18
+    },
+    "STD+ours": {
+     "nDCG@10": 71.27,
+     "MRR@10": 64.94,
+     "Hit@1": 51.35,
+     "Recall@5": 80.18
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 72.2,
+     "MRR@10": 66.02,
+     "Hit@1": 51.35,
+     "Recall@5": 87.39
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 71.98,
+     "MRR@10": 65.25,
+     "Hit@1": 50.45,
+     "Recall@5": 85.59
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 74.17,
+     "MRR@10": 68.43,
+     "Hit@1": 54.95,
+     "Recall@5": 85.59
+    },
+    "STD+ours+zsumN2 − STD": [
+     3.19,
+     -1.06,
+     7.29
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     1.98,
+     -1.66,
+     5.6
+    ],
+    "STD+ours+zN2R − STD": [
+     0.99,
+     -2.97,
+     4.89
+    ],
+    "STD+ours+zR − STD": [
+     1.21,
+     -2.47,
+     5.17
+    ],
+    "STD+ours − STD": [
+     0.29,
+     0.0,
+     0.82
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -0.22,
+     -3.86,
+     3.49
+    ]
+   }
+  },
+  "B|us-presidents": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 85.0,
+     "MRR@10": 80.18,
+     "Hit@1": 66.67,
+     "Recall@5": 94.54
+    },
+    "STD+ours": {
+     "nDCG@10": 85.2,
+     "MRR@10": 80.45,
+     "Hit@1": 67.21,
+     "Recall@5": 94.54
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 93.21,
+     "MRR@10": 90.85,
+     "Hit@1": 83.06,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 91.87,
+     "MRR@10": 89.04,
+     "Hit@1": 79.78,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 93.91,
+     "MRR@10": 91.78,
+     "Hit@1": 84.15,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2 − STD": [
+     8.91,
+     6.53,
+     11.35
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.7,
+     -0.57,
+     1.93
+    ],
+    "STD+ours+zN2R − STD": [
+     6.87,
+     4.21,
+     9.63
+    ],
+    "STD+ours+zR − STD": [
+     8.21,
+     5.7,
+     10.62
+    ],
+    "STD+ours − STD": [
+     0.2,
+     0.0,
+     0.61
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -1.34,
+     -3.04,
+     0.35
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 77.96,
+     "MRR@10": 72.34,
+     "Hit@1": 59.02,
+     "Recall@5": 91.26
+    },
+    "STD+ours": {
+     "nDCG@10": 78.21,
+     "MRR@10": 72.51,
+     "Hit@1": 59.02,
+     "Recall@5": 91.8
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 96.13,
+     "MRR@10": 94.83,
+     "Hit@1": 91.26,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 93.64,
+     "MRR@10": 91.44,
+     "Hit@1": 84.15,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 96.22,
+     "MRR@10": 94.92,
+     "Hit@1": 90.71,
+     "Recall@5": 100.0
+    },
+    "STD+ours+zsumN2 − STD": [
+     18.26,
+     14.47,
+     22.49
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.09,
+     -1.63,
+     1.82
+    ],
+    "STD+ours+zN2R − STD": [
+     15.68,
+     11.13,
+     20.68
+    ],
+    "STD+ours+zR − STD": [
+     18.17,
+     14.17,
+     22.61
+    ],
+    "STD+ours − STD": [
+     0.25,
+     0.01,
+     0.72
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -2.49,
+     -4.57,
+     -0.43
+    ]
+   }
+  },
+  "D|football-max:train": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 49.25,
+     "MRR@10": 43.25,
+     "Hit@1": 32.3,
+     "Recall@5": 57.76
+    },
+    "STD+ours": {
+     "nDCG@10": 50.19,
+     "MRR@10": 44.08,
+     "Hit@1": 32.92,
+     "Recall@5": 58.39
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 50.16,
+     "MRR@10": 43.93,
+     "Hit@1": 32.3,
+     "Recall@5": 58.39
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 50.25,
+     "MRR@10": 43.19,
+     "Hit@1": 29.81,
+     "Recall@5": 60.87
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 50.53,
+     "MRR@10": 43.57,
+     "Hit@1": 31.06,
+     "Recall@5": 60.87
+    },
+    "STD+ours+zsumN2 − STD": [
+     1.27,
+     -2.0,
+     4.6
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.36,
+     -2.71,
+     3.44
+    ],
+    "STD+ours+zN2R − STD": [
+     1.0,
+     -1.69,
+     4.18
+    ],
+    "STD+ours+zR − STD": [
+     0.91,
+     -1.2,
+     3.36
+    ],
+    "STD+ours − STD": [
+     0.94,
+     -0.13,
+     2.59
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     0.09,
+     -2.47,
+     2.83
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 44.39,
+     "MRR@10": 38.38,
+     "Hit@1": 26.71,
+     "Recall@5": 53.42
+    },
+    "STD+ours": {
+     "nDCG@10": 45.45,
+     "MRR@10": 39.2,
+     "Hit@1": 27.33,
+     "Recall@5": 55.9
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 44.48,
+     "MRR@10": 37.38,
+     "Hit@1": 24.84,
+     "Recall@5": 56.52
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 44.73,
+     "MRR@10": 36.77,
+     "Hit@1": 22.98,
+     "Recall@5": 54.04
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 46.65,
+     "MRR@10": 39.44,
+     "Hit@1": 27.33,
+     "Recall@5": 60.87
+    },
+    "STD+ours+zsumN2 − STD": [
+     2.26,
+     -1.35,
+     5.83
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     2.17,
+     -1.15,
+     5.58
+    ],
+    "STD+ours+zN2R − STD": [
+     0.34,
+     -3.26,
+     4.42
+    ],
+    "STD+ours+zR − STD": [
+     0.09,
+     -3.43,
+     3.57
+    ],
+    "STD+ours − STD": [
+     1.06,
+     -0.29,
+     2.87
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     0.25,
+     -2.99,
+     3.6
+    ]
+   }
+  },
+  "B|maritime-qa": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 86.35,
+     "MRR@10": 83.86,
+     "Hit@1": 78.43,
+     "Recall@5": 90.2
+    },
+    "STD+ours": {
+     "nDCG@10": 85.84,
+     "MRR@10": 83.73,
+     "Hit@1": 78.43,
+     "Recall@5": 92.16
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 83.02,
+     "MRR@10": 79.37,
+     "Hit@1": 70.59,
+     "Recall@5": 92.16
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 84.91,
+     "MRR@10": 81.9,
+     "Hit@1": 74.51,
+     "Recall@5": 90.2
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 83.28,
+     "MRR@10": 80.35,
+     "Hit@1": 72.55,
+     "Recall@5": 88.24
+    },
+    "STD+ours+zsumN2 − STD": [
+     -3.06,
+     -7.43,
+     1.34
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.26,
+     -3.07,
+     3.97
+    ],
+    "STD+ours+zN2R − STD": [
+     -1.44,
+     -5.32,
+     2.53
+    ],
+    "STD+ours+zR − STD": [
+     -3.32,
+     -7.83,
+     0.91
+    ],
+    "STD+ours − STD": [
+     -0.51,
+     -1.7,
+     0.18
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     1.88,
+     -1.19,
+     5.37
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 76.52,
+     "MRR@10": 71.99,
+     "Hit@1": 60.78,
+     "Recall@5": 88.24
+    },
+    "STD+ours": {
+     "nDCG@10": 76.52,
+     "MRR@10": 71.99,
+     "Hit@1": 60.78,
+     "Recall@5": 88.24
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 80.32,
+     "MRR@10": 76.31,
+     "Hit@1": 64.71,
+     "Recall@5": 90.2
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 83.26,
+     "MRR@10": 79.8,
+     "Hit@1": 72.55,
+     "Recall@5": 90.2
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 80.35,
+     "MRR@10": 76.96,
+     "Hit@1": 66.67,
+     "Recall@5": 90.2
+    },
+    "STD+ours+zsumN2 − STD": [
+     3.83,
+     -1.56,
+     10.03
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.03,
+     -2.93,
+     2.83
+    ],
+    "STD+ours+zN2R − STD": [
+     6.75,
+     -0.21,
+     14.08
+    ],
+    "STD+ours+zR − STD": [
+     3.81,
+     -1.8,
+     9.99
+    ],
+    "STD+ours − STD": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     2.94,
+     -2.13,
+     7.77
+    ]
+   }
+  },
+  "D|narrative_qa_non_0:train": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 92.87,
+     "MRR@10": 90.83,
+     "Hit@1": 85.4,
+     "Recall@5": 97.2
+    },
+    "STD+ours": {
+     "nDCG@10": 92.97,
+     "MRR@10": 90.96,
+     "Hit@1": 85.6,
+     "Recall@5": 97.4
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 93.77,
+     "MRR@10": 92.08,
+     "Hit@1": 87.4,
+     "Recall@5": 97.8
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 93.87,
+     "MRR@10": 92.08,
+     "Hit@1": 87.0,
+     "Recall@5": 98.2
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 94.48,
+     "MRR@10": 92.9,
+     "Hit@1": 88.6,
+     "Recall@5": 98.6
+    },
+    "STD+ours+zsumN2 − STD": [
+     1.61,
+     0.92,
+     2.33
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.72,
+     -0.01,
+     1.48
+    ],
+    "STD+ours+zN2R − STD": [
+     1.0,
+     0.27,
+     1.86
+    ],
+    "STD+ours+zR − STD": [
+     0.9,
+     0.17,
+     1.67
+    ],
+    "STD+ours − STD": [
+     0.1,
+     -0.01,
+     0.29
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     0.11,
+     -0.61,
+     0.82
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 90.53,
+     "MRR@10": 88.09,
+     "Hit@1": 81.4,
+     "Recall@5": 96.2
+    },
+    "STD+ours": {
+     "nDCG@10": 90.53,
+     "MRR@10": 88.09,
+     "Hit@1": 81.4,
+     "Recall@5": 96.2
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 92.34,
+     "MRR@10": 90.18,
+     "Hit@1": 84.6,
+     "Recall@5": 98.2
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 90.52,
+     "MRR@10": 87.53,
+     "Hit@1": 79.0,
+     "Recall@5": 98.4
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 93.04,
+     "MRR@10": 90.91,
+     "Hit@1": 85.0,
+     "Recall@5": 98.4
+    },
+    "STD+ours+zsumN2 − STD": [
+     2.51,
+     1.36,
+     3.71
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.7,
+     -0.46,
+     1.88
+    ],
+    "STD+ours+zN2R − STD": [
+     -0.0,
+     -1.4,
+     1.45
+    ],
+    "STD+ours+zR − STD": [
+     1.81,
+     0.63,
+     2.86
+    ],
+    "STD+ours − STD": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -1.81,
+     -3.07,
+     -0.59
+    ]
+   }
+  },
+  "B|tech-qa": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 40.81,
+     "MRR@10": 33.2,
+     "Hit@1": 18.49,
+     "Recall@5": 54.62
+    },
+    "STD+ours": {
+     "nDCG@10": 41.31,
+     "MRR@10": 33.39,
+     "Hit@1": 18.49,
+     "Recall@5": 55.46
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 48.68,
+     "MRR@10": 39.53,
+     "Hit@1": 20.17,
+     "Recall@5": 65.55
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 47.78,
+     "MRR@10": 38.34,
+     "Hit@1": 19.33,
+     "Recall@5": 67.23
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 48.53,
+     "MRR@10": 39.12,
+     "Hit@1": 21.01,
+     "Recall@5": 68.91
+    },
+    "STD+ours+zsumN2 − STD": [
+     7.73,
+     4.51,
+     10.84
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -0.14,
+     -3.28,
+     2.79
+    ],
+    "STD+ours+zN2R − STD": [
+     6.97,
+     3.01,
+     11.14
+    ],
+    "STD+ours+zR − STD": [
+     7.87,
+     3.6,
+     12.11
+    ],
+    "STD+ours − STD": [
+     0.5,
+     -0.65,
+     1.67
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -0.89,
+     -3.65,
+     1.8
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 43.98,
+     "MRR@10": 36.22,
+     "Hit@1": 19.33,
+     "Recall@5": 58.82
+    },
+    "STD+ours": {
+     "nDCG@10": 44.56,
+     "MRR@10": 36.46,
+     "Hit@1": 19.33,
+     "Recall@5": 59.66
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 53.44,
+     "MRR@10": 45.54,
+     "Hit@1": 30.25,
+     "Recall@5": 70.59
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 52.53,
+     "MRR@10": 44.06,
+     "Hit@1": 28.57,
+     "Recall@5": 72.27
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 51.84,
+     "MRR@10": 44.04,
+     "Hit@1": 26.89,
+     "Recall@5": 72.27
+    },
+    "STD+ours+zsumN2 − STD": [
+     7.86,
+     4.47,
+     11.54
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -1.6,
+     -5.06,
+     1.65
+    ],
+    "STD+ours+zN2R − STD": [
+     8.54,
+     3.61,
+     13.43
+    ],
+    "STD+ours+zR − STD": [
+     9.46,
+     5.1,
+     14.09
+    ],
+    "STD+ours − STD": [
+     0.58,
+     -0.4,
+     1.76
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -0.92,
+     -3.53,
+     1.85
+    ]
+   }
+  },
+  "B|dates": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 80.47,
+     "MRR@10": 78.44,
+     "Hit@1": 74.0,
+     "Recall@5": 85.0
+    },
+    "STD+ours": {
+     "nDCG@10": 86.65,
+     "MRR@10": 84.11,
+     "Hit@1": 78.8,
+     "Recall@5": 91.4
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 96.65,
+     "MRR@10": 95.66,
+     "Hit@1": 93.0,
+     "Recall@5": 99.2
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 94.79,
+     "MRR@10": 92.71,
+     "Hit@1": 88.2,
+     "Recall@5": 98.4
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 95.44,
+     "MRR@10": 93.97,
+     "Hit@1": 90.8,
+     "Recall@5": 98.6
+    },
+    "STD+ours+zsumN2 − STD": [
+     14.97,
+     12.3,
+     17.67
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -1.21,
+     -2.33,
+     -0.12
+    ],
+    "STD+ours+zN2R − STD": [
+     14.31,
+     11.62,
+     17.49
+    ],
+    "STD+ours+zR − STD": [
+     16.17,
+     13.38,
+     18.92
+    ],
+    "STD+ours − STD": [
+     6.18,
+     4.11,
+     8.14
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -1.86,
+     -2.86,
+     -0.87
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 77.8,
+     "MRR@10": 74.86,
+     "Hit@1": 69.0,
+     "Recall@5": 83.6
+    },
+    "STD+ours": {
+     "nDCG@10": 83.93,
+     "MRR@10": 80.16,
+     "Hit@1": 72.4,
+     "Recall@5": 89.8
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 96.96,
+     "MRR@10": 96.17,
+     "Hit@1": 94.4,
+     "Recall@5": 99.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 95.35,
+     "MRR@10": 93.92,
+     "Hit@1": 90.0,
+     "Recall@5": 98.8
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 95.83,
+     "MRR@10": 94.72,
+     "Hit@1": 92.0,
+     "Recall@5": 98.6
+    },
+    "STD+ours+zsumN2 − STD": [
+     18.03,
+     15.48,
+     20.97
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -1.13,
+     -2.13,
+     -0.23
+    ],
+    "STD+ours+zN2R − STD": [
+     17.55,
+     14.67,
+     20.74
+    ],
+    "STD+ours+zR − STD": [
+     19.17,
+     16.4,
+     22.39
+    ],
+    "STD+ours − STD": [
+     6.13,
+     4.54,
+     7.98
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -1.62,
+     -2.49,
+     -0.72
+    ]
+   }
+  },
+  "A|covid-qa": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 82.32,
+     "MRR@10": 80.03,
+     "Hit@1": 74.65,
+     "Recall@5": 86.71
+    },
+    "STD+ours": {
+     "nDCG@10": 82.44,
+     "MRR@10": 80.09,
+     "Hit@1": 74.65,
+     "Recall@5": 86.89
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 83.74,
+     "MRR@10": 81.76,
+     "Hit@1": 77.27,
+     "Recall@5": 87.94
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 82.91,
+     "MRR@10": 80.58,
+     "Hit@1": 75.17,
+     "Recall@5": 87.76
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 84.09,
+     "MRR@10": 82.06,
+     "Hit@1": 77.45,
+     "Recall@5": 87.41
+    },
+    "STD+ours+zsumN2 − STD": [
+     1.77,
+     0.88,
+     2.69
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.34,
+     -0.51,
+     1.12
+    ],
+    "STD+ours+zN2R − STD": [
+     0.59,
+     -0.38,
+     1.57
+    ],
+    "STD+ours+zR − STD": [
+     1.43,
+     0.52,
+     2.36
+    ],
+    "STD+ours − STD": [
+     0.12,
+     -0.01,
+     0.32
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -0.84,
+     -1.64,
+     0.04
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 80.33,
+     "MRR@10": 77.58,
+     "Hit@1": 71.33,
+     "Recall@5": 85.84
+    },
+    "STD+ours": {
+     "nDCG@10": 80.44,
+     "MRR@10": 77.62,
+     "Hit@1": 71.33,
+     "Recall@5": 85.84
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 81.74,
+     "MRR@10": 79.25,
+     "Hit@1": 73.25,
+     "Recall@5": 87.41
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 80.76,
+     "MRR@10": 77.69,
+     "Hit@1": 70.1,
+     "Recall@5": 87.94
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 82.23,
+     "MRR@10": 79.57,
+     "Hit@1": 73.43,
+     "Recall@5": 87.59
+    },
+    "STD+ours+zsumN2 − STD": [
+     1.9,
+     1.02,
+     2.81
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.49,
+     -0.3,
+     1.34
+    ],
+    "STD+ours+zN2R − STD": [
+     0.43,
+     -0.75,
+     1.7
+    ],
+    "STD+ours+zR − STD": [
+     1.41,
+     0.59,
+     2.41
+    ],
+    "STD+ours − STD": [
+     0.11,
+     -0.0,
+     0.3
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -0.98,
+     -2.05,
+     0.0
+    ]
+   }
+  },
+  "B|esg-reports": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 55.72,
+     "MRR@10": 56.23,
+     "Hit@1": 47.22,
+     "Recall@5": 60.46
+    },
+    "STD+ours": {
+     "nDCG@10": 56.65,
+     "MRR@10": 56.9,
+     "Hit@1": 47.22,
+     "Recall@5": 59.07
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 62.19,
+     "MRR@10": 63.38,
+     "Hit@1": 55.56,
+     "Recall@5": 62.41
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 63.64,
+     "MRR@10": 64.78,
+     "Hit@1": 55.56,
+     "Recall@5": 67.04
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 61.42,
+     "MRR@10": 62.86,
+     "Hit@1": 52.78,
+     "Recall@5": 65.19
+    },
+    "STD+ours+zsumN2 − STD": [
+     5.69,
+     0.41,
+     11.96
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -0.78,
+     -4.99,
+     2.92
+    ],
+    "STD+ours+zN2R − STD": [
+     7.92,
+     1.74,
+     16.11
+    ],
+    "STD+ours+zR − STD": [
+     6.47,
+     1.77,
+     13.45
+    ],
+    "STD+ours − STD": [
+     0.93,
+     -0.24,
+     2.54
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     1.45,
+     -2.01,
+     5.82
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 50.35,
+     "MRR@10": 53.04,
+     "Hit@1": 41.67,
+     "Recall@5": 53.84
+    },
+    "STD+ours": {
+     "nDCG@10": 51.14,
+     "MRR@10": 53.8,
+     "Hit@1": 41.67,
+     "Recall@5": 55.23
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 57.75,
+     "MRR@10": 56.78,
+     "Hit@1": 41.67,
+     "Recall@5": 64.49
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 59.48,
+     "MRR@10": 59.1,
+     "Hit@1": 44.44,
+     "Recall@5": 66.11
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 57.46,
+     "MRR@10": 57.83,
+     "Hit@1": 44.44,
+     "Recall@5": 64.72
+    },
+    "STD+ours+zsumN2 − STD": [
+     7.11,
+     0.46,
+     14.58
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -0.29,
+     -5.71,
+     4.82
+    ],
+    "STD+ours+zN2R − STD": [
+     9.14,
+     1.53,
+     17.49
+    ],
+    "STD+ours+zR − STD": [
+     7.4,
+     1.31,
+     14.74
+    ],
+    "STD+ours − STD": [
+     0.8,
+     0.0,
+     2.33
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     1.73,
+     -2.38,
+     5.98
+    ]
+   }
+  },
+  "A|football": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 37.32,
+     "MRR@10": 29.91,
+     "Hit@1": 14.02,
+     "Recall@5": 50.68
+    },
+    "STD+ours": {
+     "nDCG@10": 43.03,
+     "MRR@10": 33.77,
+     "Hit@1": 15.03,
+     "Recall@5": 59.46
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 63.1,
+     "MRR@10": 54.64,
+     "Hit@1": 35.81,
+     "Recall@5": 79.05
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 61.83,
+     "MRR@10": 52.56,
+     "Hit@1": 32.94,
+     "Recall@5": 82.26
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 71.28,
+     "MRR@10": 64.7,
+     "Hit@1": 48.82,
+     "Recall@5": 85.81
+    },
+    "STD+ours+zsumN2 − STD": [
+     33.96,
+     31.64,
+     36.16
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     8.18,
+     6.41,
+     9.89
+    ],
+    "STD+ours+zN2R − STD": [
+     24.51,
+     22.07,
+     27.21
+    ],
+    "STD+ours+zR − STD": [
+     25.78,
+     23.25,
+     28.22
+    ],
+    "STD+ours − STD": [
+     5.71,
+     4.56,
+     6.97
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -1.27,
+     -2.84,
+     0.35
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 37.69,
+     "MRR@10": 31.05,
+     "Hit@1": 18.07,
+     "Recall@5": 49.66
+    },
+    "STD+ours": {
+     "nDCG@10": 45.35,
+     "MRR@10": 36.55,
+     "Hit@1": 20.44,
+     "Recall@5": 58.11
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 71.4,
+     "MRR@10": 65.78,
+     "Hit@1": 53.72,
+     "Recall@5": 83.11
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 68.61,
+     "MRR@10": 61.28,
+     "Hit@1": 45.1,
+     "Recall@5": 84.29
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 74.33,
+     "MRR@10": 68.38,
+     "Hit@1": 54.05,
+     "Recall@5": 88.68
+    },
+    "STD+ours+zsumN2 − STD": [
+     36.64,
+     33.88,
+     39.12
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     2.94,
+     1.36,
+     4.66
+    ],
+    "STD+ours+zN2R − STD": [
+     30.92,
+     28.26,
+     34.05
+    ],
+    "STD+ours+zR − STD": [
+     33.71,
+     30.87,
+     36.58
+    ],
+    "STD+ours − STD": [
+     7.66,
+     6.36,
+     9.08
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -2.79,
+     -4.75,
+     -0.98
+    ]
+   }
+  },
+  "X|CRAwLeR-DK": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 22.06,
+     "MRR@10": 14.82,
+     "Hit@1": 3.8,
+     "Recall@5": 31.65
+    },
+    "STD+ours": {
+     "nDCG@10": 24.22,
+     "MRR@10": 15.9,
+     "Hit@1": 3.8,
+     "Recall@5": 36.71
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 25.73,
+     "MRR@10": 17.28,
+     "Hit@1": 5.06,
+     "Recall@5": 38.61
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 29.88,
+     "MRR@10": 21.14,
+     "Hit@1": 7.59,
+     "Recall@5": 38.61
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 30.99,
+     "MRR@10": 22.12,
+     "Hit@1": 7.59,
+     "Recall@5": 43.04
+    },
+    "STD+ours+zsumN2 − STD": [
+     8.93,
+     5.68,
+     12.0
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     5.27,
+     2.87,
+     7.65
+    ],
+    "STD+ours+zN2R − STD": [
+     7.82,
+     4.59,
+     11.17
+    ],
+    "STD+ours+zR − STD": [
+     3.67,
+     1.6,
+     5.82
+    ],
+    "STD+ours − STD": [
+     2.16,
+     0.43,
+     3.96
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     4.15,
+     1.59,
+     7.07
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 12.71,
+     "MRR@10": 8.7,
+     "Hit@1": 3.16,
+     "Recall@5": 15.82
+    },
+    "STD+ours": {
+     "nDCG@10": 13.44,
+     "MRR@10": 9.07,
+     "Hit@1": 3.16,
+     "Recall@5": 16.46
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 12.91,
+     "MRR@10": 8.47,
+     "Hit@1": 3.16,
+     "Recall@5": 13.29
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 19.25,
+     "MRR@10": 13.45,
+     "Hit@1": 5.7,
+     "Recall@5": 20.25
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 17.97,
+     "MRR@10": 12.31,
+     "Hit@1": 4.43,
+     "Recall@5": 20.89
+    },
+    "STD+ours+zsumN2 − STD": [
+     5.26,
+     2.06,
+     8.1
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     5.06,
+     2.15,
+     7.91
+    ],
+    "STD+ours+zN2R − STD": [
+     6.55,
+     3.55,
+     9.58
+    ],
+    "STD+ours+zR − STD": [
+     0.2,
+     -2.05,
+     2.39
+    ],
+    "STD+ours − STD": [
+     0.73,
+     -0.53,
+     2.06
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     6.35,
+     3.19,
+     9.67
+    ]
+   }
+  },
+  "C|WangchanX": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 79.0,
+     "MRR@10": 79.34,
+     "Hit@1": 72.8,
+     "Recall@5": 82.97
+    },
+    "STD+ours": {
+     "nDCG@10": 79.17,
+     "MRR@10": 79.49,
+     "Hit@1": 73.0,
+     "Recall@5": 82.97
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 78.52,
+     "MRR@10": 78.69,
+     "Hit@1": 72.0,
+     "Recall@5": 81.3
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 77.58,
+     "MRR@10": 77.72,
+     "Hit@1": 70.2,
+     "Recall@5": 81.91
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 78.87,
+     "MRR@10": 79.28,
+     "Hit@1": 73.0,
+     "Recall@5": 82.29
+    },
+    "STD+ours+zsumN2 − STD": [
+     -0.13,
+     -0.98,
+     0.71
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.35,
+     -0.51,
+     1.2
+    ],
+    "STD+ours+zN2R − STD": [
+     -1.42,
+     -2.29,
+     -0.54
+    ],
+    "STD+ours+zR − STD": [
+     -0.48,
+     -1.19,
+     0.22
+    ],
+    "STD+ours − STD": [
+     0.17,
+     -0.11,
+     0.46
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -0.94,
+     -1.91,
+     0.01
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 58.62,
+     "MRR@10": 56.28,
+     "Hit@1": 44.4,
+     "Recall@5": 64.28
+    },
+    "STD+ours": {
+     "nDCG@10": 58.74,
+     "MRR@10": 56.33,
+     "Hit@1": 44.4,
+     "Recall@5": 64.51
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 60.22,
+     "MRR@10": 58.05,
+     "Hit@1": 46.2,
+     "Recall@5": 66.72
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 59.47,
+     "MRR@10": 57.6,
+     "Hit@1": 45.4,
+     "Recall@5": 65.79
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 61.93,
+     "MRR@10": 60.61,
+     "Hit@1": 49.4,
+     "Recall@5": 67.4
+    },
+    "STD+ours+zsumN2 − STD": [
+     3.3,
+     1.75,
+     5.0
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     1.71,
+     0.02,
+     3.34
+    ],
+    "STD+ours+zN2R − STD": [
+     0.85,
+     -0.73,
+     2.56
+    ],
+    "STD+ours+zR − STD": [
+     1.6,
+     0.29,
+     3.0
+    ],
+    "STD+ours − STD": [
+     0.11,
+     -0.18,
+     0.39
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -0.75,
+     -2.24,
+     0.77
+    ]
+   }
+  },
+  "A|NitiBench": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 84.89,
+     "MRR@10": 82.06,
+     "Hit@1": 75.57,
+     "Recall@5": 90.98
+    },
+    "STD+ours": {
+     "nDCG@10": 84.62,
+     "MRR@10": 81.81,
+     "Hit@1": 75.41,
+     "Recall@5": 90.66
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 84.51,
+     "MRR@10": 81.57,
+     "Hit@1": 74.75,
+     "Recall@5": 90.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 83.5,
+     "MRR@10": 80.43,
+     "Hit@1": 73.28,
+     "Recall@5": 89.51
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 84.23,
+     "MRR@10": 81.27,
+     "Hit@1": 74.43,
+     "Recall@5": 90.98
+    },
+    "STD+ours+zsumN2 − STD": [
+     -0.66,
+     -1.53,
+     0.26
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -0.29,
+     -1.12,
+     0.54
+    ],
+    "STD+ours+zN2R − STD": [
+     -1.39,
+     -2.29,
+     -0.55
+    ],
+    "STD+ours+zR − STD": [
+     -0.37,
+     -1.14,
+     0.42
+    ],
+    "STD+ours − STD": [
+     -0.27,
+     -0.66,
+     0.09
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -1.02,
+     -1.91,
+     -0.21
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 64.33,
+     "MRR@10": 57.89,
+     "Hit@1": 44.75,
+     "Recall@5": 74.75
+    },
+    "STD+ours": {
+     "nDCG@10": 64.52,
+     "MRR@10": 58.04,
+     "Hit@1": 44.92,
+     "Recall@5": 74.75
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 65.77,
+     "MRR@10": 59.45,
+     "Hit@1": 46.07,
+     "Recall@5": 78.03
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 66.53,
+     "MRR@10": 60.26,
+     "Hit@1": 46.56,
+     "Recall@5": 77.87
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 68.79,
+     "MRR@10": 63.06,
+     "Hit@1": 50.49,
+     "Recall@5": 79.18
+    },
+    "STD+ours+zsumN2 − STD": [
+     4.46,
+     2.92,
+     6.04
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     3.02,
+     1.63,
+     4.6
+    ],
+    "STD+ours+zN2R − STD": [
+     2.2,
+     0.74,
+     3.62
+    ],
+    "STD+ours+zR − STD": [
+     1.43,
+     0.09,
+     2.67
+    ],
+    "STD+ours − STD": [
+     0.18,
+     -0.13,
+     0.5
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     0.76,
+     -0.6,
+     2.2
+    ]
+   }
+  },
+  "C|mldr": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 89.04,
+     "MRR@10": 86.29,
+     "Hit@1": 79.8,
+     "Recall@5": 95.2
+    },
+    "STD+ours": {
+     "nDCG@10": 89.01,
+     "MRR@10": 86.26,
+     "Hit@1": 79.8,
+     "Recall@5": 95.0
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 89.95,
+     "MRR@10": 87.24,
+     "Hit@1": 80.6,
+     "Recall@5": 96.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 89.94,
+     "MRR@10": 87.11,
+     "Hit@1": 80.4,
+     "Recall@5": 96.2
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 90.62,
+     "MRR@10": 88.2,
+     "Hit@1": 82.4,
+     "Recall@5": 96.0
+    },
+    "STD+ours+zsumN2 − STD": [
+     1.58,
+     0.75,
+     2.45
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     0.66,
+     -0.16,
+     1.58
+    ],
+    "STD+ours+zN2R − STD": [
+     0.9,
+     0.31,
+     1.56
+    ],
+    "STD+ours+zR − STD": [
+     0.91,
+     0.42,
+     1.48
+    ],
+    "STD+ours − STD": [
+     -0.03,
+     -0.1,
+     0.0
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     -0.01,
+     -0.51,
+     0.52
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 89.31,
+     "MRR@10": 86.67,
+     "Hit@1": 80.6,
+     "Recall@5": 94.6
+    },
+    "STD+ours": {
+     "nDCG@10": 89.31,
+     "MRR@10": 86.67,
+     "Hit@1": 80.6,
+     "Recall@5": 94.6
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 89.16,
+     "MRR@10": 86.32,
+     "Hit@1": 80.4,
+     "Recall@5": 95.0
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 89.32,
+     "MRR@10": 86.36,
+     "Hit@1": 79.6,
+     "Recall@5": 95.6
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 89.03,
+     "MRR@10": 86.01,
+     "Hit@1": 78.8,
+     "Recall@5": 95.8
+    },
+    "STD+ours+zsumN2 − STD": [
+     -0.29,
+     -1.63,
+     0.93
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     -0.13,
+     -1.32,
+     0.99
+    ],
+    "STD+ours+zN2R − STD": [
+     0.01,
+     -1.22,
+     1.37
+    ],
+    "STD+ours+zR − STD": [
+     -0.15,
+     -1.22,
+     0.91
+    ],
+    "STD+ours − STD": [
+     0.0,
+     -0.01,
+     0.01
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     0.16,
+     -0.8,
+     1.14
+    ]
+   }
+  },
+  "D|squad": {
+   "bge": {
+    "STD": {
+     "nDCG@10": 71.49,
+     "MRR@10": 68.63,
+     "Hit@1": 62.8,
+     "Recall@5": 77.2
+    },
+    "STD+ours": {
+     "nDCG@10": 72.82,
+     "MRR@10": 69.34,
+     "Hit@1": 62.6,
+     "Recall@5": 78.6
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 73.61,
+     "MRR@10": 69.67,
+     "Hit@1": 62.2,
+     "Recall@5": 80.8
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 76.02,
+     "MRR@10": 71.28,
+     "Hit@1": 62.4,
+     "Recall@5": 84.4
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 77.92,
+     "MRR@10": 73.71,
+     "Hit@1": 64.0,
+     "Recall@5": 87.4
+    },
+    "STD+ours+zsumN2 − STD": [
+     6.43,
+     4.86,
+     8.01
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     4.31,
+     2.85,
+     5.76
+    ],
+    "STD+ours+zN2R − STD": [
+     4.53,
+     2.99,
+     5.98
+    ],
+    "STD+ours+zR − STD": [
+     2.12,
+     0.64,
+     3.71
+    ],
+    "STD+ours − STD": [
+     1.33,
+     0.5,
+     2.19
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     2.41,
+     1.24,
+     3.62
+    ]
+   },
+   "gte": {
+    "STD": {
+     "nDCG@10": 65.09,
+     "MRR@10": 61.22,
+     "Hit@1": 53.0,
+     "Recall@5": 72.6
+    },
+    "STD+ours": {
+     "nDCG@10": 67.11,
+     "MRR@10": 62.86,
+     "Hit@1": 54.0,
+     "Recall@5": 74.4
+    },
+    "STD+ours+zR": {
+     "nDCG@10": 61.61,
+     "MRR@10": 54.35,
+     "Hit@1": 39.8,
+     "Recall@5": 74.2
+    },
+    "STD+ours+zN2R": {
+     "nDCG@10": 64.84,
+     "MRR@10": 57.38,
+     "Hit@1": 43.8,
+     "Recall@5": 80.0
+    },
+    "STD+ours+zsumN2": {
+     "nDCG@10": 73.62,
+     "MRR@10": 68.34,
+     "Hit@1": 57.0,
+     "Recall@5": 84.0
+    },
+    "STD+ours+zsumN2 − STD": [
+     8.53,
+     6.62,
+     10.58
+    ],
+    "STD+ours+zsumN2 − STD+ours+zR": [
+     12.01,
+     10.0,
+     14.09
+    ],
+    "STD+ours+zN2R − STD": [
+     -0.25,
+     -2.45,
+     2.39
+    ],
+    "STD+ours+zR − STD": [
+     -3.48,
+     -5.58,
+     -1.34
+    ],
+    "STD+ours − STD": [
+     2.02,
+     1.16,
+     2.97
+    ],
+    "STD+ours+zN2R − STD+ours+zR": [
+     3.23,
+     1.65,
+     4.91
+    ]
+   }
+  }
+ },
+ "summary": {
+  "bge": {
+   "STD": 69.76,
+   "STD+ours": 70.56,
+   "STD+ours+zR": 74.37,
+   "STD+ours+zN2R": 76.3,
+   "STD+ours+zsumN2": 78.68,
+   "STD+ours+zsumN2 − STD": {
+    "mean": 8.92,
+    "sig_up": 15,
+    "sig_down": 0
+   },
+   "STD+ours+zsumN2 − STD+ours+zR": {
+    "mean": 4.31,
+    "sig_up": 5,
+    "sig_down": 1
+   },
+   "STD+ours+zN2R − STD": {
+    "mean": 6.54,
+    "sig_up": 14,
+    "sig_down": 2
+   },
+   "STD+ours+zR − STD": {
+    "mean": 4.61,
+    "sig_up": 14,
+    "sig_down": 1
+   },
+   "STD+ours − STD": {
+    "mean": 0.79,
+    "sig_up": 4,
+    "sig_down": 0
+   },
+   "STD+ours+zN2R − STD+ours+zR": {
+    "mean": 1.93,
+    "sig_up": 3,
+    "sig_down": 5
+   },
+   "verdict": "ยืนยัน (H1 + H2)"
+  },
+  "gte": {
+   "STD": 64.55,
+   "STD+ours": 65.51,
+   "STD+ours+zR": 70.91,
+   "STD+ours+zN2R": 73.29,
+   "STD+ours+zsumN2": 75.41,
+   "STD+ours+zsumN2 − STD": {
+    "mean": 10.86,
+    "sig_up": 16,
+    "sig_down": 0
+   },
+   "STD+ours+zsumN2 − STD+ours+zR": {
+    "mean": 4.5,
+    "sig_up": 7,
+    "sig_down": 2
+   },
+   "STD+ours+zN2R − STD": {
+    "mean": 8.75,
+    "sig_up": 12,
+    "sig_down": 0
+   },
+   "STD+ours+zR − STD": {
+    "mean": 6.37,
+    "sig_up": 13,
+    "sig_down": 2
+   },
+   "STD+ours − STD": {
+    "mean": 0.97,
+    "sig_up": 5,
+    "sig_down": 0
+   },
+   "STD+ours+zN2R − STD+ours+zR": {
+    "mean": 2.38,
+    "sig_up": 3,
+    "sig_down": 8
+   },
+   "verdict": "ยืนยัน (H1 + H2)"
+  }
+ }
+}

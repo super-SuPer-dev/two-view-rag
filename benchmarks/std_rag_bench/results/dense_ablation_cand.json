@@ -1,0 +1,254 @@
+{
+ "per_set": {
+  "B|scientists": {
+   "n_q": 108,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 0,
+   "missing_by_kind": {
+    "c": 0,
+    "h": 0,
+    "nb": 0,
+    "n2": 0
+   }
+  },
+  "A|insurance": {
+   "n_q": 120,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 40,
+   "missing_by_kind": {
+    "c": 10,
+    "h": 10,
+    "nb": 10,
+    "n2": 10
+   }
+  },
+  "D|us_constitution:hard_test_8k": {
+   "n_q": 59,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 452,
+   "missing_by_kind": {
+    "c": 113,
+    "h": 113,
+    "nb": 113,
+    "n2": 113
+   }
+  },
+  "D|us_constitution:test_8k": {
+   "n_q": 77,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 596,
+   "missing_by_kind": {
+    "c": 149,
+    "h": 149,
+    "nb": 149,
+    "n2": 149
+   }
+  },
+  "B|physicists": {
+   "n_q": 171,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 1977,
+   "missing_by_kind": {
+    "c": 516,
+    "h": 429,
+    "nb": 516,
+    "n2": 516
+   }
+  },
+  "B|authors": {
+   "n_q": 159,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 1077,
+   "missing_by_kind": {
+    "c": 290,
+    "h": 207,
+    "nb": 290,
+    "n2": 290
+   }
+  },
+  "B|companies": {
+   "n_q": 174,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 1173,
+   "missing_by_kind": {
+    "c": 307,
+    "h": 252,
+    "nb": 307,
+    "n2": 307
+   }
+  },
+  "B|us_constitution": {
+   "n_q": 111,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 1156,
+   "missing_by_kind": {
+    "c": 289,
+    "h": 289,
+    "nb": 289,
+    "n2": 289
+   }
+  },
+  "B|us-presidents": {
+   "n_q": 183,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 1632,
+   "missing_by_kind": {
+    "c": 434,
+    "h": 330,
+    "nb": 434,
+    "n2": 434
+   }
+  },
+  "D|football-max:train": {
+   "n_q": 161,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 2139,
+   "missing_by_kind": {
+    "c": 535,
+    "h": 534,
+    "nb": 535,
+    "n2": 535
+   }
+  },
+  "B|maritime-qa": {
+   "n_q": 51,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 1121,
+   "missing_by_kind": {
+    "c": 284,
+    "h": 269,
+    "nb": 284,
+    "n2": 284
+   }
+  },
+  "D|narrative_qa_non_0:train": {
+   "n_q": 500,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 8861,
+   "missing_by_kind": {
+    "c": 2259,
+    "h": 2084,
+    "nb": 2259,
+    "n2": 2259
+   }
+  },
+  "B|tech-qa": {
+   "n_q": 119,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 2241,
+   "missing_by_kind": {
+    "c": 572,
+    "h": 525,
+    "nb": 572,
+    "n2": 572
+   }
+  },
+  "B|dates": {
+   "n_q": 500,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 7323,
+   "missing_by_kind": {
+    "c": 1835,
+    "h": 1818,
+    "nb": 1835,
+    "n2": 1835
+   }
+  },
+  "A|covid-qa": {
+   "n_q": 572,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 15256,
+   "missing_by_kind": {
+    "c": 3835,
+    "h": 3751,
+    "nb": 3835,
+    "n2": 3835
+   }
+  },
+  "B|esg-reports": {
+   "n_q": 36,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 428,
+   "missing_by_kind": {
+    "c": 107,
+    "h": 107,
+    "nb": 107,
+    "n2": 107
+   }
+  },
+  "A|football": {
+   "n_q": 592,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 3383,
+   "missing_by_kind": {
+    "c": 850,
+    "h": 833,
+    "nb": 850,
+    "n2": 850
+   }
+  },
+  "X|CRAwLeR-DK": {
+   "n_q": 158,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 3620,
+   "missing_by_kind": {
+    "c": 905,
+    "h": 905,
+    "nb": 905,
+    "n2": 905
+   }
+  },
+  "C|WangchanX": {
+   "n_q": 500,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 7577,
+   "missing_by_kind": {
+    "c": 1895,
+    "h": 1892,
+    "nb": 1895,
+    "n2": 1895
+   }
+  },
+  "A|NitiBench": {
+   "n_q": 610,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 9742,
+   "missing_by_kind": {
+    "c": 2437,
+    "h": 2431,
+    "nb": 2437,
+    "n2": 2437
+   }
+  },
+  "C|mldr": {
+   "n_q": 500,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 6916,
+   "missing_by_kind": {
+    "c": 1738,
+    "h": 1702,
+    "nb": 1738,
+    "n2": 1738
+   }
+  },
+  "D|squad": {
+   "n_q": 500,
+   "naive_recompute_overlap": 1.0,
+   "missing_pairs": 12674,
+   "missing_by_kind": {
+    "c": 3213,
+    "h": 3035,
+    "nb": 3213,
+    "n2": 3213
+   }
+  }
+ },
+ "total_missing": 89384,
+ "total_by_kind": {
+  "c": 22573,
+  "h": 21665,
+  "nb": 22573,
+  "n2": 22573
+ },
+ "min_naive_overlap": 1.0
+}

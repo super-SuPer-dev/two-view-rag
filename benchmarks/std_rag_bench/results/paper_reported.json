@@ -1,0 +1,256 @@
+{
+ "_source": "ตัวเลขที่ paper อื่นรายงานไว้ (ไม่ใช่ผลที่เรารัน) — คัดจาก paper ครั้งเดียว เก็บที่เดียว ให้ REPORT / RESULTS / หน้าเว็บ paper (todo #18) ดึงไปใช้; ระบุตารางต้นทางในแต่ละรายการ",
+ "conti2025_insent": {
+  "_cite": "Conti et al., EMNLP 2025 — ConTEB / InSeNT (illuin-conteb/modernbert-large-insent), ตารางผลหลัก nDCG@10; contextual_retrieval_ms_per_doc = เวลา Contextual Retrieval (เรียก LLM ทุก chunk) ต่อเอกสาร",
+  "InSeNT": {
+   "football": 63.9,
+   "insurance": 100.0,
+   "geography": 90.7,
+   "covid-qa": 56.0,
+   "narrative-qa": 81.3
+  },
+  "Contextual Retrieval": {
+   "football": 53.9,
+   "insurance": 100.0
+  },
+  "late_minus_naive": {
+   "covid-qa": -21
+  },
+  "contextual_retrieval_ms_per_doc": 1891
+ },
+ "gralc2026": {
+  "_cite": "GraLC-RAG, arXiv:2603.22633 — structure-aware late chunking; อัตราส่วน section coverage ที่ paper รายงาน",
+  "section_coverage_ratio": 15.6
+ },
+ "longembed2024": {
+  "_cite": "LongEmbed (Zhu et al., 2024) — late chunking บน QMSum, ส่วนต่างเทียบ naive ตามขนาด chunk (token)",
+  "qmsum_late_minus_naive": {
+   "8": 23.2,
+   "512": -1.5
+  }
+ },
+ "dclbc2026": {
+  "_cite": "DcLBC, arXiv:2611.12097 — สัดส่วนความผิดพลาดที่มาจาก chunk อื่นในเอกสารเดียวกัน (%)",
+  "error_same_doc_pct": 82
+ },
+ "dapr2024": {
+  "_cite": "DAPR (Wang et al., ACL 2024, arXiv:2305.13915) — ผลของการต่อชื่อเรื่องหน้า passage; error_missing_context_pct = % ของความผิดพลาดหลักที่มาจากการขาดบริบทเอกสาร (abstract)",
+  "nq_hard_no_title": 0,
+  "nq_hard_with_title": [
+   34,
+   40
+  ],
+  "genomics_title_minus_none": -11.9,
+  "error_missing_context_pct": 53.5
+ },
+ "crawler2026": {
+  "_cite": "CRAwLeR-DK, arXiv:2606.21676 — BGE-M3 + Contextual Retrieval (ใช้ LLM)",
+  "bge_m3_contextual_R@10": 0.551
+ },
+ "smartchunk2026": {
+  "_cite": "SmartChunk / STITCH (Zhang et al., arXiv:2602.22225, ICLR 2026) — ค่าเฉลี่ย 4 ชุด QA; ถูกกว่าวิธีลำดับชั้นเดิมราว cost_ratio เท่า; context_methods_qa_acc_range = ช่วง QA acc ของวิธีที่ให้บริบท / สรุปแบบลำดับชั้นในตารางของ paper",
+  "metrics": [
+   "QA acc",
+   "Recall@5"
+  ],
+  "SmartChunk": [
+   0.564,
+   0.829
+  ],
+  "MAL RAG": [
+   0.561,
+   0.842
+  ],
+  "fixed-size": [
+   0.285,
+   0.648
+  ],
+  "late chunking": [
+   0.363,
+   0.661
+  ],
+  "cost_ratio": 4,
+  "context_methods_qa_acc_range": [
+   0.53,
+   0.56
+  ]
+ },
+ "litseg2026": {
+  "_cite": "LitSeg / LitSeg-Lite (arXiv:2605.27156) — GutenQA",
+  "metrics": [
+   "MRR",
+   "Hit@1"
+  ],
+  "LitSeg-Lite": [
+   0.683,
+   0.6
+  ],
+  "LumberChunker + Merge": [
+   0.656,
+   0.574
+  ],
+  "Token": [
+   0.572,
+   0.478
+  ]
+ },
+ "qeschunker2026": {
+  "_cite": "QESChunker (arXiv:2610.36557) — QASPER complete-evidence recall@100",
+  "metrics": [
+   "complete-evidence recall@100"
+  ],
+  "QESChunker": [
+   0.7588
+  ],
+  "paragraph": [
+   0.7425
+  ],
+  "fixed-size": [
+   0.6565
+  ]
+ },
+ "yang2026": {
+  "_cite": "Yang 2026, Title-Chain Prefixes (arXiv:2608.00824) — MRR@5 ก่อน / หลัง pipeline (abstract)",
+  "mrr5_all": [
+   0.374,
+   0.463
+  ],
+  "mrr5_answerable": [
+   0.828,
+   0.925
+  ],
+  "n_queries": 1600
+ },
+ "lumberchunker2024": {
+  "_cite": "LumberChunker (arXiv:2406.17526) — DCG@20 ดีกว่า baseline ที่แรงที่สุด (%), GutenQA",
+  "dcg20_gain_pct": 7.37,
+  "gutenqa_pairs": 3000,
+  "gutenqa_books": 100
+ },
+ "qasper2021": {
+  "_cite": "Qasper (Dasigi et al., NAACL 2021, arXiv:2105.03011)",
+  "n_questions": 5049,
+  "n_papers": 1585,
+  "human_gap_f1": 27
+ },
+ "beir2021": {
+  "_cite": "BEIR (Thakur et al., NeurIPS 2021, arXiv:2104.08663)",
+  "n_datasets": 18,
+  "n_systems": 10
+ },
+ "foxshaw1994": {
+  "_cite": "Fox & Shaw, Combination of Multiple Searches (TREC-2) Table 5: topics 51-100 average precision",
+  "combsum_ap": 0.262,
+  "best_single_ap": 0.225
+ },
+ "anthropic2024": {
+  "_cite": "Anthropic, Introducing Contextual Retrieval (blog, 2024) — ลดอัตราค้นไม่เจอใน top-20 (%)",
+  "failure_reduction_pct": {
+   "contextual_embeddings": 35,
+   "plus_contextual_bm25": 49,
+   "plus_rerank": 67
+  }
+ },
+ "kuehlkamp2026": {
+  "_cite": "Kuehlkamp et al. 2026 (arXiv:2610.10170) — heading path จริง vs placebo, cov-nDCG@10 (Wikipedia, QASPER)",
+  "real_minus_placebo": [
+   0.01,
+   0.016
+  ]
+ },
+ "dice2026": {
+  "_cite": "Lost in a Single Vector (arXiv:2606.18781) — DICE บน LongEmbed (backbone Dream) และสัดส่วนตัวอย่างที่ EDI ต่ำลง",
+  "passkey_gt4k": [
+   30.0,
+   90.0
+  ],
+  "needle_gt4k": [
+   23.3,
+   74.0
+  ],
+  "edi_lower_pct": 92.8
+ },
+ "fragmentation2026": {
+  "_cite": "Evidence Fragmentation (Information 2026, doi:10.3390/info17111129) — complete-evidence retrieval",
+  "max_drop": 0.471,
+  "noise_floor": 0.0051,
+  "n_questions": 6200,
+  "n_encoders": 7,
+  "best_remedy_gain": 0.185
+ },
+ "notbottleneck2026": {
+  "_cite": "Chunking Is Not the Bottleneck (DATA 2026) — สัดส่วนความแปรปรวนของคุณภาพการค้นที่อธิบายได้ (%)",
+  "dataset_pct": [
+   24,
+   78
+  ],
+  "embedding_pct": [
+   11,
+   50
+  ],
+  "chunking_pct": [
+   1,
+   2
+  ]
+ },
+ "marsgate2026": {
+  "_cite": "MARS-Gate (Zenodo 2026) — เทียบ RRF (k = 60) บน BEIR ด้วย bge-small-en-v1.5",
+  "n_datasets": 21,
+  "n_improved": 20,
+  "n_sig": 14,
+  "mean_ndcg10_gain": 0.028,
+  "_cite_blind": "Sec. 4.2: ค่าเฉลี่ยเฉพาะ 12 ชุด CQADupStack ที่ไม่ได้ใช้ปรับค่า (ค่าเฉลี่ย 21 ชุดรวม 5 ชุด dev)",
+  "blind_mean_ndcg10_gain": 0.0303
+ },
+ "multiverse2026": {
+  "_cite": "Chunking Verdicts ... Depend on the Evaluation Protocol (Zenodo 24053940, manuscript Sec. 4.3 / Table 2): % ของการตั้งค่าที่ fixed-512 ชนะ fixed-128, ดึง k เท่ากัน vs งบคำเท่ากัน",
+  "fixed512_support_count_pct": 78.5,
+  "fixed512_support_budget_pct": 7.6,
+  "decline_pp": 70.9,
+  "decline_ci": [64.8, 81.9]
+ },
+ "fusiontax2026": {
+  "_cite": "The Fusion Tax (IEEE Access 2026, arXiv:2610.30612) — สัดส่วน query (%) ที่ fusion แย่กว่า",
+  "below_better_component_pct": [
+   13,
+   48
+  ],
+  "below_dense_only_pct": [
+   8,
+   21
+  ]
+ },
+ "upgrade2026": {
+  "_cite": "Upgrade the Retriever First (arXiv:2603.23533) — Qasper, ลงทะเบียนแผนก่อนทำ index",
+  "enrich_vs_prefix_recall_gain": 5.5,
+  "cr_token_ratio": [
+   5.8,
+   8.7
+  ],
+  "_cite_late": "Sec. 5.3 + App. C (v4): late chunking (jina-v3) − header chunk ธรรมดา, recall@512 token; cosine เฉลี่ยระหว่าง chunk ในเอกสารเดียวกัน; Spearman ระหว่างการลดลงกับการเพิ่ม cosine รายเอกสาร (exploratory)",
+  "late_minus_plain_qasper": -11.4,
+  "late_minus_plain_qasper_ci": [-14.4, -8.1],
+  "late_minus_plain_freshstack": -0.5,
+  "within_doc_cos_qasper": [0.45, 0.94],
+  "within_doc_cos_freshstack": [0.56, 0.94],
+  "drop_vs_cos_spearman": 0.05
+ },
+ "thaigazette2026": {
+  "_cite": "Evidence Retrieval over the Thai Royal Gazette (NLLP 2026)",
+  "n_questions": 2000,
+  "n_configs": 19,
+  "_cite_ctx": "Table 1 (BGE-M3 dense, SpanRec): chunk 200 คำธรรมดา vs contextual 200 คำ (แปะสรุปเอกสารจาก LLM)",
+  "word200_vector_spanrec": 0.765,
+  "contextual200_vector_spanrec": 0.823
+ },
+ "picthai2026": {
+  "_cite": "PIC-Thai (JCSSE 2026) — ชุดกฎหมาย no-fallback",
+  "recall3": 0.664,
+  "mrr3": 0.559,
+  "n_pairs": 500
+ },
+ "craqan2023": {
+  "_cite": "CRaQAn (arXiv:2311.16338) — จำนวนคู่คำถาม-คำตอบ (abstract บอกว่า 'มากกว่า')",
+  "n_qa_min": 250
+ }
+}

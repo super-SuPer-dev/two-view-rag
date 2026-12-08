@@ -1,0 +1,51 @@
+{
+ "WangchanX (ไทย) / ME5": {
+  "naive": 71.09,
+  "N2": 49.45,
+  "z-max": 70.21,
+  "zmax_vs_naive_CI": [
+   -1.5,
+   -0.3
+  ]
+ },
+ "WangchanX (ไทย) / J3": {
+  "naive": 67.79,
+  "N2": 60.82,
+  "z-max": 67.76,
+  "zmax_vs_naive_CI": [
+   -0.64,
+   0.64
+  ]
+ },
+ "Qasper (ภายใน paper) / J2s": {
+  "naive": 46.75,
+  "N2": 43.62,
+  "z-max": 47.42,
+  "zmax_vs_naive_CI": [
+   -0.86,
+   2.11
+  ]
+ },
+ "Qasper (ภายใน paper) / J3": {
+  "naive": 45.48,
+  "N2": 36.87,
+  "z-max": 43.95,
+  "zmax_vs_naive_CI": [
+   -2.92,
+   -0.1
+  ]
+ },
+ "ConTEB mldr / J2s": {
+  "naive": 75.38,
+  "N2": 72.77,
+  "z-max": 76.41,
+  "zmax_vs_naive_CI": [
+   0.28,
+   1.83
+  ]
+ },
+ "summary": {
+  "mean_regret": 0.15,
+  "max_regret": 1.53
+ }
+}

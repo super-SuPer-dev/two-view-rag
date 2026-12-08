@@ -1,0 +1,988 @@
+{
+  "title": "R72 Systematic Auto-Gate Speedup Benchmark",
+  "datasets": {
+    "football": {
+      "metric": "NDCG@10",
+      "n_chunks": 6259,
+      "n_queries": 2682,
+      "n2_routed_pct": 100.0,
+      "storage": {
+        "vram_2x_MiB": 24.45,
+        "disk_sq4_n2_MiB": 244.95,
+        "disk_sq4_both_MiB": 489.74
+      },
+      "baselines": {
+        "z_n_N2": 65.15
+      },
+      "autogate_fp16": {
+        "K20": 72.88,
+        "K50": 72.98,
+        "K100": 72.51
+      },
+      "autogate_sq4": {
+        "K20": 72.92,
+        "K50": 72.92,
+        "K100": 72.42
+      },
+      "compact_n2_64": {
+        "K20": 73.01,
+        "K50": 72.83
+      },
+      "conf_gated_K50": {
+        "tau_0.5": {
+          "acc": 72.64,
+          "skip_pct": 9.6
+        },
+        "tau_1.0": {
+          "acc": 72.94,
+          "skip_pct": 0.6
+        },
+        "tau_1.5": {
+          "acc": 72.96,
+          "skip_pct": 0.1
+        },
+        "tau_2.0": {
+          "acc": 72.98,
+          "skip_pct": 0.0
+        }
+      },
+      "conf_gated_K20": {
+        "tau_0.5": {
+          "acc": 72.52,
+          "skip_pct": 9.6
+        },
+        "tau_1.0": {
+          "acc": 72.85,
+          "skip_pct": 0.6
+        },
+        "tau_1.5": {
+          "acc": 72.86,
+          "skip_pct": 0.1
+        },
+        "tau_2.0": {
+          "acc": 72.88,
+          "skip_pct": 0.0
+        }
+      },
+      "combo_zerodisk_compact64_K20": {
+        "tau_0.5": {
+          "acc": 72.65,
+          "skip_pct": 9.6
+        },
+        "tau_1.0": {
+          "acc": 72.99,
+          "skip_pct": 0.6
+        },
+        "tau_1.5": {
+          "acc": 73.0,
+          "skip_pct": 0.1
+        },
+        "tau_2.0": {
+          "acc": 73.01,
+          "skip_pct": 0.0
+        }
+      },
+      "CIs_95": {
+        "AG_SQ4_K50_minus_FP16": {
+          "diff": -0.05,
+          "lo": -0.23,
+          "hi": 0.16
+        },
+        "AG_K20_minus_K50": {
+          "diff": -0.1,
+          "lo": -0.5,
+          "hi": 0.32
+        },
+        "Compact64_K50_minus_Full128": {
+          "diff": -0.14,
+          "lo": -0.58,
+          "hi": 0.33
+        },
+        "ConfGate_tau1_K50_minus_AG_K50": {
+          "diff": -0.04,
+          "lo": -0.09,
+          "hi": 0.0
+        },
+        "ComboZeroDisk_tau1_minus_zN2": {
+          "diff": 7.84,
+          "lo": 7.03,
+          "hi": 8.61
+        }
+      },
+      "elapsed_sec": 337.1
+    },
+    "geography": {
+      "metric": "NDCG@10",
+      "n_chunks": 2291,
+      "n_queries": 3000,
+      "n2_routed_pct": 97.1,
+      "storage": {
+        "vram_2x_MiB": 8.95,
+        "disk_sq4_n2_MiB": 130.24,
+        "disk_sq4_both_MiB": 260.44
+      },
+      "baselines": {
+        "z_n_N2": 90.47
+      },
+      "autogate_fp16": {
+        "K20": 92.99,
+        "K50": 93.04,
+        "K100": 92.83
+      },
+      "autogate_sq4": {
+        "K20": 92.98,
+        "K50": 92.99,
+        "K100": 92.9
+      },
+      "compact_n2_64": {
+        "K20": 93.28,
+        "K50": 93.21
+      },
+      "conf_gated_K50": {
+        "tau_0.5": {
+          "acc": 93.05,
+          "skip_pct": 56.8
+        },
+        "tau_1.0": {
+          "acc": 93.1,
+          "skip_pct": 26.5
+        },
+        "tau_1.5": {
+          "acc": 93.08,
+          "skip_pct": 9.4
+        },
+        "tau_2.0": {
+          "acc": 93.04,
+          "skip_pct": 2.7
+        }
+      },
+      "conf_gated_K20": {
+        "tau_0.5": {
+          "acc": 92.93,
+          "skip_pct": 56.8
+        },
+        "tau_1.0": {
+          "acc": 93.05,
+          "skip_pct": 26.5
+        },
+        "tau_1.5": {
+          "acc": 93.03,
+          "skip_pct": 9.4
+        },
+        "tau_2.0": {
+          "acc": 93.0,
+          "skip_pct": 2.7
+        }
+      },
+      "combo_zerodisk_compact64_K20": {
+        "tau_0.5": {
+          "acc": 93.16,
+          "skip_pct": 56.8
+        },
+        "tau_1.0": {
+          "acc": 93.33,
+          "skip_pct": 26.5
+        },
+        "tau_1.5": {
+          "acc": 93.32,
+          "skip_pct": 9.4
+        },
+        "tau_2.0": {
+          "acc": 93.29,
+          "skip_pct": 2.7
+        }
+      },
+      "CIs_95": {
+        "AG_SQ4_K50_minus_FP16": {
+          "diff": -0.05,
+          "lo": -0.16,
+          "hi": 0.06
+        },
+        "AG_K20_minus_K50": {
+          "diff": -0.05,
+          "lo": -0.21,
+          "hi": 0.12
+        },
+        "Compact64_K50_minus_Full128": {
+          "diff": 0.18,
+          "lo": -0.06,
+          "hi": 0.41
+        },
+        "ConfGate_tau1_K50_minus_AG_K50": {
+          "diff": 0.06,
+          "lo": -0.01,
+          "hi": 0.14
+        },
+        "ComboZeroDisk_tau1_minus_zN2": {
+          "diff": 2.85,
+          "lo": 2.35,
+          "hi": 3.39
+        }
+      },
+      "elapsed_sec": 69.5
+    },
+    "insurance": {
+      "metric": "NDCG@10",
+      "n_chunks": 60,
+      "n_queries": 120,
+      "n2_routed_pct": 98.3,
+      "storage": {
+        "vram_2x_MiB": 0.23,
+        "disk_sq4_n2_MiB": 2.57,
+        "disk_sq4_both_MiB": 5.13
+      },
+      "baselines": {
+        "z_n_N2": 86.74
+      },
+      "autogate_fp16": {
+        "K20": 86.31,
+        "K50": 84.67,
+        "K100": 84.67
+      },
+      "autogate_sq4": {
+        "K20": 86.2,
+        "K50": 84.87,
+        "K100": 84.56
+      },
+      "compact_n2_64": {
+        "K20": 71.17,
+        "K50": 75.86
+      },
+      "conf_gated_K50": {
+        "tau_0.5": {
+          "acc": 84.78,
+          "skip_pct": 10.0
+        },
+        "tau_1.0": {
+          "acc": 84.67,
+          "skip_pct": 2.5
+        },
+        "tau_1.5": {
+          "acc": 84.67,
+          "skip_pct": 0.0
+        },
+        "tau_2.0": {
+          "acc": 84.67,
+          "skip_pct": 0.0
+        }
+      },
+      "conf_gated_K20": {
+        "tau_0.5": {
+          "acc": 86.42,
+          "skip_pct": 10.0
+        },
+        "tau_1.0": {
+          "acc": 86.31,
+          "skip_pct": 2.5
+        },
+        "tau_1.5": {
+          "acc": 86.31,
+          "skip_pct": 0.0
+        },
+        "tau_2.0": {
+          "acc": 86.31,
+          "skip_pct": 0.0
+        }
+      },
+      "combo_zerodisk_compact64_K20": {
+        "tau_0.5": {
+          "acc": 73.62,
+          "skip_pct": 10.0
+        },
+        "tau_1.0": {
+          "acc": 71.69,
+          "skip_pct": 2.5
+        },
+        "tau_1.5": {
+          "acc": 71.17,
+          "skip_pct": 0.0
+        },
+        "tau_2.0": {
+          "acc": 71.17,
+          "skip_pct": 0.0
+        }
+      },
+      "CIs_95": {
+        "AG_SQ4_K50_minus_FP16": {
+          "diff": 0.2,
+          "lo": -0.83,
+          "hi": 1.34
+        },
+        "AG_K20_minus_K50": {
+          "diff": 1.65,
+          "lo": 0.42,
+          "hi": 3.1
+        },
+        "Compact64_K50_minus_Full128": {
+          "diff": -8.81,
+          "lo": -12.05,
+          "hi": -5.77
+        },
+        "ConfGate_tau1_K50_minus_AG_K50": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "ComboZeroDisk_tau1_minus_zN2": {
+          "diff": -15.04,
+          "lo": -18.36,
+          "hi": -11.37
+        }
+      },
+      "elapsed_sec": 2.8
+    },
+    "covid-qa": {
+      "metric": "NDCG@10",
+      "n_chunks": 3351,
+      "n_queries": 1111,
+      "n2_routed_pct": 33.8,
+      "storage": {
+        "vram_2x_MiB": 13.09,
+        "disk_sq4_n2_MiB": 293.58,
+        "disk_sq4_both_MiB": 587.16
+      },
+      "baselines": {
+        "z_n_N2": 51.41
+      },
+      "autogate_fp16": {
+        "K20": 60.11,
+        "K50": 62.88,
+        "K100": 65.27
+      },
+      "autogate_sq4": {
+        "K20": 60.11,
+        "K50": 62.97,
+        "K100": 65.34
+      },
+      "compact_n2_64": {
+        "K20": 60.38,
+        "K50": 63.43
+      },
+      "conf_gated_K50": {
+        "tau_0.5": {
+          "acc": 60.87,
+          "skip_pct": 37.3
+        },
+        "tau_1.0": {
+          "acc": 62.33,
+          "skip_pct": 16.0
+        },
+        "tau_1.5": {
+          "acc": 62.75,
+          "skip_pct": 6.9
+        },
+        "tau_2.0": {
+          "acc": 62.88,
+          "skip_pct": 3.1
+        }
+      },
+      "conf_gated_K20": {
+        "tau_0.5": {
+          "acc": 58.73,
+          "skip_pct": 37.3
+        },
+        "tau_1.0": {
+          "acc": 59.72,
+          "skip_pct": 16.0
+        },
+        "tau_1.5": {
+          "acc": 60.04,
+          "skip_pct": 6.9
+        },
+        "tau_2.0": {
+          "acc": 60.11,
+          "skip_pct": 3.1
+        }
+      },
+      "combo_zerodisk_compact64_K20": {
+        "tau_0.5": {
+          "acc": 59.07,
+          "skip_pct": 37.3
+        },
+        "tau_1.0": {
+          "acc": 59.99,
+          "skip_pct": 16.0
+        },
+        "tau_1.5": {
+          "acc": 60.31,
+          "skip_pct": 6.9
+        },
+        "tau_2.0": {
+          "acc": 60.38,
+          "skip_pct": 3.1
+        }
+      },
+      "CIs_95": {
+        "AG_SQ4_K50_minus_FP16": {
+          "diff": 0.09,
+          "lo": -0.12,
+          "hi": 0.33
+        },
+        "AG_K20_minus_K50": {
+          "diff": -2.77,
+          "lo": -3.6,
+          "hi": -1.94
+        },
+        "Compact64_K50_minus_Full128": {
+          "diff": 0.55,
+          "lo": 0.17,
+          "hi": 0.97
+        },
+        "ConfGate_tau1_K50_minus_AG_K50": {
+          "diff": -0.55,
+          "lo": -0.9,
+          "hi": -0.25
+        },
+        "ComboZeroDisk_tau1_minus_zN2": {
+          "diff": 8.59,
+          "lo": 7.47,
+          "hi": 9.84
+        }
+      },
+      "elapsed_sec": 83.4
+    },
+    "narrative-qa": {
+      "metric": "NDCG@10",
+      "n_chunks": 5502,
+      "n_queries": 3000,
+      "n2_routed_pct": 67.8,
+      "storage": {
+        "vram_2x_MiB": 21.49,
+        "disk_sq4_n2_MiB": 464.83,
+        "disk_sq4_both_MiB": 929.66
+      },
+      "baselines": {
+        "z_n_N2": 73.36
+      },
+      "autogate_fp16": {
+        "K20": 78.17,
+        "K50": 79.51,
+        "K100": 80.31
+      },
+      "autogate_sq4": {
+        "K20": 78.1,
+        "K50": 79.52,
+        "K100": 80.32
+      },
+      "compact_n2_64": {
+        "K20": 78.34,
+        "K50": 79.97
+      },
+      "conf_gated_K50": {
+        "tau_0.5": {
+          "acc": 78.26,
+          "skip_pct": 51.3
+        },
+        "tau_1.0": {
+          "acc": 79.13,
+          "skip_pct": 27.6
+        },
+        "tau_1.5": {
+          "acc": 79.3,
+          "skip_pct": 13.8
+        },
+        "tau_2.0": {
+          "acc": 79.43,
+          "skip_pct": 6.9
+        }
+      },
+      "conf_gated_K20": {
+        "tau_0.5": {
+          "acc": 77.31,
+          "skip_pct": 51.3
+        },
+        "tau_1.0": {
+          "acc": 77.95,
+          "skip_pct": 27.6
+        },
+        "tau_1.5": {
+          "acc": 78.02,
+          "skip_pct": 13.8
+        },
+        "tau_2.0": {
+          "acc": 78.09,
+          "skip_pct": 6.9
+        }
+      },
+      "combo_zerodisk_compact64_K20": {
+        "tau_0.5": {
+          "acc": 77.46,
+          "skip_pct": 51.3
+        },
+        "tau_1.0": {
+          "acc": 78.12,
+          "skip_pct": 27.6
+        },
+        "tau_1.5": {
+          "acc": 78.2,
+          "skip_pct": 13.8
+        },
+        "tau_2.0": {
+          "acc": 78.27,
+          "skip_pct": 6.9
+        }
+      },
+      "CIs_95": {
+        "AG_SQ4_K50_minus_FP16": {
+          "diff": 0.01,
+          "lo": -0.12,
+          "hi": 0.15
+        },
+        "AG_K20_minus_K50": {
+          "diff": -1.34,
+          "lo": -1.73,
+          "hi": -0.97
+        },
+        "Compact64_K50_minus_Full128": {
+          "diff": 0.46,
+          "lo": 0.16,
+          "hi": 0.74
+        },
+        "ConfGate_tau1_K50_minus_AG_K50": {
+          "diff": -0.38,
+          "lo": -0.53,
+          "hi": -0.24
+        },
+        "ComboZeroDisk_tau1_minus_zN2": {
+          "diff": 4.76,
+          "lo": 4.18,
+          "hi": 5.34
+        }
+      },
+      "elapsed_sec": 144.4
+    },
+    "niti": {
+      "metric": "MRR@10",
+      "n_chunks": 5127,
+      "n_queries": 3729,
+      "n2_routed_pct": 38.3,
+      "storage": {
+        "vram_2x_MiB": 20.03,
+        "disk_sq4_n2_MiB": 300.39,
+        "disk_sq4_both_MiB": 598.26
+      },
+      "baselines": {
+        "z_n_N2": 68.26
+      },
+      "autogate_fp16": {
+        "K20": 74.64,
+        "K50": 75.46,
+        "K100": 76.4
+      },
+      "autogate_sq4": {
+        "K20": 74.55,
+        "K50": 75.37,
+        "K100": 76.37
+      },
+      "compact_n2_64": {
+        "K20": 74.69,
+        "K50": 75.8
+      },
+      "conf_gated_K50": {
+        "tau_0.5": {
+          "acc": 74.9,
+          "skip_pct": 41.2
+        },
+        "tau_1.0": {
+          "acc": 75.36,
+          "skip_pct": 18.2
+        },
+        "tau_1.5": {
+          "acc": 75.43,
+          "skip_pct": 6.8
+        },
+        "tau_2.0": {
+          "acc": 75.46,
+          "skip_pct": 2.4
+        }
+      },
+      "conf_gated_K20": {
+        "tau_0.5": {
+          "acc": 74.17,
+          "skip_pct": 41.2
+        },
+        "tau_1.0": {
+          "acc": 74.57,
+          "skip_pct": 18.2
+        },
+        "tau_1.5": {
+          "acc": 74.61,
+          "skip_pct": 6.8
+        },
+        "tau_2.0": {
+          "acc": 74.64,
+          "skip_pct": 2.4
+        }
+      },
+      "combo_zerodisk_compact64_K20": {
+        "tau_0.5": {
+          "acc": 74.19,
+          "skip_pct": 41.2
+        },
+        "tau_1.0": {
+          "acc": 74.62,
+          "skip_pct": 18.2
+        },
+        "tau_1.5": {
+          "acc": 74.67,
+          "skip_pct": 6.8
+        },
+        "tau_2.0": {
+          "acc": 74.69,
+          "skip_pct": 2.4
+        }
+      },
+      "CIs_95": {
+        "AG_SQ4_K50_minus_FP16": {
+          "diff": -0.09,
+          "lo": -0.25,
+          "hi": 0.07
+        },
+        "AG_K20_minus_K50": {
+          "diff": -0.82,
+          "lo": -1.16,
+          "hi": -0.46
+        },
+        "Compact64_K50_minus_Full128": {
+          "diff": 0.34,
+          "lo": 0.08,
+          "hi": 0.59
+        },
+        "ConfGate_tau1_K50_minus_AG_K50": {
+          "diff": -0.11,
+          "lo": -0.18,
+          "hi": -0.05
+        },
+        "ComboZeroDisk_tau1_minus_zN2": {
+          "diff": 6.35,
+          "lo": 5.72,
+          "hi": 6.99
+        }
+      },
+      "elapsed_sec": 331.9
+    }
+  },
+  "latency": {
+    "football": {
+      "disk_sq4": {
+        "disk_sq4_naive_MiB": 485.78,
+        "disk_sq4_n2_MiB": 486.08,
+        "disk_sq4_both_MiB": 971.86,
+        "memmap": {
+          "K20": {
+            "p50_ms": 1.71,
+            "mean_ms": 2.149,
+            "p95_ms": 3.875,
+            "avg_read_KB": 1528.6
+          },
+          "K50": {
+            "p50_ms": 3.126,
+            "mean_ms": 3.311,
+            "p95_ms": 4.68,
+            "avg_read_KB": 4757.1
+          }
+        },
+        "seek_read": {
+          "K20": {
+            "p50_ms": 1.637,
+            "mean_ms": 1.714,
+            "p95_ms": 2.343,
+            "avg_read_KB": 1528.6
+          },
+          "K50": {
+            "p50_ms": 4.065,
+            "mean_ms": 4.193,
+            "p95_ms": 5.443,
+            "avg_read_KB": 4757.1
+          }
+        }
+      },
+      "online": {
+        "FP32_K50_naive": {
+          "p50_ms": 429.1,
+          "mean_ms": 550.5
+        },
+        "FP32_K50_n2_128": {
+          "p50_ms": 647.2,
+          "mean_ms": 650.7
+        },
+        "BF16_K50_naive": {
+          "p50_ms": 379.6,
+          "mean_ms": 635.7
+        },
+        "BF16_K50_n2_128": {
+          "p50_ms": 448.1,
+          "mean_ms": 493.7
+        },
+        "BF16_K20_naive": {
+          "p50_ms": 123.3,
+          "mean_ms": 141.4
+        },
+        "BF16_K20_n2_128": {
+          "p50_ms": 207.5,
+          "mean_ms": 225.7
+        },
+        "BF16_K50_n2_64": {
+          "p50_ms": 342.6,
+          "mean_ms": 389.3
+        },
+        "BF16_K20_n2_64": {
+          "p50_ms": 161.0,
+          "mean_ms": 182.8
+        },
+        "effective_autogate_p50_ms": {
+          "FP32_K50": 647.1,
+          "BF16_K50": 448.1,
+          "BF16_K20": 207.5,
+          "BF16_K50_compact64": 342.6,
+          "BF16_K20_compact64": 161.0
+        }
+      }
+    },
+    "niti": {
+      "disk_sq4": {
+        "disk_sq4_naive_MiB": 591.09,
+        "disk_sq4_n2_MiB": 596.12,
+        "disk_sq4_both_MiB": 1187.21,
+        "memmap": {
+          "K20": {
+            "p50_ms": 3.069,
+            "mean_ms": 3.313,
+            "p95_ms": 5.194,
+            "avg_read_KB": 2529.9
+          },
+          "K50": {
+            "p50_ms": 4.537,
+            "mean_ms": 4.898,
+            "p95_ms": 8.115,
+            "avg_read_KB": 6217.9
+          }
+        },
+        "seek_read": {
+          "K20": {
+            "p50_ms": 2.932,
+            "mean_ms": 3.035,
+            "p95_ms": 4.153,
+            "avg_read_KB": 2529.9
+          },
+          "K50": {
+            "p50_ms": 5.677,
+            "mean_ms": 6.157,
+            "p95_ms": 10.28,
+            "avg_read_KB": 6217.9
+          }
+        }
+      },
+      "online": {
+        "FP32_K50_naive": {
+          "p50_ms": 507.5,
+          "mean_ms": 566.9
+        },
+        "FP32_K50_n2_128": {
+          "p50_ms": 502.7,
+          "mean_ms": 516.4
+        },
+        "BF16_K50_naive": {
+          "p50_ms": 518.3,
+          "mean_ms": 582.4
+        },
+        "BF16_K50_n2_128": {
+          "p50_ms": 532.4,
+          "mean_ms": 589.8
+        },
+        "BF16_K20_naive": {
+          "p50_ms": 153.5,
+          "mean_ms": 198.3
+        },
+        "BF16_K20_n2_128": {
+          "p50_ms": 262.2,
+          "mean_ms": 766.9
+        },
+        "BF16_K50_n2_64": {
+          "p50_ms": 448.9,
+          "mean_ms": 506.2
+        },
+        "BF16_K20_n2_64": {
+          "p50_ms": 213.9,
+          "mean_ms": 285.8
+        },
+        "effective_autogate_p50_ms": {
+          "FP32_K50": 505.7,
+          "BF16_K50": 523.7,
+          "BF16_K20": 195.1,
+          "BF16_K50_compact64": 491.7,
+          "BF16_K20_compact64": 176.6
+        }
+      }
+    }
+  },
+  "lru_cache": {
+    "football": {
+      "K20": {
+        "10MiB": {
+          "chunk_hit_pct": 4.6,
+          "full_query_hit_pct": 0.1,
+          "avg_miss_chunks": 19.09,
+          "est_effective_ms": 154.1
+        },
+        "25MiB": {
+          "chunk_hit_pct": 11.6,
+          "full_query_hit_pct": 0.7,
+          "avg_miss_chunks": 17.69,
+          "est_effective_ms": 142.9
+        },
+        "50MiB": {
+          "chunk_hit_pct": 22.3,
+          "full_query_hit_pct": 2.1,
+          "avg_miss_chunks": 15.54,
+          "est_effective_ms": 125.6
+        }
+      },
+      "K50": {
+        "10MiB": {
+          "chunk_hit_pct": 4.2,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 47.88,
+          "est_effective_ms": 385.0
+        },
+        "25MiB": {
+          "chunk_hit_pct": 10.6,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 44.68,
+          "est_effective_ms": 359.4
+        },
+        "50MiB": {
+          "chunk_hit_pct": 21.6,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 39.19,
+          "est_effective_ms": 315.3
+        }
+      }
+    },
+    "niti": {
+      "K20": {
+        "10MiB": {
+          "chunk_hit_pct": 2.6,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 19.48,
+          "est_effective_ms": 214.3
+        },
+        "25MiB": {
+          "chunk_hit_pct": 6.9,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 18.61,
+          "est_effective_ms": 204.8
+        },
+        "50MiB": {
+          "chunk_hit_pct": 13.6,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 17.28,
+          "est_effective_ms": 190.2
+        }
+      },
+      "K50": {
+        "10MiB": {
+          "chunk_hit_pct": 2.3,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 48.87,
+          "est_effective_ms": 536.2
+        },
+        "25MiB": {
+          "chunk_hit_pct": 6.0,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 47.02,
+          "est_effective_ms": 515.9
+        },
+        "50MiB": {
+          "chunk_hit_pct": 12.4,
+          "full_query_hit_pct": 0.0,
+          "avg_miss_chunks": 43.79,
+          "est_effective_ms": 480.7
+        }
+      }
+    }
+  },
+  "summary": {
+    "conteb5_mean": {
+      "z_n_N2": 73.43,
+      "AG_FP16_K50": 78.62,
+      "AG_FP16_K20": 78.09,
+      "AG_FP16_K100": 79.12,
+      "AG_SQ4_K50": 78.65,
+      "AG_SQ4_K20": 78.06,
+      "AG_SQ4_K100": 79.11,
+      "Compact64_K50": 77.06,
+      "Compact64_K20": 75.24,
+      "ConfGate_K50_tau_0.5_acc": 77.92,
+      "ConfGate_K50_tau_0.5_skip": 33.0,
+      "ConfGate_K20_tau_0.5_acc": 77.58,
+      "Combo_ZeroDisk_tau_0.5_acc": 75.19,
+      "ConfGate_K50_tau_1.0_acc": 78.43,
+      "ConfGate_K50_tau_1.0_skip": 14.6,
+      "ConfGate_K20_tau_1.0_acc": 77.98,
+      "Combo_ZeroDisk_tau_1.0_acc": 75.22,
+      "ConfGate_K50_tau_1.5_acc": 78.55,
+      "ConfGate_K50_tau_1.5_skip": 6.0,
+      "ConfGate_K20_tau_1.5_acc": 78.05,
+      "Combo_ZeroDisk_tau_1.5_acc": 75.2,
+      "ConfGate_K50_tau_2.0_acc": 78.6,
+      "ConfGate_K50_tau_2.0_skip": 2.5,
+      "ConfGate_K20_tau_2.0_acc": 78.08,
+      "Combo_ZeroDisk_tau_2.0_acc": 75.22
+    },
+    "all6_mean": {
+      "z_n_N2": 72.56,
+      "AG_FP16_K50": 78.09,
+      "AG_FP16_K20": 77.52,
+      "AG_FP16_K100": 78.67,
+      "AG_SQ4_K50": 78.11,
+      "AG_SQ4_K20": 77.48,
+      "AG_SQ4_K100": 78.65,
+      "Compact64_K50": 76.85,
+      "Compact64_K20": 75.15,
+      "ConfGate_K50_tau_0.5_acc": 77.42,
+      "ConfGate_K50_tau_0.5_skip": 34.4,
+      "ConfGate_K20_tau_0.5_acc": 77.01,
+      "Combo_ZeroDisk_tau_0.5_acc": 75.02,
+      "ConfGate_K50_tau_1.0_acc": 77.92,
+      "ConfGate_K50_tau_1.0_skip": 15.2,
+      "ConfGate_K20_tau_1.0_acc": 77.41,
+      "Combo_ZeroDisk_tau_1.0_acc": 75.12,
+      "ConfGate_K50_tau_1.5_acc": 78.03,
+      "ConfGate_K50_tau_1.5_skip": 6.2,
+      "ConfGate_K20_tau_1.5_acc": 77.48,
+      "Combo_ZeroDisk_tau_1.5_acc": 75.11,
+      "ConfGate_K50_tau_2.0_acc": 78.08,
+      "ConfGate_K50_tau_2.0_skip": 2.5,
+      "ConfGate_K20_tau_2.0_acc": 77.5,
+      "Combo_ZeroDisk_tau_2.0_acc": 75.14
+    },
+    "latency_comparison_ms": {
+      "football": {
+        "baseline_FP32_K50_ms": 647.1,
+        "speedup1_Disk_SQ4_mmap_K50_ms": 3.126,
+        "speedup1_Disk_SQ4_mmap_K20_ms": 1.71,
+        "speedup2_BF16_K50_ms": 448.1,
+        "speedup2_BF16_K20_ms": 207.5,
+        "speedup3_ConfGate_tau1_BF16_K50_eff_ms": 445.4,
+        "speedup4_Compact64_BF16_K50_ms": 342.6,
+        "speedup5_LRU50MiB_K20_est_ms": 125.6,
+        "speedup5_LRU50MiB_K50_est_ms": 315.3,
+        "combo_ZeroDisk_Compact64_K20_tau1_eff_ms": 160.0
+      },
+      "niti": {
+        "baseline_FP32_K50_ms": 505.7,
+        "speedup1_Disk_SQ4_mmap_K50_ms": 4.537,
+        "speedup1_Disk_SQ4_mmap_K20_ms": 3.069,
+        "speedup2_BF16_K50_ms": 523.7,
+        "speedup2_BF16_K20_ms": 195.1,
+        "speedup3_ConfGate_tau1_BF16_K50_eff_ms": 428.5,
+        "speedup4_Compact64_BF16_K50_ms": 491.7,
+        "speedup5_LRU50MiB_K20_est_ms": 190.2,
+        "speedup5_LRU50MiB_K50_est_ms": 480.7,
+        "combo_ZeroDisk_Compact64_K20_tau1_eff_ms": 144.5
+      }
+    }
+  },
+  "total_elapsed_sec": 971.6
+}

@@ -1,0 +1,186 @@
+{
+ "BEIR NFCorpus fixed / J2s": {
+  "naive": 23.6,
+  "N2": 30.41,
+  "P-text": 31.64,
+  "P-pool": 30.94,
+  "z(n,N2)": 26.53,
+  "z(n,P-text)": 26.96
+ },
+ "BEIR NFCorpus sentences / J2s": {
+  "naive": 28.22,
+  "N2": 30.08,
+  "P-text": 31.33,
+  "P-pool": 30.6,
+  "z(n,N2)": 30.0,
+  "z(n,P-text)": 30.68
+ },
+ "BEIR SciFact fixed / J2s": {
+  "naive": 64.2,
+  "N2": 66.05,
+  "P-text": 64.5,
+  "P-pool": 65.56,
+  "z(n,N2)": 65.54,
+  "z(n,P-text)": 64.92
+ },
+ "BEIR SciFact sentences / J2s": {
+  "naive": 64.71,
+  "N2": 66.24,
+  "P-text": 64.49,
+  "P-pool": 66.06,
+  "z(n,N2)": 66.22,
+  "z(n,P-text)": 65.14
+ },
+ "BEIR SciFact fixed / J3": {
+  "naive": 71.83,
+  "N2": 72.38,
+  "P-text": 72.56,
+  "P-pool": 72.51,
+  "z(n,N2)": 72.51,
+  "z(n,P-text)": 72.8
+ },
+ "ConTEB football / J2s": {
+  "naive": 19.01,
+  "N2": 49.37,
+  "P-text": 61.53,
+  "P-pool": 53.73,
+  "z(n,N2)": 48.92,
+  "z(n,P-text)": 61.3
+ },
+ "ConTEB geography / J2s": {
+  "naive": 53.6,
+  "N2": 82.05,
+  "P-text": 88.59,
+  "P-pool": 85.94,
+  "z(n,N2)": 80.81,
+  "z(n,P-text)": 87.69
+ },
+ "ConTEB insurance / J2s": {
+  "naive": 10.36,
+  "N2": 89.14,
+  "P-text": 12.87,
+  "P-pool": 12.92,
+  "z(n,N2)": 83.86,
+  "z(n,P-text)": 11.0
+ },
+ "ConTEB covid-qa / J2s": {
+  "naive": 49.84,
+  "N2": 44.06,
+  "P-text": 39.82,
+  "P-pool": 46.52,
+  "z(n,N2)": 50.04,
+  "z(n,P-text)": 50.09
+ },
+ "ConTEB narrative-qa / J2s": {
+  "naive": 61.25,
+  "N2": 63.14,
+  "P-text": 52.96,
+  "P-pool": 63.23,
+  "z(n,N2)": 64.73,
+  "z(n,P-text)": 62.45
+ },
+ "ConTEB football / ME5": {
+  "naive": 24.78,
+  "N2": 53.75,
+  "P-text": 62.85,
+  "P-pool": 62.95,
+  "z(n,N2)": 50.89,
+  "z(n,P-text)": 62.89
+ },
+ "ConTEB geography / ME5": {
+  "naive": 61.54,
+  "N2": 86.68,
+  "P-text": 91.57,
+  "P-pool": 91.31,
+  "z(n,N2)": 86.15,
+  "z(n,P-text)": 91.08
+ },
+ "ConTEB insurance / ME5": {
+  "naive": 12.91,
+  "N2": 76.12,
+  "P-text": 15.93,
+  "P-pool": 14.96,
+  "z(n,N2)": 76.3,
+  "z(n,P-text)": 14.27
+ },
+ "ConTEB covid-qa / ME5": {
+  "naive": 61.03,
+  "N2": 54.18,
+  "P-text": 57.59,
+  "P-pool": 59.13,
+  "z(n,N2)": 60.83,
+  "z(n,P-text)": 61.5
+ },
+ "NitiBench / ME5": {
+  "naive": 71.83,
+  "N2": 47.44,
+  "P-text": 48.53,
+  "P-pool": 59.99,
+  "z(n,N2)": 70.75,
+  "z(n,P-text)": 68.29
+ },
+ "ConTEB football / J3": {
+  "naive": 26.02,
+  "N2": 65.11,
+  "P-text": 65.88,
+  "P-pool": 67.07,
+  "z(n,N2)": 65.09,
+  "z(n,P-text)": 65.86
+ },
+ "ConTEB insurance / J3": {
+  "naive": 13.99,
+  "N2": 88.82,
+  "P-text": 8.92,
+  "P-pool": 12.35,
+  "z(n,N2)": 86.01,
+  "z(n,P-text)": 13.11
+ },
+ "ConTEB covid-qa / J3": {
+  "naive": 51.48,
+  "N2": 42.65,
+  "P-text": 45.61,
+  "P-pool": 48.06,
+  "z(n,N2)": 51.46,
+  "z(n,P-text)": 52.22
+ },
+ "NitiBench / J3": {
+  "naive": 68.83,
+  "N2": 58.55,
+  "P-text": 46.01,
+  "P-pool": 65.84,
+  "z(n,N2)": 68.38,
+  "z(n,P-text)": 65.34
+ },
+ "summary": {
+  "naive": {
+   "mean": 44.16,
+   "mean_regret": 20.17,
+   "max_regret": 78.78
+  },
+  "N2": {
+   "mean": 61.38,
+   "mean_regret": 2.95,
+   "max_regret": 24.39
+  },
+  "P-text": {
+   "mean": 50.69,
+   "mean_regret": 13.64,
+   "max_regret": 79.9
+  },
+  "P-pool": {
+   "mean": 53.14,
+   "mean_regret": 11.19,
+   "max_regret": 76.47
+  },
+  "z(n,N2)": {
+   "mean": 63.42,
+   "mean_regret": 0.91,
+   "max_regret": 5.28
+  },
+  "z(n,P-text)": {
+   "mean": 54.08,
+   "mean_regret": 10.25,
+   "max_regret": 78.14
+  }
+ }
+}

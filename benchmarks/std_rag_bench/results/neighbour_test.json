@@ -1,0 +1,359 @@
+{
+ "us_constitution/J2s": {
+  "naive": 58.65,
+  "±32": 52.42,
+  "P-text": 49.71,
+  "P-pool": 56.18,
+  "N2": 55.47,
+  "z(n,N2)": 59.68,
+  "z(n,P-text)": 56.71,
+  "n_docs": 1,
+  "n_chunks": 111,
+  "n_q": 111,
+  "N2_minus_Ppool_CI": [
+   -4.81,
+   3.04
+  ]
+ },
+ "esg-reports/J2s": {
+  "naive": 28.89,
+  "±32": 24.59,
+  "P-text": 32.09,
+  "P-pool": 35.31,
+  "N2": 35.61,
+  "z(n,N2)": 34.89,
+  "z(n,P-text)": 32.79,
+  "n_docs": 30,
+  "n_chunks": 3702,
+  "n_q": 36,
+  "N2_minus_Ppool_CI": [
+   -3.66,
+   4.51
+  ]
+ },
+ "us-presidents/J2s": {
+  "naive": 68.22,
+  "±32": 66.2,
+  "P-text": 90.84,
+  "P-pool": 88.5,
+  "N2": 87.29,
+  "z(n,N2)": 83.39,
+  "z(n,P-text)": 87.04,
+  "n_docs": 18,
+  "n_chunks": 79,
+  "n_q": 183,
+  "N2_minus_Ppool_CI": [
+   -3.08,
+   0.57
+  ]
+ },
+ "scientists/J2s": {
+  "naive": 76.66,
+  "±32": 69.52,
+  "P-text": 92.65,
+  "P-pool": 90.65,
+  "N2": 84.82,
+  "z(n,N2)": 84.08,
+  "z(n,P-text)": 86.76,
+  "n_docs": 11,
+  "n_chunks": 47,
+  "n_q": 108,
+  "N2_minus_Ppool_CI": [
+   -8.88,
+   -2.94
+  ]
+ },
+ "companies/J2s": {
+  "naive": 67.27,
+  "±32": 70.45,
+  "P-text": 85.39,
+  "P-pool": 83.58,
+  "N2": 84.38,
+  "z(n,N2)": 81.38,
+  "z(n,P-text)": 84.36,
+  "n_docs": 18,
+  "n_chunks": 76,
+  "n_q": 174,
+  "N2_minus_Ppool_CI": [
+   -1.14,
+   2.88
+  ]
+ },
+ "physicists/J2s": {
+  "naive": 56.66,
+  "±32": 51.88,
+  "P-text": 84.69,
+  "P-pool": 78.62,
+  "N2": 76.95,
+  "z(n,N2)": 74.1,
+  "z(n,P-text)": 78.79,
+  "n_docs": 21,
+  "n_chunks": 78,
+  "n_q": 171,
+  "N2_minus_Ppool_CI": [
+   -3.8,
+   0.8
+  ]
+ },
+ "authors/J2s": {
+  "naive": 68.56,
+  "±32": 67.64,
+  "P-text": 87.4,
+  "P-pool": 84.09,
+  "N2": 82.01,
+  "z(n,N2)": 77.97,
+  "z(n,P-text)": 80.76,
+  "n_docs": 19,
+  "n_chunks": 72,
+  "n_q": 159,
+  "N2_minus_Ppool_CI": [
+   -4.41,
+   0.42
+  ]
+ },
+ "dates/J2s": {
+  "naive": 27.49,
+  "±32": 22.69,
+  "P-text": 60.98,
+  "P-pool": 45.21,
+  "N2": 45.47,
+  "z(n,N2)": 40.75,
+  "z(n,P-text)": 55.12,
+  "n_docs": 124,
+  "n_chunks": 1507,
+  "n_q": 3000,
+  "N2_minus_Ppool_CI": [
+   -0.44,
+   1.05
+  ]
+ },
+ "tech-qa/J2s": {
+  "naive": 34.28,
+  "±32": 36.07,
+  "P-text": 44.11,
+  "P-pool": 44.09,
+  "N2": 42.52,
+  "z(n,N2)": 42.06,
+  "z(n,P-text)": 44.69,
+  "n_docs": 360,
+  "n_chunks": 2309,
+  "n_q": 119,
+  "N2_minus_Ppool_CI": [
+   -4.67,
+   1.6
+  ]
+ },
+ "maritime-qa/J2s": {
+  "naive": 43.47,
+  "±32": 39.35,
+  "P-text": 43.9,
+  "P-pool": 46.46,
+  "N2": 44.86,
+  "z(n,N2)": 45.61,
+  "z(n,P-text)": 46.6,
+  "n_docs": 79,
+  "n_chunks": 834,
+  "n_q": 51,
+  "N2_minus_Ppool_CI": [
+   -6.62,
+   3.13
+  ]
+ },
+ "us_constitution/J3": {
+  "naive": 81.69,
+  "±32": 77.51,
+  "P-text": 58.69,
+  "P-pool": 68.99,
+  "N2": 66.09,
+  "z(n,N2)": 76.28,
+  "z(n,P-text)": 70.88,
+  "n_docs": 1,
+  "n_chunks": 111,
+  "n_q": 111,
+  "N2_minus_Ppool_CI": [
+   -7.55,
+   2.03
+  ]
+ },
+ "esg-reports/J3": {
+  "naive": 39.34,
+  "±32": 40.71,
+  "P-text": 42.38,
+  "P-pool": 44.85,
+  "N2": 45.18,
+  "z(n,N2)": 46.92,
+  "z(n,P-text)": 43.38,
+  "n_docs": 30,
+  "n_chunks": 3702,
+  "n_q": 36,
+  "N2_minus_Ppool_CI": [
+   -5.97,
+   6.3
+  ]
+ },
+ "us-presidents/J3": {
+  "naive": 66.25,
+  "±32": 65.1,
+  "P-text": 89.06,
+  "P-pool": 92.5,
+  "N2": 91.78,
+  "z(n,N2)": 86.37,
+  "z(n,P-text)": 83.93,
+  "n_docs": 18,
+  "n_chunks": 79,
+  "n_q": 183,
+  "N2_minus_Ppool_CI": [
+   -2.24,
+   0.79
+  ]
+ },
+ "scientists/J3": {
+  "naive": 69.12,
+  "±32": 66.87,
+  "P-text": 91.16,
+  "P-pool": 93.23,
+  "N2": 92.91,
+  "z(n,N2)": 78.07,
+  "z(n,P-text)": 75.86,
+  "n_docs": 11,
+  "n_chunks": 47,
+  "n_q": 108,
+  "N2_minus_Ppool_CI": [
+   -1.89,
+   1.25
+  ]
+ },
+ "companies/J3": {
+  "naive": 70.04,
+  "±32": 74.52,
+  "P-text": 82.45,
+  "P-pool": 87.22,
+  "N2": 88.64,
+  "z(n,N2)": 86.66,
+  "z(n,P-text)": 82.22,
+  "n_docs": 18,
+  "n_chunks": 76,
+  "n_q": 174,
+  "N2_minus_Ppool_CI": [
+   -0.48,
+   3.28
+  ]
+ },
+ "physicists/J3": {
+  "naive": 51.04,
+  "±32": 50.71,
+  "P-text": 83.23,
+  "P-pool": 86.68,
+  "N2": 88.89,
+  "z(n,N2)": 74.55,
+  "z(n,P-text)": 68.26,
+  "n_docs": 21,
+  "n_chunks": 78,
+  "n_q": 171,
+  "N2_minus_Ppool_CI": [
+   0.02,
+   4.66
+  ]
+ },
+ "authors/J3": {
+  "naive": 65.04,
+  "±32": 65.28,
+  "P-text": 88.59,
+  "P-pool": 90.84,
+  "N2": 90.35,
+  "z(n,N2)": 80.58,
+  "z(n,P-text)": 79.09,
+  "n_docs": 19,
+  "n_chunks": 72,
+  "n_q": 159,
+  "N2_minus_Ppool_CI": [
+   -2.41,
+   1.42
+  ]
+ },
+ "dates/J3": {
+  "naive": 42.05,
+  "±32": 42.06,
+  "P-text": 65.86,
+  "P-pool": 67.48,
+  "N2": 64.93,
+  "z(n,N2)": 64.87,
+  "z(n,P-text)": 65.78,
+  "n_docs": 124,
+  "n_chunks": 1507,
+  "n_q": 3000,
+  "N2_minus_Ppool_CI": [
+   -3.14,
+   -2.0
+  ]
+ },
+ "tech-qa/J3": {
+  "naive": 42.68,
+  "±32": 41.92,
+  "P-text": 52.67,
+  "P-pool": 52.13,
+  "N2": 50.53,
+  "z(n,N2)": 50.75,
+  "z(n,P-text)": 51.5,
+  "n_docs": 360,
+  "n_chunks": 2309,
+  "n_q": 119,
+  "N2_minus_Ppool_CI": [
+   -4.63,
+   1.52
+  ]
+ },
+ "maritime-qa/J3": {
+  "naive": 53.75,
+  "±32": 52.79,
+  "P-text": 49.94,
+  "P-pool": 56.28,
+  "N2": 56.77,
+  "z(n,N2)": 57.06,
+  "z(n,P-text)": 52.47,
+  "n_docs": 79,
+  "n_chunks": 834,
+  "n_q": 51,
+  "N2_minus_Ppool_CI": [
+   -7.13,
+   8.55
+  ]
+ },
+ "summary": {
+  "naive": {
+   "mean": 55.56,
+   "mean_regret": 14.15,
+   "max_regret": 37.85
+  },
+  "±32": {
+   "mean": 53.91,
+   "mean_regret": 15.8,
+   "max_regret": 38.18
+  },
+  "P-text": {
+   "mean": 68.79,
+   "mean_regret": 0.92,
+   "max_regret": 23.0
+  },
+  "P-pool": {
+   "mean": 69.64,
+   "mean_regret": 0.07,
+   "max_regret": 12.7
+  },
+  "N2": {
+   "mean": 68.77,
+   "mean_regret": 0.94,
+   "max_regret": 15.6
+  },
+  "z(n,N2)": {
+   "mean": 66.3,
+   "mean_regret": 3.41,
+   "max_regret": 14.84
+  },
+  "z(n,P-text)": {
+   "mean": 66.35,
+   "mean_regret": 3.36,
+   "max_regret": 20.63
+  }
+ }
+}

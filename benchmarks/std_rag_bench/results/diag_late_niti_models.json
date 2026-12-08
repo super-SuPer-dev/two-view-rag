@@ -1,0 +1,92 @@
+{
+ "J3": {
+  "model": "jinaai/jina-embeddings-v3",
+  "window": 8192,
+  "short": {
+   "n_laws": 20,
+   "n_sections": 721,
+   "n_q": 322,
+   "naive": {
+    "HR@1": 0.677,
+    "MRR@10": 0.7641,
+    "adj_cos": 0.7553
+   },
+   "late-neighbors": {
+    "HR@1": 0.4068,
+    "MRR@10": 0.587,
+    "adj_cos": 0.9116
+   },
+   "late-law": {
+    "HR@1": 0.2702,
+    "MRR@10": 0.3953,
+    "adj_cos": 0.9764
+   }
+  },
+  "long": {
+   "n_laws": 16,
+   "n_sections": 4406,
+   "n_q": 3407,
+   "naive": {
+    "HR@1": 0.5879,
+    "MRR@10": 0.6903,
+    "adj_cos": 0.7202
+   },
+   "late-neighbors": {
+    "HR@1": 0.3267,
+    "MRR@10": 0.5012,
+    "adj_cos": 0.9002
+   },
+   "late-law": {
+    "HR@1": 0.2075,
+    "MRR@10": 0.3016,
+    "adj_cos": 0.9746
+   }
+  },
+  "seconds": 123
+ },
+ "ME5": {
+  "model": "intfloat/multilingual-e5-base",
+  "window": 512,
+  "short": {
+   "n_laws": 20,
+   "n_sections": 721,
+   "n_q": 322,
+   "naive": {
+    "HR@1": 0.677,
+    "MRR@10": 0.7725,
+    "adj_cos": 0.9317
+   },
+   "late-neighbors": {
+    "HR@1": 0.3261,
+    "MRR@10": 0.506,
+    "adj_cos": 0.9711
+   },
+   "late-law": {
+    "HR@1": 0.2888,
+    "MRR@10": 0.4276,
+    "adj_cos": 0.9865
+   }
+  },
+  "long": {
+   "n_laws": 16,
+   "n_sections": 4406,
+   "n_q": 3407,
+   "naive": {
+    "HR@1": 0.6316,
+    "MRR@10": 0.7223,
+    "adj_cos": 0.9269
+   },
+   "late-neighbors": {
+    "HR@1": 0.2871,
+    "MRR@10": 0.4517,
+    "adj_cos": 0.97
+   },
+   "late-law": {
+    "HR@1": 0.2436,
+    "MRR@10": 0.3672,
+    "adj_cos": 0.9847
+   }
+  },
+  "seconds": 68
+ }
+}

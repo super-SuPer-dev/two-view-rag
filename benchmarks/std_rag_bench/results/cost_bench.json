@@ -1,0 +1,38 @@
+{
+ "covid-qa/J2s": {
+  "chunks": 3351,
+  "chunk_tokens": 544745,
+  "naive_s": 0.86,
+  "N2_s": 1.25,
+  "late_s": 5.41,
+  "zmax_ms_per_q": 0.229,
+  "naive_topk_ms_per_q": 0.001
+ },
+ "football/J2s": {
+  "chunks": 6259,
+  "chunk_tokens": 467513,
+  "naive_s": 0.95,
+  "N2_s": 1.49,
+  "late_s": 3.21,
+  "zmax_ms_per_q": 0.002,
+  "naive_topk_ms_per_q": 0.0
+ },
+ "covid-qa/J3": {
+  "chunks": 3351,
+  "chunk_tokens": 596576,
+  "naive_s": 13.22,
+  "N2_s": 26.57,
+  "late_s": 41.3,
+  "zmax_ms_per_q": 0.001,
+  "naive_topk_ms_per_q": 0.0
+ },
+ "football/J3": {
+  "chunks": 6259,
+  "chunk_tokens": 497748,
+  "naive_s": 12.0,
+  "N2_s": 33.38,
+  "late_s": 20.56,
+  "zmax_ms_per_q": 0.001,
+  "naive_topk_ms_per_q": 0.0
+ }
+}

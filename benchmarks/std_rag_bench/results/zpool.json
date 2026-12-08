@@ -1,0 +1,386 @@
+{
+ "A": {
+  "BEIR NFCorpus fixed / J2s": {
+   "naive": 23.6,
+   "N2": 30.41,
+   "P-pool": 30.94,
+   "z(n,N2)": 26.53,
+   "z(n,P-pool)": 26.75
+  },
+  "BEIR NFCorpus sentences / J2s": {
+   "naive": 28.22,
+   "N2": 30.08,
+   "P-pool": 30.6,
+   "z(n,N2)": 30.0,
+   "z(n,P-pool)": 30.17
+  },
+  "BEIR SciFact fixed / J2s": {
+   "naive": 64.2,
+   "N2": 66.05,
+   "P-pool": 65.56,
+   "z(n,N2)": 65.54,
+   "z(n,P-pool)": 65.05
+  },
+  "BEIR SciFact sentences / J2s": {
+   "naive": 64.71,
+   "N2": 66.24,
+   "P-pool": 66.06,
+   "z(n,N2)": 66.22,
+   "z(n,P-pool)": 66.39
+  },
+  "BEIR SciFact fixed / J3": {
+   "naive": 71.83,
+   "N2": 72.38,
+   "P-pool": 72.51,
+   "z(n,N2)": 72.51,
+   "z(n,P-pool)": 72.75
+  },
+  "ConTEB football / J2s": {
+   "naive": 19.01,
+   "N2": 49.37,
+   "P-pool": 53.73,
+   "z(n,N2)": 48.92,
+   "z(n,P-pool)": 53.2
+  },
+  "ConTEB geography / J2s": {
+   "naive": 53.6,
+   "N2": 82.05,
+   "P-pool": 85.94,
+   "z(n,N2)": 80.81,
+   "z(n,P-pool)": 84.97
+  },
+  "ConTEB insurance / J2s": {
+   "naive": 10.36,
+   "N2": 89.14,
+   "P-pool": 12.92,
+   "z(n,N2)": 83.86,
+   "z(n,P-pool)": 10.79
+  },
+  "ConTEB covid-qa / J2s": {
+   "naive": 49.84,
+   "N2": 44.06,
+   "P-pool": 46.52,
+   "z(n,N2)": 50.04,
+   "z(n,P-pool)": 51.16
+  },
+  "ConTEB narrative-qa / J2s": {
+   "naive": 61.25,
+   "N2": 63.14,
+   "P-pool": 63.23,
+   "z(n,N2)": 64.73,
+   "z(n,P-pool)": 64.84
+  },
+  "ConTEB football / ME5": {
+   "naive": 24.78,
+   "N2": 53.75,
+   "P-pool": 62.95,
+   "z(n,N2)": 50.89,
+   "z(n,P-pool)": 61.01
+  },
+  "ConTEB geography / ME5": {
+   "naive": 61.54,
+   "N2": 86.68,
+   "P-pool": 91.31,
+   "z(n,N2)": 86.15,
+   "z(n,P-pool)": 90.64
+  },
+  "ConTEB insurance / ME5": {
+   "naive": 12.91,
+   "N2": 76.12,
+   "P-pool": 14.96,
+   "z(n,N2)": 76.3,
+   "z(n,P-pool)": 13.41
+  },
+  "ConTEB covid-qa / ME5": {
+   "naive": 61.03,
+   "N2": 54.18,
+   "P-pool": 59.13,
+   "z(n,N2)": 60.83,
+   "z(n,P-pool)": 61.87
+  },
+  "NitiBench / ME5": {
+   "naive": 71.83,
+   "N2": 47.44,
+   "P-pool": 59.99,
+   "z(n,N2)": 70.75,
+   "z(n,P-pool)": 70.37
+  },
+  "ConTEB football / J3": {
+   "naive": 26.02,
+   "N2": 65.11,
+   "P-pool": 67.07,
+   "z(n,N2)": 65.09,
+   "z(n,P-pool)": 67.01
+  },
+  "ConTEB insurance / J3": {
+   "naive": 13.99,
+   "N2": 88.82,
+   "P-pool": 12.35,
+   "z(n,N2)": 86.01,
+   "z(n,P-pool)": 13.34
+  },
+  "ConTEB covid-qa / J3": {
+   "naive": 51.48,
+   "N2": 42.65,
+   "P-pool": 48.06,
+   "z(n,N2)": 51.46,
+   "z(n,P-pool)": 52.59
+  },
+  "NitiBench / J3": {
+   "naive": 68.83,
+   "N2": 58.55,
+   "P-pool": 65.84,
+   "z(n,N2)": 68.38,
+   "z(n,P-pool)": 69.2
+  }
+ },
+ "B": {
+  "us_constitution / J2s": {
+   "naive": 58.65,
+   "N2": 55.47,
+   "P-pool": 56.18,
+   "z(n,N2)": 59.68,
+   "z(n,P-pool)": 59.43
+  },
+  "esg-reports / J2s": {
+   "naive": 28.89,
+   "N2": 35.61,
+   "P-pool": 35.31,
+   "z(n,N2)": 34.89,
+   "z(n,P-pool)": 33.8
+  },
+  "us-presidents / J2s": {
+   "naive": 68.22,
+   "N2": 87.29,
+   "P-pool": 88.5,
+   "z(n,N2)": 83.39,
+   "z(n,P-pool)": 84.57
+  },
+  "scientists / J2s": {
+   "naive": 76.66,
+   "N2": 84.82,
+   "P-pool": 90.65,
+   "z(n,N2)": 84.08,
+   "z(n,P-pool)": 87.79
+  },
+  "companies / J2s": {
+   "naive": 67.27,
+   "N2": 84.38,
+   "P-pool": 83.58,
+   "z(n,N2)": 81.38,
+   "z(n,P-pool)": 81.81
+  },
+  "physicists / J2s": {
+   "naive": 56.66,
+   "N2": 76.95,
+   "P-pool": 78.62,
+   "z(n,N2)": 74.1,
+   "z(n,P-pool)": 74.89
+  },
+  "authors / J2s": {
+   "naive": 68.56,
+   "N2": 82.01,
+   "P-pool": 84.09,
+   "z(n,N2)": 77.97,
+   "z(n,P-pool)": 80.62
+  },
+  "dates / J2s": {
+   "naive": 27.49,
+   "N2": 45.47,
+   "P-pool": 45.21,
+   "z(n,N2)": 40.75,
+   "z(n,P-pool)": 40.23
+  },
+  "tech-qa / J2s": {
+   "naive": 34.28,
+   "N2": 42.52,
+   "P-pool": 44.09,
+   "z(n,N2)": 42.06,
+   "z(n,P-pool)": 43.55
+  },
+  "maritime-qa / J2s": {
+   "naive": 43.47,
+   "N2": 44.86,
+   "P-pool": 46.46,
+   "z(n,N2)": 45.61,
+   "z(n,P-pool)": 46.54
+  },
+  "us_constitution / J3": {
+   "naive": 81.69,
+   "N2": 66.09,
+   "P-pool": 68.99,
+   "z(n,N2)": 76.28,
+   "z(n,P-pool)": 76.98
+  },
+  "esg-reports / J3": {
+   "naive": 39.34,
+   "N2": 45.18,
+   "P-pool": 44.85,
+   "z(n,N2)": 46.92,
+   "z(n,P-pool)": 45.05
+  },
+  "us-presidents / J3": {
+   "naive": 66.25,
+   "N2": 91.78,
+   "P-pool": 92.5,
+   "z(n,N2)": 86.37,
+   "z(n,P-pool)": 87.49
+  },
+  "scientists / J3": {
+   "naive": 69.12,
+   "N2": 92.91,
+   "P-pool": 93.23,
+   "z(n,N2)": 78.07,
+   "z(n,P-pool)": 78.49
+  },
+  "companies / J3": {
+   "naive": 70.04,
+   "N2": 88.64,
+   "P-pool": 87.22,
+   "z(n,N2)": 86.66,
+   "z(n,P-pool)": 85.29
+  },
+  "physicists / J3": {
+   "naive": 51.04,
+   "N2": 88.89,
+   "P-pool": 86.68,
+   "z(n,N2)": 74.55,
+   "z(n,P-pool)": 71.07
+  },
+  "authors / J3": {
+   "naive": 65.04,
+   "N2": 90.35,
+   "P-pool": 90.84,
+   "z(n,N2)": 80.58,
+   "z(n,P-pool)": 81.54
+  },
+  "dates / J3": {
+   "naive": 42.05,
+   "N2": 64.93,
+   "P-pool": 67.48,
+   "z(n,N2)": 64.87,
+   "z(n,P-pool)": 67.39
+  },
+  "tech-qa / J3": {
+   "naive": 42.68,
+   "N2": 50.53,
+   "P-pool": 52.13,
+   "z(n,N2)": 50.75,
+   "z(n,P-pool)": 51.27
+  },
+  "maritime-qa / J3": {
+   "naive": 53.75,
+   "N2": 56.77,
+   "P-pool": 56.28,
+   "z(n,N2)": 57.06,
+   "z(n,P-pool)": 56.78
+  }
+ },
+ "C": {
+  "WangchanX (ไทย) / ME5": {
+   "naive": 71.09,
+   "N2": 49.45,
+   "P-pool": 59.3,
+   "z(n,N2)": 70.21,
+   "z(n,P-pool)": 69.91
+  },
+  "WangchanX (ไทย) / J3": {
+   "naive": 67.79,
+   "N2": 60.82,
+   "P-pool": 66.15,
+   "z(n,N2)": 67.76,
+   "z(n,P-pool)": 68.19
+  },
+  "Qasper (ภายใน paper) / J2s": {
+   "naive": 46.75,
+   "N2": 43.62,
+   "P-pool": 44.74,
+   "z(n,N2)": 47.42,
+   "z(n,P-pool)": 46.51
+  },
+  "Qasper (ภายใน paper) / J3": {
+   "naive": 45.48,
+   "N2": 36.87,
+   "P-pool": 38.4,
+   "z(n,N2)": 43.95,
+   "z(n,P-pool)": 44.92
+  },
+  "ConTEB mldr / J2s": {
+   "naive": 75.38,
+   "N2": 72.77,
+   "P-pool": 72.87,
+   "z(n,N2)": 76.41,
+   "z(n,P-pool)": 76.34
+  }
+ },
+ "summary": {
+  "A (เลือกค่า)": {
+   "n": 19,
+   "naive": 44.16,
+   "N2": 61.38,
+   "P-pool": 53.14,
+   "z(n,N2)": 63.42,
+   "z(n,P-pool)": 53.97,
+   "regret_z(n,N2)": [
+    0.91,
+    5.28
+   ],
+   "regret_z(n,P-pool)": [
+    0.49,
+    4.19
+   ],
+   "zP_minus_naive_worst": -1.46
+  },
+  "B (held-out ConTEB)": {
+   "n": 20,
+   "naive": 55.56,
+   "N2": 68.77,
+   "P-pool": 69.64,
+   "z(n,N2)": 66.3,
+   "z(n,P-pool)": 66.73,
+   "regret_z(n,N2)": [
+    3.41,
+    14.84
+   ],
+   "regret_z(n,P-pool)": [
+    3.67,
+    15.61
+   ],
+   "zP_minus_naive_worst": -4.71
+  },
+  "C (held-out naive ดีกว่า)": {
+   "n": 5,
+   "naive": 61.3,
+   "N2": 52.71,
+   "P-pool": 56.29,
+   "z(n,N2)": 61.15,
+   "z(n,P-pool)": 61.17,
+   "regret_z(n,N2)": [
+    0.15,
+    1.53
+   ],
+   "regret_z(n,P-pool)": [
+    0.12,
+    1.18
+   ],
+   "zP_minus_naive_worst": -1.18
+  },
+  "held-out รวม B+C": {
+   "n": 25,
+   "naive": 56.71,
+   "N2": 65.56,
+   "P-pool": 66.97,
+   "z(n,N2)": 65.27,
+   "z(n,P-pool)": 65.62,
+   "regret_z(n,N2)": [
+    2.76,
+    14.84
+   ],
+   "regret_z(n,P-pool)": [
+    2.96,
+    15.61
+   ],
+   "zP_minus_naive_worst": -4.71
+  }
+ }
+}

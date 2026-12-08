@@ -1,0 +1,278 @@
+{
+ "dataset": "qasper-test",
+ "embedder": "jina-embeddings-v3",
+ "n_questions": 1309,
+ "n_cross": 143,
+ "rows": [
+  {
+   "chunker": "paragraph (มาตรฐาน)",
+   "mode": "naive",
+   "chunks": 19817,
+   "avg_words": 70.5,
+   "EvRecall@200": 0.3726,
+   "EvRecall@500": 0.5609,
+   "All@200": 0.314,
+   "All@500": 0.4882,
+   "Hit@200": 0.4545,
+   "Hit@500": 0.6532,
+   "cross_All@500": 0.1259,
+   "cross_EvRecall@500": 0.422,
+   "dEvRecall@500_vs_para_CI": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "chunker": "paragraph (มาตรฐาน)",
+   "mode": "late",
+   "chunks": 19817,
+   "avg_words": 70.5,
+   "EvRecall@200": 0.2697,
+   "EvRecall@500": 0.4632,
+   "All@200": 0.2177,
+   "All@500": 0.4011,
+   "Hit@200": 0.3415,
+   "Hit@500": 0.5371,
+   "cross_All@500": 0.1119,
+   "cross_EvRecall@500": 0.3291,
+   "dEvRecall@500_vs_para_CI": [
+    -0.1249,
+    -0.0728
+   ]
+  },
+  {
+   "chunker": "paragraph + หัวข้อ",
+   "mode": "header",
+   "chunks": 19817,
+   "avg_words": 70.5,
+   "EvRecall@200": 0.3526,
+   "EvRecall@500": 0.559,
+   "All@200": 0.2972,
+   "All@500": 0.4836,
+   "Hit@200": 0.4316,
+   "Hit@500": 0.6486,
+   "cross_All@500": 0.1469,
+   "cross_EvRecall@500": 0.4142,
+   "dEvRecall@500_vs_para_CI": [
+    -0.0219,
+    0.0171
+   ]
+  },
+  {
+   "chunker": "fixed 128 คำ / overlap 16",
+   "mode": "naive",
+   "chunks": 12632,
+   "avg_words": 126.1,
+   "EvRecall@200": 0.2539,
+   "EvRecall@500": 0.465,
+   "All@200": 0.2108,
+   "All@500": 0.398,
+   "Hit@200": 0.3102,
+   "Hit@500": 0.5378,
+   "cross_All@500": 0.049,
+   "cross_EvRecall@500": 0.3143,
+   "dEvRecall@500_vs_para_CI": [
+    -0.1213,
+    -0.0703
+   ]
+  },
+  {
+   "chunker": "fixed 128 คำ / overlap 16",
+   "mode": "late",
+   "chunks": 12632,
+   "avg_words": 126.1,
+   "EvRecall@200": 0.2158,
+   "EvRecall@500": 0.396,
+   "All@200": 0.1811,
+   "All@500": 0.3438,
+   "Hit@200": 0.2597,
+   "Hit@500": 0.453,
+   "cross_All@500": 0.049,
+   "cross_EvRecall@500": 0.2529,
+   "dEvRecall@500_vs_para_CI": [
+    -0.1943,
+    -0.1371
+   ]
+  },
+  {
+   "chunker": "fixed 256 คำ / overlap 32",
+   "mode": "naive",
+   "chunks": 6384,
+   "avg_words": 248.8,
+   "EvRecall@200": 0.2017,
+   "EvRecall@500": 0.3973,
+   "All@200": 0.1635,
+   "All@500": 0.3445,
+   "Hit@200": 0.2506,
+   "Hit@500": 0.4538,
+   "cross_All@500": 0.049,
+   "cross_EvRecall@500": 0.2527,
+   "dEvRecall@500_vs_para_CI": [
+    -0.19,
+    -0.1364
+   ]
+  },
+  {
+   "chunker": "fixed 256 คำ / overlap 32",
+   "mode": "late",
+   "chunks": 6384,
+   "avg_words": 248.8,
+   "EvRecall@200": 0.1783,
+   "EvRecall@500": 0.358,
+   "All@200": 0.1459,
+   "All@500": 0.314,
+   "Hit@200": 0.22,
+   "Hit@500": 0.4049,
+   "cross_All@500": 0.049,
+   "cross_EvRecall@500": 0.2451,
+   "dEvRecall@500_vs_para_CI": [
+    -0.2349,
+    -0.1741
+   ]
+  },
+  {
+   "chunker": "sentence x3",
+   "mode": "naive",
+   "chunks": 22746,
+   "avg_words": 61.4,
+   "EvRecall@200": 0.2784,
+   "EvRecall@500": 0.4929,
+   "All@200": 0.2261,
+   "All@500": 0.4156,
+   "Hit@200": 0.3461,
+   "Hit@500": 0.5814,
+   "cross_All@500": 0.0839,
+   "cross_EvRecall@500": 0.3757,
+   "dEvRecall@500_vs_para_CI": [
+    -0.0916,
+    -0.0463
+   ]
+  },
+  {
+   "chunker": "sentence x3",
+   "mode": "late",
+   "chunks": 22746,
+   "avg_words": 61.4,
+   "EvRecall@200": 0.2167,
+   "EvRecall@500": 0.4178,
+   "All@200": 0.1757,
+   "All@500": 0.3652,
+   "Hit@200": 0.2758,
+   "Hit@500": 0.4813,
+   "cross_All@500": 0.1049,
+   "cross_EvRecall@500": 0.2793,
+   "dEvRecall@500_vs_para_CI": [
+    -0.1687,
+    -0.1154
+   ]
+  },
+  {
+   "chunker": "semantic (p80)",
+   "mode": "naive",
+   "chunks": 15466,
+   "avg_words": 90.4,
+   "EvRecall@200": 0.2868,
+   "EvRecall@500": 0.4784,
+   "All@200": 0.2399,
+   "All@500": 0.4171,
+   "Hit@200": 0.3499,
+   "Hit@500": 0.5477,
+   "cross_All@500": 0.049,
+   "cross_EvRecall@500": 0.2738,
+   "dEvRecall@500_vs_para_CI": [
+    -0.1062,
+    -0.0589
+   ]
+  },
+  {
+   "chunker": "semantic (p80)",
+   "mode": "late",
+   "chunks": 15466,
+   "avg_words": 90.4,
+   "EvRecall@200": 0.2089,
+   "EvRecall@500": 0.4039,
+   "All@200": 0.1727,
+   "All@500": 0.3484,
+   "Hit@200": 0.2582,
+   "Hit@500": 0.4675,
+   "cross_All@500": 0.042,
+   "cross_EvRecall@500": 0.253,
+   "dEvRecall@500_vs_para_CI": [
+    -0.1836,
+    -0.1276
+   ]
+  },
+  {
+   "chunker": "section (<=400 คำ)",
+   "mode": "naive",
+   "chunks": 7008,
+   "avg_words": 199.4,
+   "EvRecall@200": 0.3348,
+   "EvRecall@500": 0.5272,
+   "All@200": 0.2857,
+   "All@500": 0.4767,
+   "Hit@200": 0.3888,
+   "Hit@500": 0.5791,
+   "cross_All@500": 0.0979,
+   "cross_EvRecall@500": 0.3773,
+   "dEvRecall@500_vs_para_CI": [
+    -0.0581,
+    -0.0108
+   ]
+  },
+  {
+   "chunker": "section (<=400 คำ)",
+   "mode": "late",
+   "chunks": 7008,
+   "avg_words": 199.4,
+   "EvRecall@200": 0.2317,
+   "EvRecall@500": 0.4104,
+   "All@200": 0.2009,
+   "All@500": 0.3682,
+   "Hit@200": 0.272,
+   "Hit@500": 0.4576,
+   "cross_All@500": 0.0699,
+   "cross_EvRecall@500": 0.2925,
+   "dEvRecall@500_vs_para_CI": [
+    -0.1779,
+    -0.1216
+   ]
+  },
+  {
+   "chunker": "structure-aware (GraLC)",
+   "mode": "naive",
+   "chunks": 11834,
+   "avg_words": 118.1,
+   "EvRecall@200": 0.3239,
+   "EvRecall@500": 0.5287,
+   "All@200": 0.2704,
+   "All@500": 0.4576,
+   "Hit@200": 0.3934,
+   "Hit@500": 0.6073,
+   "cross_All@500": 0.0909,
+   "cross_EvRecall@500": 0.3666,
+   "dEvRecall@500_vs_para_CI": [
+    -0.0513,
+    -0.0123
+   ]
+  },
+  {
+   "chunker": "structure-aware (GraLC)",
+   "mode": "late",
+   "chunks": 11834,
+   "avg_words": 118.1,
+   "EvRecall@200": 0.2388,
+   "EvRecall@500": 0.4304,
+   "All@200": 0.1979,
+   "All@500": 0.3804,
+   "Hit@200": 0.2895,
+   "Hit@500": 0.4851,
+   "cross_All@500": 0.1189,
+   "cross_EvRecall@500": 0.3268,
+   "dEvRecall@500_vs_para_CI": [
+    -0.1585,
+    -0.1027
+   ]
+  }
+ ]
+}

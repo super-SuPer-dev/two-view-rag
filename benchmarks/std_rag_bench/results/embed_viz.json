@@ -1,0 +1,98 @@
+{
+ "football": {
+  "docs": [
+   15,
+   84,
+   95,
+   155,
+   192,
+   252
+  ],
+  "n_chunks": 143,
+  "n_docs_total": 301,
+  "n_chunks_total": 6259,
+  "query": 1757,
+  "n_queries_in_docs": 80,
+  "pca_var_pct": {
+   "naive": 38.3,
+   "late": 42.2,
+   "N2": 42.1
+  },
+  "rank": {
+   "naive": 7,
+   "late": 1,
+   "N2": 1
+  },
+  "rank_median": {
+   "naive": 10.0,
+   "late": 2.0,
+   "N2": 2.0
+  },
+  "cosine": {
+   "naive": {
+    "same_doc": 0.311,
+    "diff_doc": 0.258,
+    "gap": 0.053
+   },
+   "late": {
+    "same_doc": 0.858,
+    "diff_doc": 0.405,
+    "gap": 0.453
+   },
+   "N2": {
+    "same_doc": 0.838,
+    "diff_doc": 0.298,
+    "gap": 0.54
+   }
+  },
+  "cos_min_vs_cache": 0.99989
+ },
+ "NitiBench": {
+  "docs": [
+   0,
+   2,
+   6,
+   8,
+   11,
+   14
+  ],
+  "n_chunks": 139,
+  "n_docs_total": 36,
+  "n_chunks_total": 5127,
+  "query": 2531,
+  "n_queries_in_docs": 11,
+  "pca_var_pct": {
+   "naive": 27.5,
+   "late": 47.2,
+   "N2": 36.6
+  },
+  "rank": {
+   "naive": 1,
+   "late": 9,
+   "N2": 6
+  },
+  "rank_median": {
+   "naive": 1.0,
+   "late": 5.0,
+   "N2": 1.0
+  },
+  "cosine": {
+   "naive": {
+    "same_doc": 0.385,
+    "diff_doc": 0.271,
+    "gap": 0.114
+   },
+   "late": {
+    "same_doc": 0.739,
+    "diff_doc": 0.539,
+    "gap": 0.199
+   },
+   "N2": {
+    "same_doc": 0.641,
+    "diff_doc": 0.339,
+    "gap": 0.303
+   }
+  },
+  "cos_min_vs_cache": 0.99975
+ }
+}

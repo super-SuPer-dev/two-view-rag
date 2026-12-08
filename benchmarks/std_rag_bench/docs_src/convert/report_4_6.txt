@@ -1,0 +1,55 @@
+# REPORT 4.6–4.7 [R31–R33, R38, R39, R42–R45] (ข้อความ) → {{v}} / {{calc}}
+# บรรทัด "สาเหตุ" (87–97%, z 3.4–4.1, 3.1–3.9, cos 0.87–0.90) มาจากการวินิจฉัย R31 ที่พิมพ์แค่ใน log — ยังไม่แปลง
+REPORT.md ;; ทั้งกลุ่มเลือกค่าและ held-out (⟦63.1⟧–63.5 vs 65.3) ;; calc min([fusion_route.json :: BC :: route-top1 :: mean], [fusion_route.json :: BC :: route-gap :: mean], [fusion_route.json :: BC :: z-mean-top :: mean]) | .1f
+REPORT.md ;; ทั้งกลุ่มเลือกค่าและ held-out (63.1–⟦63.5⟧ vs 65.3) ;; calc max([fusion_route.json :: BC :: route-top1 :: mean], [fusion_route.json :: BC :: route-gap :: mean], [fusion_route.json :: BC :: z-mean-top :: mean]) | .1f
+REPORT.md ;; ทั้งกลุ่มเลือกค่าและ held-out (63.1–63.5 vs ⟦65.3⟧) ;; v fusion_route.json :: BC :: z-max :: mean | .1f
+REPORT.md ;; (held-out เสียเฉลี่ย ⟦2.76⟧ → 2.20 แต่ ;; v fusion_route.json :: BC :: z-max :: regret_mean | .2f
+REPORT.md ;; (held-out เสียเฉลี่ย 2.76 → ⟦2.20⟧ แต่ ;; v fusion_route.json :: BC :: z-max+0.25 :: regret_mean | .2f
+REPORT.md ;; แต่แย่กว่า naive ⟦−5.4⟧ → −6.9) ;; v fusion_route.json :: BC :: z-max :: worst_vs_naive | .1f
+REPORT.md ;; แต่แย่กว่า naive −5.4 → ⟦−6.9⟧) ;; v fusion_route.json :: BC :: z-max+0.25 :: worst_vs_naive | .1f
+REPORT.md ;; | held-out ⟦65.3⟧ → 68.0 **แต่** ;; v head_rule.json :: BC :: z-max :: mean | .1f
+REPORT.md ;; | held-out 65.3 → ⟦68.0⟧ **แต่** ;; v head_rule.json :: BC :: head-min :: mean | .1f
+REPORT.md ;; และพังบน squad (⟦62⟧% เฉลย chunk แรก ;; v groupD.json :: squad-conteb-eval/J2s :: first_frac | %.0f
+REPORT.md ;; เฉลย chunk แรก: ⟦69.2⟧ → 61.6) ;; v groupD.json :: squad-conteb-eval/J2s :: z(n,N2) | .1f
+REPORT.md ;; เฉลย chunk แรก: 69.2 → ⟦61.6⟧) ;; v groupD.json :: squad-conteb-eval/J2s :: head-min | .1f
+REPORT.md ;; (กลุ่มเลือกค่า ⟦5.3⟧ → 16.6) ;; v threeway.json :: A :: z(n,N2) :: regret2 :: 1 | .1f
+REPORT.md ;; (กลุ่มเลือกค่า 5.3 → ⟦16.6⟧) ;; v threeway.json :: A :: z(n,Pt,Pp,N2) :: regret2 :: 1 | .1f
+REPORT.md ;; (J3 scientists ⟦78.1⟧ → 90.5) แต่ทำร้าย ;; v name_mask.json :: B|scientists|J3 :: z(n,N2) | .1f
+REPORT.md ;; (J3 scientists 78.1 → ⟦90.5⟧) แต่ทำร้าย ;; v name_mask.json :: B|scientists|J3 :: z(nm,N2) | .1f
+REPORT.md ;; (mldr ⟦76.4⟧ → 70.1; แย่กว่า naive ;; v name_mask.json :: C|mldr|J2s :: z(n,N2) | .1f
+REPORT.md ;; (mldr 76.4 → ⟦70.1⟧; แย่กว่า naive ;; v name_mask.json :: C|mldr|J2s :: z(nm,N2) | .1f
+REPORT.md ;; แย่กว่า naive ⟦−13.8⟧); กลุ่มเลือกค่าไม่เลือก ;; calc min([v["z(nm,N2)"] - v["naive"] for v in [name_mask.json :: *]]) | .1f
+REPORT.md ;; (held-out ⟦60.4⟧–61.9 vs 66.5) ;; calc min(mean([local_ctx.json :: *^B|,C|,D| :: z(n,±32)]), mean([local_ctx.json :: *^B|,C|,D| :: z(n,L128R32)]), mean([local_ctx.json :: *^B|,C|,D| :: z(n,L64R0)])) | .1f
+REPORT.md ;; (held-out 60.4–⟦61.9⟧ vs 66.5) ;; calc max(mean([local_ctx.json :: *^B|,C|,D| :: z(n,±32)]), mean([local_ctx.json :: *^B|,C|,D| :: z(n,L128R32)]), mean([local_ctx.json :: *^B|,C|,D| :: z(n,L64R0)])) | .1f
+REPORT.md ;; (held-out 60.4–61.9 vs ⟦66.5⟧) ;; v local_ctx.json :: *^B|,C|,D| :: z(n,N2) | mean .1f
+REPORT.md ;; ไม่ไว (held-out ⟦66.4⟧–66.6) ;; calc min([v["mean"] for v in [zmax_sens.json :: *~pool]]) | .1f
+REPORT.md ;; ไม่ไว (held-out 66.4–⟦66.6⟧) ;; calc max([v["mean"] for v in [zmax_sens.json :: *~pool]]) | .1f
+REPORT.md ;; (z(n, attn) ⟦64.4⟧, z(n, หัว ;; v attn_ctx.json :: *^A| :: z(n,attn) | mean .1f
+REPORT.md ;; ตาม attention) ⟦66.9⟧ vs z(n, N2) 67.4) ;; v attn_ctx.json :: *^A| :: z(n,head+attn) | mean .1f
+REPORT.md ;; ตาม attention) 66.9 vs z(n, N2) ⟦67.4⟧) ;; v attn_ctx.json :: *^A| :: z(n,N2) | mean .1f
+REPORT.md ;; (insurance J3 ⟦96.1⟧ vs N2 88.8) ;; v attn_ctx.json :: A|insurance|J3 :: attn | .1f
+REPORT.md ;; (insurance J3 96.1 vs N2 ⟦88.8⟧) ;; v attn_ctx.json :: A|insurance|J3 :: N2 | .1f
+REPORT.md ;; (J2s football ⟦25.5⟧ vs 49.4) ;; v attn_ctx.json :: A|football|J2s :: attn | .1f
+REPORT.md ;; (J2s football 25.5 vs ⟦49.4⟧) ;; v attn_ctx.json :: A|football|J2s :: N2 | .1f
+REPORT.md ;; แย่กว่า naive (A ⟦48.8⟧ vs 54.5, C ;; v head_rule_check.json :: A/first :: N2 | .1f
+REPORT.md ;; แย่กว่า naive (A 48.8 vs ⟦54.5⟧, C ;; v head_rule_check.json :: A/first :: naive | .1f
+REPORT.md ;; 54.5, C ⟦82.1⟧ vs 89.7) ;; v head_rule_check.json :: C/first :: N2 | .1f
+REPORT.md ;; 54.5, C 82.1 vs ⟦89.7⟧) ;; v head_rule_check.json :: C/first :: naive | .1f
+REPORT.md ;; (B ⟦64.4⟧ vs 51.9, D ;; v head_rule_check.json :: B/first :: N2 | .1f
+REPORT.md ;; (B 64.4 vs ⟦51.9⟧, D ;; v head_rule_check.json :: B/first :: naive | .1f
+REPORT.md ;; D ⟦76.1⟧ vs 74.3 [R32, R34]) ;; v groupD.json :: summary :: split_first :: N2 | .1f
+REPORT.md ;; D 76.1 vs ⟦74.3⟧ [R32, R34]) ;; v groupD.json :: summary :: split_first :: naive | .1f
+REPORT.md ;; ประเมินบนทุกชุดที่มี embedding (⟦69⟧ การทดลอง ;; calc count([v for v in [corpus_select.json :: *] if "score" in v]) | d
+REPORT.md ;; (J3 physicists ⟦74.5⟧ → 89.1, scientists ;; v corpus_select.json :: B|physicists|J3 :: score :: z | .1f
+REPORT.md ;; (J3 physicists 74.5 → ⟦89.1⟧, scientists ;; v corpus_select.json :: B|physicists|J3 :: score :: re-N2 | .1f
+REPORT.md ;; scientists ⟦78.1⟧ → 92.9) ;; v corpus_select.json :: B|scientists|J3 :: score :: z | .1f
+REPORT.md ;; scientists 78.1 → ⟦92.9⟧) ;; v corpus_select.json :: B|scientists|J3 :: score :: re-N2 | .1f
+REPORT.md ;; (NitiBench mE5 ⟦70.8⟧ → 49.4) ;; v corpus_select.json :: A|niti|ME5 :: score :: z | .1f
+REPORT.md ;; (NitiBench mE5 70.8 → ⟦49.4⟧) ;; v corpus_select.json :: A|niti|ME5 :: score :: re-N2 | .1f
+REPORT.md ;; ได้หรือเท่าทุกครั้ง** (⟦17⟧ / 69 และ ;; calc count([v for v in [corpus_select.json :: *] if "score" in v and v["stats"]["first_gap"] >= 0.30]) | d
+REPORT.md ;; ได้หรือเท่าทุกครั้ง** (17 / ⟦69⟧ และ ;; calc count([v for v in [corpus_select.json :: *] if "score" in v]) | d
+REPORT.md ;; และ ⟦11⟧ / 63 ครั้ง: ;; calc count([v for v in [validate_rule.json :: *] if "score" in v and v["stats"]["first_gap"] >= 0.30]) | d
+REPORT.md ;; และ 11 / ⟦63⟧ ครั้ง: ;; calc count([v for v in [validate_rule.json :: *] if "score" in v]) | d
+REPORT.md ;; ครั้ง: ⟦+0.0⟧ ถึง +14.8) ;; calc min([v["score"]["re-N2"] - v["score"]["z"] for v in [corpus_select.json :: *] + [validate_rule.json :: *] if "score" in v and v["stats"]["first_gap"] >= 0.30]) | +.1f
+REPORT.md ;; ครั้ง: +0.0 ถึง ⟦+14.8⟧) ;; calc max([v["score"]["re-N2"] - v["score"]["z"] for v in [corpus_select.json :: *] + [validate_rule.json :: *] if "score" in v and v["stats"]["first_gap"] >= 0.30]) | +.1f
+REPORT.md ;; ต่ำกว่าเกณฑ์ ⟦0.003⟧ ;; calc 0.30 - [validate_rule.json :: C|mldr-conteb-eval|Nom :: stats :: first_gap] | .3f

@@ -1,0 +1,299 @@
+{
+ "football": {
+  "D-naive": {
+   "gold_in_top5": 0.4,
+   "unknown": 0.483,
+   "score": 0.1135
+  },
+  "D-z": {
+   "gold_in_top5": 0.792,
+   "unknown": 0.233,
+   "score": 0.1695
+  },
+  "STD": {
+   "gold_in_top5": 0.483,
+   "unknown": 0.417,
+   "score": 0.106
+  },
+  "STD+ours": {
+   "gold_in_top5": 0.583,
+   "unknown": 0.375,
+   "score": 0.1202
+  },
+  "STD+ctxR": {
+   "gold_in_top5": 0.717,
+   "unknown": 0.317,
+   "score": 0.135
+  },
+  "STD+ours+ctxR": {
+   "gold_in_top5": 0.817,
+   "unknown": 0.175,
+   "score": 0.1651
+  },
+  "STD+zR": {
+   "gold_in_top5": 0.717,
+   "unknown": 0.308,
+   "score": 0.1376
+  },
+  "STD+ours+zR": {
+   "gold_in_top5": 0.767,
+   "unknown": 0.183,
+   "score": 0.1559
+  },
+  "STD+ours+zN2R": {
+   "gold_in_top5": 0.8,
+   "unknown": 0.208,
+   "score": 0.16
+  },
+  "STD+ours+zR3": {
+   "gold_in_top5": 0.775,
+   "unknown": 0.242,
+   "score": 0.1628
+  },
+  "STD+ours − STD": [
+   0.0141,
+   -0.0038,
+   0.0334
+  ],
+  "STD+ctxR − STD": [
+   0.029,
+   0.0042,
+   0.0542
+  ],
+  "STD+ours+ctxR − STD": [
+   0.0591,
+   0.031,
+   0.0935
+  ],
+  "STD+zR − STD": [
+   0.0316,
+   0.0097,
+   0.0561
+  ],
+  "STD+ours+zR − STD": [
+   0.0498,
+   0.026,
+   0.0757
+  ],
+  "STD+ours+zN2R − STD": [
+   0.054,
+   0.0296,
+   0.0849
+  ],
+  "STD+ours+zR3 − STD": [
+   0.0568,
+   0.0297,
+   0.0865
+  ],
+  "STD+ours+zN2R − STD+ours+zR": [
+   0.0041,
+   -0.0151,
+   0.0247
+  ],
+  "STD+ours+zR3 − STD+ours+zR": [
+   0.007,
+   -0.0077,
+   0.0242
+  ],
+  "n": 120,
+  "metric": "support F1 (กับ chunk เฉลย)"
+ },
+ "covid-qa": {
+  "D-naive": {
+   "gold_in_top5": 0.575,
+   "unknown": 0.158,
+   "score": 0.3724
+  },
+  "D-z": {
+   "gold_in_top5": 0.567,
+   "unknown": 0.175,
+   "score": 0.3762
+  },
+  "STD": {
+   "gold_in_top5": 0.883,
+   "unknown": 0.033,
+   "score": 0.522
+  },
+  "STD+ours": {
+   "gold_in_top5": 0.883,
+   "unknown": 0.033,
+   "score": 0.4983
+  },
+  "STD+ctxR": {
+   "gold_in_top5": 0.875,
+   "unknown": 0.033,
+   "score": 0.5002
+  },
+  "STD+ours+ctxR": {
+   "gold_in_top5": 0.883,
+   "unknown": 0.033,
+   "score": 0.4997
+  },
+  "STD+zR": {
+   "gold_in_top5": 0.883,
+   "unknown": 0.058,
+   "score": 0.4982
+  },
+  "STD+ours+zR": {
+   "gold_in_top5": 0.892,
+   "unknown": 0.058,
+   "score": 0.4935
+  },
+  "STD+ours+zN2R": {
+   "gold_in_top5": 0.875,
+   "unknown": 0.033,
+   "score": 0.4998
+  },
+  "STD+ours+zR3": {
+   "gold_in_top5": 0.875,
+   "unknown": 0.05,
+   "score": 0.4902
+  },
+  "STD+ours − STD": [
+   -0.0237,
+   -0.0488,
+   -0.0036
+  ],
+  "STD+ctxR − STD": [
+   -0.0218,
+   -0.0513,
+   0.0091
+  ],
+  "STD+ours+ctxR − STD": [
+   -0.0223,
+   -0.0546,
+   0.0096
+  ],
+  "STD+zR − STD": [
+   -0.0238,
+   -0.06,
+   0.0045
+  ],
+  "STD+ours+zR − STD": [
+   -0.0286,
+   -0.0604,
+   -0.0023
+  ],
+  "STD+ours+zN2R − STD": [
+   -0.0223,
+   -0.0504,
+   0.0014
+  ],
+  "STD+ours+zR3 − STD": [
+   -0.0319,
+   -0.0652,
+   -0.0026
+  ],
+  "STD+ours+zN2R − STD+ours+zR": [
+   0.0063,
+   -0.0093,
+   0.0233
+  ],
+  "STD+ours+zR3 − STD+ours+zR": [
+   -0.0033,
+   -0.0272,
+   0.0152
+  ],
+  "n": 120,
+  "metric": "F1 อ้างอิง"
+ },
+ "niti": {
+  "D-naive": {
+   "gold_in_top5": 0.817,
+   "unknown": 0.083,
+   "score": 0.4488
+  },
+  "D-z": {
+   "gold_in_top5": 0.817,
+   "unknown": 0.083,
+   "score": 0.4399
+  },
+  "STD": {
+   "gold_in_top5": 0.867,
+   "unknown": 0.067,
+   "score": 0.462
+  },
+  "STD+ours": {
+   "gold_in_top5": 0.867,
+   "unknown": 0.075,
+   "score": 0.4586
+  },
+  "STD+ctxR": {
+   "gold_in_top5": 0.858,
+   "unknown": 0.067,
+   "score": 0.4687
+  },
+  "STD+ours+ctxR": {
+   "gold_in_top5": 0.858,
+   "unknown": 0.067,
+   "score": 0.4704
+  },
+  "STD+zR": {
+   "gold_in_top5": 0.875,
+   "unknown": 0.075,
+   "score": 0.4709
+  },
+  "STD+ours+zR": {
+   "gold_in_top5": 0.875,
+   "unknown": 0.075,
+   "score": 0.4717
+  },
+  "STD+ours+zN2R": {
+   "gold_in_top5": 0.867,
+   "unknown": 0.092,
+   "score": 0.4641
+  },
+  "STD+ours+zR3": {
+   "gold_in_top5": 0.875,
+   "unknown": 0.092,
+   "score": 0.4694
+  },
+  "STD+ours − STD": [
+   -0.0035,
+   -0.0133,
+   0.0046
+  ],
+  "STD+ctxR − STD": [
+   0.0067,
+   -0.0105,
+   0.0218
+  ],
+  "STD+ours+ctxR − STD": [
+   0.0084,
+   -0.0097,
+   0.0246
+  ],
+  "STD+zR − STD": [
+   0.0089,
+   -0.0019,
+   0.0202
+  ],
+  "STD+ours+zR − STD": [
+   0.0097,
+   -0.0012,
+   0.0199
+  ],
+  "STD+ours+zN2R − STD": [
+   0.002,
+   -0.0225,
+   0.0248
+  ],
+  "STD+ours+zR3 − STD": [
+   0.0074,
+   -0.0142,
+   0.0265
+  ],
+  "STD+ours+zN2R − STD+ours+zR": [
+   -0.0077,
+   -0.0303,
+   0.0131
+  ],
+  "STD+ours+zR3 − STD+ours+zR": [
+   -0.0023,
+   -0.0214,
+   0.0159
+  ],
+  "n": 120,
+  "metric": "F1 อ้างอิง"
+ }
+}

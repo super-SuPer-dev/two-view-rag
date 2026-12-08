@@ -1,0 +1,43 @@
+{
+ "dataset": "nitibench-ccl",
+ "embedder": "jina-embeddings-v3",
+ "n_questions": 3729,
+ "rows": [
+  {
+   "chunker": "section (มาตรฐาน)",
+   "mode": "naive",
+   "chunks": 5127,
+   "HR@1": 0.5862,
+   "HR@5": 0.8214,
+   "HR@10": 0.8745,
+   "MRR@10": 0.6883
+  },
+  {
+   "chunker": "section (มาตรฐาน)",
+   "mode": "late",
+   "chunks": 5127,
+   "HR@1": 0.2003,
+   "HR@5": 0.4079,
+   "HR@10": 0.5111,
+   "MRR@10": 0.2906
+  },
+  {
+   "chunker": "fixed 553 ตัวอักษร / overlap 50",
+   "mode": "naive",
+   "chunks": 4788,
+   "HR@1": 0.3119,
+   "HR@5": 0.513,
+   "HR@10": 0.5658,
+   "MRR@10": 0.3948
+  },
+  {
+   "chunker": "fixed 553 ตัวอักษร / overlap 50",
+   "mode": "late",
+   "chunks": 4788,
+   "HR@1": 0.1158,
+   "HR@5": 0.2566,
+   "HR@10": 0.336,
+   "MRR@10": 0.1775
+  }
+ ]
+}

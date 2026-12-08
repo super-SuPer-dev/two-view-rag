@@ -1,0 +1,1106 @@
+{
+ "A|football|J2s": {
+  "score": {
+   "naive": 19.01,
+   "N2": 49.37,
+   "z": 48.92,
+   "re-N2": 48.92,
+   "re-zsum": 52.5
+  },
+  "stats": {
+   "first_gap": 0.4116,
+   "overlap": 0.2086,
+   "samedoc": 0.4504,
+   "cos": 0.8738
+  },
+  "family": "football"
+ },
+ "A|geography|J2s": {
+  "score": {
+   "naive": 53.6,
+   "N2": 82.05,
+   "z": 80.81,
+   "re-N2": 81.35,
+   "re-zsum": 76.14
+  },
+  "stats": {
+   "first_gap": 0.2917,
+   "overlap": 0.4638,
+   "samedoc": 0.3343,
+   "cos": 0.9385
+  },
+  "family": "geography"
+ },
+ "A|insurance|J2s": {
+  "score": {
+   "naive": 10.36,
+   "N2": 89.14,
+   "z": 83.86,
+   "re-N2": 89.14,
+   "re-zsum": 74.89
+  },
+  "stats": {
+   "first_gap": 0.0167,
+   "overlap": 0.425,
+   "samedoc": 0.725,
+   "cos": 0.9374
+  },
+  "family": "insurance"
+ },
+ "A|covid-qa|J2s": {
+  "score": {
+   "naive": 49.84,
+   "N2": 44.06,
+   "z": 50.04,
+   "re-N2": 48.47,
+   "re-zsum": 50.09
+  },
+  "stats": {
+   "first_gap": 0.0045,
+   "overlap": 0.5284,
+   "samedoc": 0.1701,
+   "cos": 0.9512
+  },
+  "family": "covid-qa"
+ },
+ "A|narrative-qa|J2s": {
+  "score": {
+   "naive": 61.25,
+   "N2": 63.14,
+   "z": 64.73,
+   "re-N2": 65.13,
+   "re-zsum": 65.06
+  },
+  "stats": {
+   "first_gap": 0.015,
+   "overlap": 0.5098,
+   "samedoc": 0.1873,
+   "cos": 0.9542
+  },
+  "family": "narrative-qa"
+ },
+ "A|football|ME5": {
+  "score": {
+   "naive": 24.78,
+   "N2": 53.75,
+   "z": 50.89,
+   "re-N2": 53.14,
+   "re-zsum": 55.3
+  },
+  "stats": {
+   "first_gap": 0.6223,
+   "overlap": 0.195,
+   "samedoc": 0.6193,
+   "cos": 0.8415
+  },
+  "family": "football"
+ },
+ "A|geography|ME5": {
+  "score": {
+   "naive": 61.54,
+   "N2": 86.68,
+   "z": 86.15,
+   "re-N2": 86.54,
+   "re-zsum": 81.16
+  },
+  "stats": {
+   "first_gap": 0.3937,
+   "overlap": 0.4413,
+   "samedoc": 0.4467,
+   "cos": 0.9109
+  },
+  "family": "geography"
+ },
+ "A|insurance|ME5": {
+  "score": {
+   "naive": 12.91,
+   "N2": 76.12,
+   "z": 76.3,
+   "re-N2": 76.12,
+   "re-zsum": 80.23
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.2825,
+   "samedoc": 0.9,
+   "cos": 0.9246
+  },
+  "family": "insurance"
+ },
+ "A|covid-qa|ME5": {
+  "score": {
+   "naive": 61.03,
+   "N2": 54.18,
+   "z": 60.83,
+   "re-N2": 57.58,
+   "re-zsum": 62.2
+  },
+  "stats": {
+   "first_gap": -0.0072,
+   "overlap": 0.5335,
+   "samedoc": 0.2106,
+   "cos": 0.944
+  },
+  "family": "covid-qa"
+ },
+ "A|niti|ME5": {
+  "score": {
+   "naive": 71.83,
+   "N2": 47.44,
+   "z": 70.75,
+   "re-N2": 49.43,
+   "re-zsum": 67.25
+  },
+  "stats": {
+   "first_gap": -0.0003,
+   "overlap": 0.5428,
+   "samedoc": 0.4763,
+   "cos": 0.9526
+  },
+  "family": "thai-law"
+ },
+ "A|football|J3": {
+  "score": {
+   "naive": 26.02,
+   "N2": 65.11,
+   "z": 65.09,
+   "re-N2": 65.11,
+   "re-zsum": 62.21
+  },
+  "stats": {
+   "first_gap": 0.6931,
+   "overlap": 0.1778,
+   "samedoc": 0.6965,
+   "cos": 0.4819
+  },
+  "family": "football"
+ },
+ "A|insurance|J3": {
+  "score": {
+   "naive": 13.99,
+   "N2": 88.82,
+   "z": 86.01,
+   "re-N2": 88.82,
+   "re-zsum": 80.65
+  },
+  "stats": {
+   "first_gap": 0.0083,
+   "overlap": 0.4167,
+   "samedoc": 0.975,
+   "cos": 0.8412
+  },
+  "family": "insurance"
+ },
+ "A|covid-qa|J3": {
+  "score": {
+   "naive": 51.48,
+   "N2": 42.65,
+   "z": 51.46,
+   "re-N2": 46.75,
+   "re-zsum": 51.58
+  },
+  "stats": {
+   "first_gap": -0.0171,
+   "overlap": 0.4609,
+   "samedoc": 0.2439,
+   "cos": 0.7356
+  },
+  "family": "covid-qa"
+ },
+ "A|niti|J3": {
+  "score": {
+   "naive": 68.83,
+   "N2": 58.55,
+   "z": 68.38,
+   "re-N2": 60.25,
+   "re-zsum": 67.1
+  },
+  "stats": {
+   "first_gap": -0.0005,
+   "overlap": 0.6539,
+   "samedoc": 0.3121,
+   "cos": 0.8725
+  },
+  "family": "thai-law"
+ },
+ "B|us_constitution|J2s": {
+  "score": {
+   "naive": 58.65,
+   "N2": 55.47,
+   "z": 59.68,
+   "re-N2": 55.47,
+   "re-zsum": 59.37
+  },
+  "stats": {
+   "first_gap": 0.009,
+   "overlap": 0.6631,
+   "samedoc": 0.5045,
+   "cos": 0.9442
+  },
+  "family": "us-constitution"
+ },
+ "B|esg-reports|J2s": {
+  "score": {
+   "naive": 28.89,
+   "N2": 35.61,
+   "z": 34.89,
+   "re-N2": 35.54,
+   "re-zsum": 33.51
+  },
+  "stats": {
+   "first_gap": 0.0278,
+   "overlap": 0.5333,
+   "samedoc": 0.3889,
+   "cos": 0.9578
+  },
+  "family": "esg-reports"
+ },
+ "B|us-presidents|J2s": {
+  "score": {
+   "naive": 68.22,
+   "N2": 87.29,
+   "z": 83.39,
+   "re-N2": 85.22,
+   "re-zsum": 81.42
+  },
+  "stats": {
+   "first_gap": 0.2022,
+   "overlap": 0.6683,
+   "samedoc": 0.2787,
+   "cos": 0.9564
+  },
+  "family": "us-presidents"
+ },
+ "B|scientists|J2s": {
+  "score": {
+   "naive": 76.66,
+   "N2": 84.82,
+   "z": 84.08,
+   "re-N2": 84.32,
+   "re-zsum": 82.71
+  },
+  "stats": {
+   "first_gap": 0.2315,
+   "overlap": 0.7472,
+   "samedoc": 0.3611,
+   "cos": 0.9572
+  },
+  "family": "scientists"
+ },
+ "B|companies|J2s": {
+  "score": {
+   "naive": 67.27,
+   "N2": 84.38,
+   "z": 81.38,
+   "re-N2": 83.99,
+   "re-zsum": 79.08
+  },
+  "stats": {
+   "first_gap": 0.2816,
+   "overlap": 0.6983,
+   "samedoc": 0.3506,
+   "cos": 0.9342
+  },
+  "family": "companies"
+ },
+ "B|physicists|J2s": {
+  "score": {
+   "naive": 56.66,
+   "N2": 76.95,
+   "z": 74.1,
+   "re-N2": 75.94,
+   "re-zsum": 71.23
+  },
+  "stats": {
+   "first_gap": 0.1988,
+   "overlap": 0.5947,
+   "samedoc": 0.2281,
+   "cos": 0.9373
+  },
+  "family": "physicists"
+ },
+ "B|authors|J2s": {
+  "score": {
+   "naive": 68.56,
+   "N2": 82.01,
+   "z": 77.97,
+   "re-N2": 80.92,
+   "re-zsum": 75.65
+  },
+  "stats": {
+   "first_gap": 0.2893,
+   "overlap": 0.7182,
+   "samedoc": 0.3396,
+   "cos": 0.9585
+  },
+  "family": "authors"
+ },
+ "B|dates|J2s": {
+  "score": {
+   "naive": 27.49,
+   "N2": 45.47,
+   "z": 40.75,
+   "re-N2": 40.26,
+   "re-zsum": 43.09
+  },
+  "stats": {
+   "first_gap": 0.0347,
+   "overlap": 0.4142,
+   "samedoc": 0.0817,
+   "cos": 0.9612
+  },
+  "family": "dates"
+ },
+ "B|tech-qa|J2s": {
+  "score": {
+   "naive": 34.28,
+   "N2": 42.52,
+   "z": 42.06,
+   "re-N2": 41.28,
+   "re-zsum": 40.47
+  },
+  "stats": {
+   "first_gap": 0.084,
+   "overlap": 0.5966,
+   "samedoc": 0.2269,
+   "cos": 0.9633
+  },
+  "family": "tech-qa"
+ },
+ "B|maritime-qa|J2s": {
+  "score": {
+   "naive": 43.47,
+   "N2": 44.86,
+   "z": 45.61,
+   "re-N2": 47.08,
+   "re-zsum": 44.33
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.598,
+   "samedoc": 0.0588,
+   "cos": 0.9645
+  },
+  "family": "maritime-qa"
+ },
+ "B|us_constitution|J3": {
+  "score": {
+   "naive": 81.69,
+   "N2": 66.09,
+   "z": 76.28,
+   "re-N2": 66.09,
+   "re-zsum": 77.18
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.6721,
+   "samedoc": 0.5225,
+   "cos": 0.7428
+  },
+  "family": "us-constitution"
+ },
+ "B|esg-reports|J3": {
+  "score": {
+   "naive": 39.34,
+   "N2": 45.18,
+   "z": 46.92,
+   "re-N2": 46.87,
+   "re-zsum": 46.92
+  },
+  "stats": {
+   "first_gap": 0.0278,
+   "overlap": 0.5056,
+   "samedoc": 0.4444,
+   "cos": 0.8064
+  },
+  "family": "esg-reports"
+ },
+ "B|us-presidents|J3": {
+  "score": {
+   "naive": 66.25,
+   "N2": 91.78,
+   "z": 86.37,
+   "re-N2": 91.58,
+   "re-zsum": 81.74
+  },
+  "stats": {
+   "first_gap": 0.5082,
+   "overlap": 0.577,
+   "samedoc": 0.5574,
+   "cos": 0.7378
+  },
+  "family": "us-presidents"
+ },
+ "B|scientists|J3": {
+  "score": {
+   "naive": 69.12,
+   "N2": 92.91,
+   "z": 78.07,
+   "re-N2": 92.91,
+   "re-zsum": 78.71
+  },
+  "stats": {
+   "first_gap": 0.5741,
+   "overlap": 0.7241,
+   "samedoc": 0.5833,
+   "cos": 0.7706
+  },
+  "family": "scientists"
+ },
+ "B|companies|J3": {
+  "score": {
+   "naive": 70.04,
+   "N2": 88.64,
+   "z": 86.66,
+   "re-N2": 88.18,
+   "re-zsum": 82.62
+  },
+  "stats": {
+   "first_gap": 0.2529,
+   "overlap": 0.6736,
+   "samedoc": 0.2931,
+   "cos": 0.7478
+  },
+  "family": "companies"
+ },
+ "B|physicists|J3": {
+  "score": {
+   "naive": 51.04,
+   "N2": 88.89,
+   "z": 74.55,
+   "re-N2": 89.1,
+   "re-zsum": 71.13
+  },
+  "stats": {
+   "first_gap": 0.7018,
+   "overlap": 0.5684,
+   "samedoc": 0.7018,
+   "cos": 0.7183
+  },
+  "family": "physicists"
+ },
+ "B|authors|J3": {
+  "score": {
+   "naive": 65.04,
+   "N2": 90.35,
+   "z": 80.58,
+   "re-N2": 90.21,
+   "re-zsum": 75.47
+  },
+  "stats": {
+   "first_gap": 0.6289,
+   "overlap": 0.6654,
+   "samedoc": 0.6478,
+   "cos": 0.7692
+  },
+  "family": "authors"
+ },
+ "B|dates|J3": {
+  "score": {
+   "naive": 42.05,
+   "N2": 64.93,
+   "z": 64.87,
+   "re-N2": 64.74,
+   "re-zsum": 69.12
+  },
+  "stats": {
+   "first_gap": 0.1147,
+   "overlap": 0.2766,
+   "samedoc": 0.362,
+   "cos": 0.7897
+  },
+  "family": "dates"
+ },
+ "B|tech-qa|J3": {
+  "score": {
+   "naive": 42.68,
+   "N2": 50.53,
+   "z": 50.75,
+   "re-N2": 49.44,
+   "re-zsum": 49.48
+  },
+  "stats": {
+   "first_gap": 0.2101,
+   "overlap": 0.5353,
+   "samedoc": 0.4202,
+   "cos": 0.8133
+  },
+  "family": "tech-qa"
+ },
+ "B|maritime-qa|J3": {
+  "score": {
+   "naive": 53.75,
+   "N2": 56.77,
+   "z": 57.06,
+   "re-N2": 58.85,
+   "re-zsum": 57.0
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.6373,
+   "samedoc": 0.0588,
+   "cos": 0.8397
+  },
+  "family": "maritime-qa"
+ },
+ "C|WangchanX|ME5": {
+  "score": {
+   "naive": 71.09,
+   "N2": 49.45,
+   "z": 70.21,
+   "re-N2": 51.17,
+   "re-zsum": 67.17
+  },
+  "stats": {
+   "first_gap": -0.0015,
+   "overlap": 0.5234,
+   "samedoc": 0.485,
+   "cos": 0.9526
+  },
+  "family": "thai-law"
+ },
+ "C|WangchanX|J3": {
+  "score": {
+   "naive": 67.79,
+   "N2": 60.82,
+   "z": 67.76,
+   "re-N2": 62.2,
+   "re-zsum": 67.73
+  },
+  "stats": {
+   "first_gap": -0.0005,
+   "overlap": 0.6445,
+   "samedoc": 0.3225,
+   "cos": 0.8725
+  },
+  "family": "thai-law"
+ },
+ "C|mldr|J2s": {
+  "score": {
+   "naive": 75.38,
+   "N2": 72.77,
+   "z": 76.41,
+   "re-N2": 73.85,
+   "re-zsum": 77.08
+  },
+  "stats": {
+   "first_gap": 0.1068,
+   "overlap": 0.5752,
+   "samedoc": 0.2714,
+   "cos": 0.9442
+  },
+  "family": "mldr"
+ },
+ "D|us_constitution:test_8k|J2s": {
+  "score": {
+   "naive": 66.48,
+   "N2": 64.82,
+   "z": 68.52,
+   "re-N2": 64.82,
+   "re-zsum": 67.99
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.6649,
+   "samedoc": 0.4805,
+   "cos": 0.9414
+  },
+  "family": "us-constitution"
+ },
+ "D|us_constitution:test_8k|J3": {
+  "score": {
+   "naive": 84.71,
+   "N2": 75.67,
+   "z": 83.62,
+   "re-N2": 75.67,
+   "re-zsum": 85.18
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.7195,
+   "samedoc": 0.4026,
+   "cos": 0.7227
+  },
+  "family": "us-constitution"
+ },
+ "D|us_constitution:hard_test_8k|J2s": {
+  "score": {
+   "naive": 62.32,
+   "N2": 59.25,
+   "z": 63.74,
+   "re-N2": 59.25,
+   "re-zsum": 62.76
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.6695,
+   "samedoc": 0.5085,
+   "cos": 0.9414
+  },
+  "family": "us-constitution"
+ },
+ "D|us_constitution:hard_test_8k|J3": {
+  "score": {
+   "naive": 82.68,
+   "N2": 72.4,
+   "z": 82.65,
+   "re-N2": 72.4,
+   "re-zsum": 82.67
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.7203,
+   "samedoc": 0.4237,
+   "cos": 0.7227
+  },
+  "family": "us-constitution"
+ },
+ "D|narrative_qa_non_0:train|J2s": {
+  "score": {
+   "naive": 68.58,
+   "N2": 66.81,
+   "z": 71.8,
+   "re-N2": 70.62,
+   "re-zsum": 71.71
+  },
+  "stats": {
+   "first_gap": -0.003,
+   "overlap": 0.5624,
+   "samedoc": 0.1983,
+   "cos": 0.9526
+  },
+  "family": "narrative-qa-non-0"
+ },
+ "D|narrative_qa_non_0:train|J3": {
+  "score": {
+   "naive": 77.4,
+   "N2": 64.34,
+   "z": 76.94,
+   "re-N2": 73.11,
+   "re-zsum": 76.97
+  },
+  "stats": {
+   "first_gap": 0.0107,
+   "overlap": 0.5709,
+   "samedoc": 0.2333,
+   "cos": 0.8148
+  },
+  "family": "narrative-qa-non-0"
+ },
+ "D|football-max:train|J2s": {
+  "score": {
+   "naive": 31.76,
+   "N2": 24.57,
+   "z": 29.77,
+   "re-N2": 25.66,
+   "re-zsum": 29.83
+  },
+  "stats": {
+   "first_gap": -0.0435,
+   "overlap": 0.5602,
+   "samedoc": 0.4658,
+   "cos": 0.9551
+  },
+  "family": "football-max"
+ },
+ "D|football-max:train|J3": {
+  "score": {
+   "naive": 43.43,
+   "N2": 41.3,
+   "z": 44.51,
+   "re-N2": 42.12,
+   "re-zsum": 44.68
+  },
+  "stats": {
+   "first_gap": 0.0062,
+   "overlap": 0.5801,
+   "samedoc": 0.5217,
+   "cos": 0.8381
+  },
+  "family": "football-max"
+ },
+ "C|mldr|J3": {
+  "score": {
+   "naive": 79.8,
+   "N2": 69.57,
+   "z": 77.33,
+   "re-N2": 71.69,
+   "re-zsum": 80.96
+  },
+  "stats": {
+   "first_gap": 0.281,
+   "overlap": 0.5745,
+   "samedoc": 0.4183,
+   "cos": 0.7511
+  },
+  "family": "mldr"
+ },
+ "D|squad|J2s": {
+  "score": {
+   "naive": 60.9,
+   "N2": 69.16,
+   "z": 69.23,
+   "re-N2": 68.65,
+   "re-zsum": 68.91
+  },
+  "stats": {
+   "first_gap": 0.0017,
+   "overlap": 0.3384,
+   "samedoc": 0.1197,
+   "cos": 0.8933
+  },
+  "family": "squad"
+ },
+ "D|squad|J3": {
+  "score": {
+   "naive": 62.51,
+   "N2": 67.91,
+   "z": 70.22,
+   "re-N2": 68.12,
+   "re-zsum": 70.79
+  },
+  "stats": {
+   "first_gap": 0.1147,
+   "overlap": 0.321,
+   "samedoc": 0.163,
+   "cos": 0.6492
+  },
+  "family": "squad"
+ },
+ "X|CRAwLeR-DK|J3": {
+  "score": {
+   "naive": 10.39,
+   "N2": 22.86,
+   "z": 19.48,
+   "re-N2": 22.04,
+   "re-zsum": 15.95
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.5665,
+   "samedoc": 0.3608,
+   "cos": 0.6891
+  },
+  "family": "crawler-dk"
+ },
+ "X|CRAwLeR-DK|ME5": {
+  "score": {
+   "naive": 10.06,
+   "N2": 10.31,
+   "z": 10.59,
+   "re-N2": 9.84,
+   "re-zsum": 11.46
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.507,
+   "samedoc": 0.4051,
+   "cos": 0.8884
+  },
+  "family": "crawler-dk"
+ },
+ "S|football|Nom15": {
+  "score": {
+   "naive": 24.18,
+   "N2": 68.55,
+   "z": 68.55,
+   "re-N2": 68.55,
+   "re-zsum": 67.49
+  },
+  "stats": {
+   "first_gap": 0.6629,
+   "overlap": 0.1559,
+   "samedoc": 0.6629,
+   "cos": 0.7698
+  },
+  "family": "football"
+ },
+ "S|geography|Nom15": {
+  "score": {
+   "naive": 57.53,
+   "N2": 91.15,
+   "z": 89.2,
+   "re-N2": 90.74,
+   "re-zsum": 79.58
+  },
+  "stats": {
+   "first_gap": 0.5367,
+   "overlap": 0.4602,
+   "samedoc": 0.5583,
+   "cos": 0.8798
+  },
+  "family": "geography"
+ },
+ "S|insurance|Nom15": {
+  "score": {
+   "naive": 10.18,
+   "N2": 90.17,
+   "z": 79.28,
+   "re-N2": 90.17,
+   "re-zsum": 68.93
+  },
+  "stats": {
+   "first_gap": 0.0167,
+   "overlap": 0.4275,
+   "samedoc": 0.7667,
+   "cos": 0.9049
+  },
+  "family": "insurance"
+ },
+ "S|covid-qa|Nom15": {
+  "score": {
+   "naive": 55.25,
+   "N2": 48.21,
+   "z": 54.79,
+   "re-N2": 52.3,
+   "re-zsum": 55.29
+  },
+  "stats": {
+   "first_gap": 0.0009,
+   "overlap": 0.5347,
+   "samedoc": 0.1827,
+   "cos": 0.9184
+  },
+  "family": "covid-qa"
+ },
+ "S|us-presidents|Nom15": {
+  "score": {
+   "naive": 74.61,
+   "N2": 93.94,
+   "z": 91.18,
+   "re-N2": 93.71,
+   "re-zsum": 88.5
+  },
+  "stats": {
+   "first_gap": 0.3169,
+   "overlap": 0.6093,
+   "samedoc": 0.3497,
+   "cos": 0.9041
+  },
+  "family": "us-presidents"
+ },
+ "S|scientists|Nom15": {
+  "score": {
+   "naive": 73.21,
+   "N2": 93.14,
+   "z": 84.92,
+   "re-N2": 93.14,
+   "re-zsum": 86.4
+  },
+  "stats": {
+   "first_gap": 0.4537,
+   "overlap": 0.6935,
+   "samedoc": 0.5463,
+   "cos": 0.8966
+  },
+  "family": "scientists"
+ },
+ "S|physicists|Nom15": {
+  "score": {
+   "naive": 55.82,
+   "N2": 90.25,
+   "z": 78.96,
+   "re-N2": 90.02,
+   "re-zsum": 70.67
+  },
+  "stats": {
+   "first_gap": 0.7018,
+   "overlap": 0.5713,
+   "samedoc": 0.7076,
+   "cos": 0.8726
+  },
+  "family": "physicists"
+ },
+ "S|us_constitution|Nom15": {
+  "score": {
+   "naive": 77.13,
+   "N2": 68.68,
+   "z": 74.59,
+   "re-N2": 68.68,
+   "re-zsum": 76.18
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.6613,
+   "samedoc": 0.4775,
+   "cos": 0.9135
+  },
+  "family": "us-constitution"
+ },
+ "S|narrative_qa_non_0:train|Nom15": {
+  "score": {
+   "naive": 76.45,
+   "N2": 70.73,
+   "z": 77.43,
+   "re-N2": 76.04,
+   "re-zsum": 77.6
+  },
+  "stats": {
+   "first_gap": 0.0097,
+   "overlap": 0.5815,
+   "samedoc": 0.2127,
+   "cos": 0.9182
+  },
+  "family": "narrative-qa-non-0"
+ },
+ "S|football|ME5L": {
+  "score": {
+   "naive": 25.89,
+   "N2": 62.04,
+   "z": 59.14,
+   "re-N2": 61.74,
+   "re-zsum": 58.49
+  },
+  "stats": {
+   "first_gap": 0.7379,
+   "overlap": 0.1783,
+   "samedoc": 0.7204,
+   "cos": 0.831
+  },
+  "family": "football"
+ },
+ "S|geography|ME5L": {
+  "score": {
+   "naive": 66.6,
+   "N2": 88.5,
+   "z": 85.93,
+   "re-N2": 87.78,
+   "re-zsum": 84.82
+  },
+  "stats": {
+   "first_gap": 0.3617,
+   "overlap": 0.4309,
+   "samedoc": 0.4247,
+   "cos": 0.9105
+  },
+  "family": "geography"
+ },
+ "S|insurance|ME5L": {
+  "score": {
+   "naive": 17.18,
+   "N2": 78.71,
+   "z": 78.39,
+   "re-N2": 78.71,
+   "re-zsum": 78.59
+  },
+  "stats": {
+   "first_gap": 0.0,
+   "overlap": 0.2883,
+   "samedoc": 0.875,
+   "cos": 0.9185
+  },
+  "family": "insurance"
+ },
+ "S|covid-qa|ME5L": {
+  "score": {
+   "naive": 62.88,
+   "N2": 52.98,
+   "z": 63.2,
+   "re-N2": 58.61,
+   "re-zsum": 63.21
+  },
+  "stats": {
+   "first_gap": 0.0009,
+   "overlap": 0.4495,
+   "samedoc": 0.1998,
+   "cos": 0.9285
+  },
+  "family": "covid-qa"
+ },
+ "S|us-presidents|ME5L": {
+  "score": {
+   "naive": 80.06,
+   "N2": 92.91,
+   "z": 89.69,
+   "re-N2": 92.3,
+   "re-zsum": 89.69
+  },
+  "stats": {
+   "first_gap": 0.2623,
+   "overlap": 0.5934,
+   "samedoc": 0.3443,
+   "cos": 0.9251
+  },
+  "family": "us-presidents"
+ },
+ "S|scientists|ME5L": {
+  "score": {
+   "naive": 82.69,
+   "N2": 90.88,
+   "z": 88.05,
+   "re-N2": 90.88,
+   "re-zsum": 88.39
+  },
+  "stats": {
+   "first_gap": 0.3056,
+   "overlap": 0.6935,
+   "samedoc": 0.4352,
+   "cos": 0.922
+  },
+  "family": "scientists"
+ },
+ "S|physicists|ME5L": {
+  "score": {
+   "naive": 55.57,
+   "N2": 88.35,
+   "z": 73.03,
+   "re-N2": 87.39,
+   "re-zsum": 71.84
+  },
+  "stats": {
+   "first_gap": 0.7251,
+   "overlap": 0.5111,
+   "samedoc": 0.7368,
+   "cos": 0.8943
+  },
+  "family": "physicists"
+ },
+ "S|us_constitution|ME5L": {
+  "score": {
+   "naive": 79.84,
+   "N2": 71.73,
+   "z": 81.17,
+   "re-N2": 71.73,
+   "re-zsum": 81.36
+  },
+  "stats": {
+   "first_gap": 0.009,
+   "overlap": 0.636,
+   "samedoc": 0.4775,
+   "cos": 0.9278
+  },
+  "family": "us-constitution"
+ },
+ "S|narrative_qa_non_0:train|ME5L": {
+  "score": {
+   "naive": 84.19,
+   "N2": 76.2,
+   "z": 84.64,
+   "re-N2": 80.56,
+   "re-zsum": 85.19
+  },
+  "stats": {
+   "first_gap": -0.0087,
+   "overlap": 0.562,
+   "samedoc": 0.2573,
+   "cos": 0.9284
+  },
+  "family": "narrative-qa-non-0"
+ },
+ "S|niti|ME5L": {
+  "score": {
+   "naive": 77.49,
+   "N2": 55.19,
+   "z": 76.31,
+   "re-N2": 58.05,
+   "re-zsum": 75.27
+  },
+  "stats": {
+   "first_gap": -0.0003,
+   "overlap": 0.5562,
+   "samedoc": 0.4087,
+   "cos": 0.9399
+  },
+  "family": "thai-law"
+ }
+}

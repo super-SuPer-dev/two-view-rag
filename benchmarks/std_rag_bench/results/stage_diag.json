@@ -1,0 +1,816 @@
+[
+ {
+  "key": "B|scientists",
+  "n_q": 108,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 45.4,
+   "Hit@1|c": 71.3,
+   "Hit@1|h": 93.5,
+   "Hit@1|nb": 59.3,
+   "Hit@1|n2": 79.6,
+   "Hit@1|zR": 82.4,
+   "Hit@1|zN2R": 78.7,
+   "n_unscored": 0
+  },
+  "H-naive": {
+   "cand@50": 100.0,
+   "Hit@1|order": 59.3,
+   "Hit@1|c": 71.3,
+   "Hit@1|h": 93.5,
+   "Hit@1|nb": 59.3,
+   "Hit@1|n2": 79.6,
+   "Hit@1|zR": 82.4,
+   "Hit@1|zN2R": 78.7,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 66.7,
+   "Hit@1|c": 71.3,
+   "Hit@1|h": 93.5,
+   "Hit@1|nb": 59.3,
+   "Hit@1|n2": 79.6,
+   "Hit@1|zR": 82.4,
+   "Hit@1|zN2R": 78.7,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "A|insurance",
+  "n_q": 120,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 64.2,
+   "Hit@1|c": 0.0,
+   "Hit@1|h": 0.0,
+   "Hit@1|nb": 50.0,
+   "Hit@1|n2": 0.0,
+   "Hit@1|zR": 0.0,
+   "Hit@1|zN2R": 0.0,
+   "n_unscored": 118
+  },
+  "H-naive": {
+   "cand@50": 100.0,
+   "Hit@1|order": 2.5,
+   "Hit@1|c": 3.3,
+   "Hit@1|h": 0.0,
+   "Hit@1|nb": 65.0,
+   "Hit@1|n2": 33.3,
+   "Hit@1|zR": 0.0,
+   "Hit@1|zN2R": 33.3,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 8.3,
+   "Hit@1|c": 3.3,
+   "Hit@1|h": 0.0,
+   "Hit@1|nb": 65.0,
+   "Hit@1|n2": 33.3,
+   "Hit@1|zR": 0.0,
+   "Hit@1|zN2R": 33.3,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "D|us_constitution:hard_test_8k",
+  "n_q": 59,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 66.1,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 59
+  },
+  "H-naive": {
+   "cand@50": 100.0,
+   "Hit@1|order": 30.5,
+   "Hit@1|c": 67.8,
+   "Hit@1|h": 61.0,
+   "Hit@1|nb": 57.6,
+   "Hit@1|n2": 40.7,
+   "Hit@1|zR": 64.4,
+   "Hit@1|zN2R": 55.9,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 28.8,
+   "Hit@1|c": 67.8,
+   "Hit@1|h": 61.0,
+   "Hit@1|nb": 57.6,
+   "Hit@1|n2": 39.0,
+   "Hit@1|zR": 64.4,
+   "Hit@1|zN2R": 55.9,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "D|us_constitution:test_8k",
+  "n_q": 77,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 67.5,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 77
+  },
+  "H-naive": {
+   "cand@50": 100.0,
+   "Hit@1|order": 44.2,
+   "Hit@1|c": 74.0,
+   "Hit@1|h": 70.1,
+   "Hit@1|nb": 66.2,
+   "Hit@1|n2": 51.9,
+   "Hit@1|zR": 72.7,
+   "Hit@1|zN2R": 66.2,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 42.9,
+   "Hit@1|c": 74.0,
+   "Hit@1|h": 70.1,
+   "Hit@1|nb": 66.2,
+   "Hit@1|n2": 50.6,
+   "Hit@1|zR": 72.7,
+   "Hit@1|zN2R": 66.2,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|physicists",
+  "n_q": 171,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 36.8,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 171
+  },
+  "H-naive": {
+   "cand@50": 98.2,
+   "Hit@1|order": 37.5,
+   "Hit@1|c": 34.5,
+   "Hit@1|h": 77.4,
+   "Hit@1|nb": 22.6,
+   "Hit@1|n2": 56.0,
+   "Hit@1|zR": 55.4,
+   "Hit@1|zN2R": 49.4,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 47.4,
+   "Hit@1|c": 33.9,
+   "Hit@1|h": 75.4,
+   "Hit@1|nb": 22.2,
+   "Hit@1|n2": 49.7,
+   "Hit@1|zR": 52.0,
+   "Hit@1|zN2R": 45.6,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|authors",
+  "n_q": 159,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 52.8,
+   "Hit@1|c": 100.0,
+   "Hit@1|h": 100.0,
+   "Hit@1|nb": 100.0,
+   "Hit@1|n2": 100.0,
+   "Hit@1|zR": 100.0,
+   "Hit@1|zN2R": 100.0,
+   "n_unscored": 158
+  },
+  "H-naive": {
+   "cand@50": 100.0,
+   "Hit@1|order": 45.3,
+   "Hit@1|c": 61.0,
+   "Hit@1|h": 93.1,
+   "Hit@1|nb": 54.7,
+   "Hit@1|n2": 79.2,
+   "Hit@1|zR": 88.1,
+   "Hit@1|zN2R": 74.2,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 58.5,
+   "Hit@1|c": 61.0,
+   "Hit@1|h": 93.1,
+   "Hit@1|nb": 54.7,
+   "Hit@1|n2": 79.2,
+   "Hit@1|zR": 86.8,
+   "Hit@1|zN2R": 74.8,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|companies",
+  "n_q": 174,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 70.7,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 174
+  },
+  "H-naive": {
+   "cand@50": 90.8,
+   "Hit@1|order": 58.9,
+   "Hit@1|c": 71.5,
+   "Hit@1|h": 91.1,
+   "Hit@1|nb": 58.9,
+   "Hit@1|n2": 78.5,
+   "Hit@1|zR": 84.2,
+   "Hit@1|zN2R": 76.6,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 64.4,
+   "Hit@1|c": 64.9,
+   "Hit@1|h": 79.9,
+   "Hit@1|nb": 51.7,
+   "Hit@1|n2": 69.5,
+   "Hit@1|zR": 76.4,
+   "Hit@1|zN2R": 67.8,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|us_constitution",
+  "n_q": 111,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 54.1,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 111
+  },
+  "H-naive": {
+   "cand@50": 97.3,
+   "Hit@1|order": 45.4,
+   "Hit@1|c": 69.4,
+   "Hit@1|h": 61.1,
+   "Hit@1|nb": 63.0,
+   "Hit@1|n2": 49.1,
+   "Hit@1|zR": 64.8,
+   "Hit@1|zN2R": 62.0,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 97.3,
+   "Hit@1|order": 40.7,
+   "Hit@1|c": 68.5,
+   "Hit@1|h": 61.1,
+   "Hit@1|nb": 62.0,
+   "Hit@1|n2": 48.1,
+   "Hit@1|zR": 63.9,
+   "Hit@1|zN2R": 61.1,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|us-presidents",
+  "n_q": 183,
+  "D-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 67.8,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 183
+  },
+  "H-naive": {
+   "cand@50": 100.0,
+   "Hit@1|order": 56.3,
+   "Hit@1|c": 66.7,
+   "Hit@1|h": 91.8,
+   "Hit@1|nb": 65.0,
+   "Hit@1|n2": 86.9,
+   "Hit@1|zR": 84.7,
+   "Hit@1|zN2R": 81.4,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 69.4,
+   "Hit@1|c": 67.2,
+   "Hit@1|h": 91.3,
+   "Hit@1|nb": 62.8,
+   "Hit@1|n2": 85.2,
+   "Hit@1|zR": 83.1,
+   "Hit@1|zN2R": 79.8,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "D|football-max:train",
+  "n_q": 161,
+  "D-z": {
+   "cand@50": 91.9,
+   "Hit@1|order": 26.4,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 148
+  },
+  "H-naive": {
+   "cand@50": 88.2,
+   "Hit@1|order": 19.7,
+   "Hit@1|c": 36.6,
+   "Hit@1|h": 31.7,
+   "Hit@1|nb": 31.0,
+   "Hit@1|n2": 26.1,
+   "Hit@1|zR": 35.2,
+   "Hit@1|zN2R": 33.1,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 90.1,
+   "Hit@1|order": 22.1,
+   "Hit@1|c": 36.6,
+   "Hit@1|h": 31.7,
+   "Hit@1|nb": 29.7,
+   "Hit@1|n2": 24.1,
+   "Hit@1|zR": 35.9,
+   "Hit@1|zN2R": 33.1,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|maritime-qa",
+  "n_q": 51,
+  "D-z": {
+   "cand@50": 94.1,
+   "Hit@1|order": 33.3,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 48
+  },
+  "H-naive": {
+   "cand@50": 96.1,
+   "Hit@1|order": 65.3,
+   "Hit@1|c": 81.6,
+   "Hit@1|h": 71.4,
+   "Hit@1|nb": 77.6,
+   "Hit@1|n2": 69.4,
+   "Hit@1|zR": 73.5,
+   "Hit@1|zN2R": 79.6,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 98.0,
+   "Hit@1|order": 56.0,
+   "Hit@1|c": 80.0,
+   "Hit@1|h": 70.0,
+   "Hit@1|nb": 74.0,
+   "Hit@1|n2": 66.0,
+   "Hit@1|zR": 72.0,
+   "Hit@1|zN2R": 76.0,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "D|narrative_qa_non_0:train",
+  "n_q": 500,
+  "D-z": {
+   "cand@50": 96.6,
+   "Hit@1|order": 60.7,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 483
+  },
+  "H-naive": {
+   "cand@50": 99.0,
+   "Hit@1|order": 71.1,
+   "Hit@1|c": 86.3,
+   "Hit@1|h": 88.3,
+   "Hit@1|nb": 79.2,
+   "Hit@1|n2": 78.8,
+   "Hit@1|zR": 88.5,
+   "Hit@1|zN2R": 87.9,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 99.6,
+   "Hit@1|order": 69.5,
+   "Hit@1|c": 85.9,
+   "Hit@1|h": 87.6,
+   "Hit@1|nb": 78.5,
+   "Hit@1|n2": 77.9,
+   "Hit@1|zR": 87.8,
+   "Hit@1|zN2R": 87.3,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|tech-qa",
+  "n_q": 119,
+  "D-z": {
+   "cand@50": 89.1,
+   "Hit@1|order": 28.3,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 106
+  },
+  "H-naive": {
+   "cand@50": 82.4,
+   "Hit@1|order": 20.4,
+   "Hit@1|c": 22.4,
+   "Hit@1|h": 31.6,
+   "Hit@1|nb": 24.5,
+   "Hit@1|n2": 29.6,
+   "Hit@1|zR": 24.5,
+   "Hit@1|zN2R": 24.5,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 89.1,
+   "Hit@1|order": 21.7,
+   "Hit@1|c": 20.8,
+   "Hit@1|h": 30.2,
+   "Hit@1|nb": 22.6,
+   "Hit@1|n2": 26.4,
+   "Hit@1|zR": 22.6,
+   "Hit@1|zN2R": 21.7,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|dates",
+  "n_q": 500,
+  "D-z": {
+   "cand@50": 99.8,
+   "Hit@1|order": 39.5,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 499
+  },
+  "H-naive": {
+   "cand@50": 90.8,
+   "Hit@1|order": 48.9,
+   "Hit@1|c": 81.5,
+   "Hit@1|h": 91.6,
+   "Hit@1|nb": 76.0,
+   "Hit@1|n2": 89.6,
+   "Hit@1|zR": 94.1,
+   "Hit@1|zN2R": 91.9,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 100.0,
+   "Hit@1|order": 66.6,
+   "Hit@1|c": 78.8,
+   "Hit@1|h": 92.2,
+   "Hit@1|nb": 70.6,
+   "Hit@1|n2": 87.2,
+   "Hit@1|zR": 93.0,
+   "Hit@1|zN2R": 88.2,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "A|covid-qa",
+  "n_q": 572,
+  "D-z": {
+   "cand@50": 80.4,
+   "Hit@1|order": 47.4,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 460
+  },
+  "H-naive": {
+   "cand@50": 91.3,
+   "Hit@1|order": 50.0,
+   "Hit@1|c": 81.8,
+   "Hit@1|h": 84.7,
+   "Hit@1|nb": 80.5,
+   "Hit@1|n2": 80.3,
+   "Hit@1|zR": 84.1,
+   "Hit@1|zN2R": 82.8,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 92.5,
+   "Hit@1|order": 48.4,
+   "Hit@1|c": 80.7,
+   "Hit@1|h": 83.7,
+   "Hit@1|nb": 79.0,
+   "Hit@1|n2": 78.1,
+   "Hit@1|zR": 83.6,
+   "Hit@1|zN2R": 81.3,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "B|esg-reports",
+  "n_q": 36,
+  "D-z": {
+   "cand@50": 94.4,
+   "Hit@1|order": 29.4,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 34
+  },
+  "H-naive": {
+   "cand@50": 86.1,
+   "Hit@1|order": 35.5,
+   "Hit@1|c": 54.8,
+   "Hit@1|h": 64.5,
+   "Hit@1|nb": 51.6,
+   "Hit@1|n2": 64.5,
+   "Hit@1|zR": 61.3,
+   "Hit@1|zN2R": 61.3,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 88.9,
+   "Hit@1|order": 34.4,
+   "Hit@1|c": 53.1,
+   "Hit@1|h": 62.5,
+   "Hit@1|nb": 56.2,
+   "Hit@1|n2": 65.6,
+   "Hit@1|zR": 62.5,
+   "Hit@1|zN2R": 62.5,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "A|football",
+  "n_q": 592,
+  "D-z": {
+   "cand@50": 99.3,
+   "Hit@1|order": 38.6,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 588
+  },
+  "H-naive": {
+   "cand@50": 73.8,
+   "Hit@1|order": 6.2,
+   "Hit@1|c": 19.0,
+   "Hit@1|h": 72.5,
+   "Hit@1|nb": 19.9,
+   "Hit@1|n2": 70.3,
+   "Hit@1|zR": 66.1,
+   "Hit@1|zN2R": 64.8,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 99.2,
+   "Hit@1|order": 19.1,
+   "Hit@1|c": 15.2,
+   "Hit@1|h": 56.0,
+   "Hit@1|nb": 15.2,
+   "Hit@1|n2": 46.8,
+   "Hit@1|zR": 36.1,
+   "Hit@1|zN2R": 33.2,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "X|CRAwLeR-DK",
+  "n_q": 158,
+  "D-z": {
+   "cand@50": 74.7,
+   "Hit@1|order": 5.1,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 118
+  },
+  "H-naive": {
+   "cand@50": 61.4,
+   "Hit@1|order": 1.0,
+   "Hit@1|c": 6.2,
+   "Hit@1|h": 6.2,
+   "Hit@1|nb": 17.5,
+   "Hit@1|n2": 14.4,
+   "Hit@1|zR": 8.2,
+   "Hit@1|zN2R": 13.4,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 71.5,
+   "Hit@1|order": 1.8,
+   "Hit@1|c": 5.3,
+   "Hit@1|h": 5.3,
+   "Hit@1|nb": 15.9,
+   "Hit@1|n2": 13.3,
+   "Hit@1|zR": 7.1,
+   "Hit@1|zN2R": 10.6,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "C|WangchanX",
+  "n_q": 500,
+  "D-z": {
+   "cand@50": 92.0,
+   "Hit@1|order": 61.5,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 460
+  },
+  "H-naive": {
+   "cand@50": 92.6,
+   "Hit@1|order": 66.1,
+   "Hit@1|c": 78.6,
+   "Hit@1|h": 76.0,
+   "Hit@1|nb": 68.7,
+   "Hit@1|n2": 66.5,
+   "Hit@1|zR": 77.5,
+   "Hit@1|zN2R": 76.2,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 92.8,
+   "Hit@1|order": 67.7,
+   "Hit@1|c": 78.7,
+   "Hit@1|h": 76.1,
+   "Hit@1|nb": 67.5,
+   "Hit@1|n2": 65.5,
+   "Hit@1|zR": 77.6,
+   "Hit@1|zN2R": 75.6,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "A|NitiBench",
+  "n_q": 610,
+  "D-z": {
+   "cand@50": 95.4,
+   "Hit@1|order": 59.6,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 582
+  },
+  "H-naive": {
+   "cand@50": 96.2,
+   "Hit@1|order": 65.6,
+   "Hit@1|c": 78.5,
+   "Hit@1|h": 74.6,
+   "Hit@1|nb": 64.9,
+   "Hit@1|n2": 64.9,
+   "Hit@1|zR": 78.2,
+   "Hit@1|zN2R": 76.7,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 95.7,
+   "Hit@1|order": 65.9,
+   "Hit@1|c": 78.8,
+   "Hit@1|h": 74.8,
+   "Hit@1|nb": 62.8,
+   "Hit@1|n2": 63.7,
+   "Hit@1|zR": 78.1,
+   "Hit@1|zN2R": 76.5,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "C|mldr",
+  "n_q": 500,
+  "D-z": {
+   "cand@50": 97.2,
+   "Hit@1|order": 64.2,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 486
+  },
+  "H-naive": {
+   "cand@50": 99.2,
+   "Hit@1|order": 68.3,
+   "Hit@1|c": 80.4,
+   "Hit@1|h": 57.3,
+   "Hit@1|nb": 78.4,
+   "Hit@1|n2": 46.6,
+   "Hit@1|zR": 82.1,
+   "Hit@1|zN2R": 81.5,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 99.6,
+   "Hit@1|order": 69.1,
+   "Hit@1|c": 80.1,
+   "Hit@1|h": 54.8,
+   "Hit@1|nb": 77.1,
+   "Hit@1|n2": 45.2,
+   "Hit@1|zR": 80.9,
+   "Hit@1|zN2R": 80.7,
+   "n_unscored": 0
+  }
+ },
+ {
+  "key": "D|squad",
+  "n_q": 500,
+  "D-z": {
+   "cand@50": 93.4,
+   "Hit@1|order": 55.2,
+   "Hit@1|c": null,
+   "Hit@1|h": null,
+   "Hit@1|nb": null,
+   "Hit@1|n2": null,
+   "Hit@1|zR": null,
+   "Hit@1|zN2R": null,
+   "n_unscored": 467
+  },
+  "H-naive": {
+   "cand@50": 83.6,
+   "Hit@1|order": 60.0,
+   "Hit@1|c": 75.1,
+   "Hit@1|h": 51.7,
+   "Hit@1|nb": 68.9,
+   "Hit@1|n2": 57.2,
+   "Hit@1|zR": 74.9,
+   "Hit@1|zN2R": 75.6,
+   "n_unscored": 0
+  },
+  "H-z": {
+   "cand@50": 93.2,
+   "Hit@1|order": 54.3,
+   "Hit@1|c": 67.2,
+   "Hit@1|h": 29.8,
+   "Hit@1|nb": 49.6,
+   "Hit@1|n2": 35.8,
+   "Hit@1|zR": 66.7,
+   "Hit@1|zN2R": 67.0,
+   "n_unscored": 0
+  }
+ }
+]

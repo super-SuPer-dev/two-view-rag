@@ -1,0 +1,14 @@
+# REPORT 5 [R26, R37] (ข้อความ) → {{v}} / {{calc}}
+REPORT.md ;; ตอบสั้นจาก context เท่านั้น หรือตอบว่าไม่ทราบ; สุ่มชุดละ ⟦60⟧ คำถาม ;; v e2e_scores.json :: football :: n | d
+REPORT.md ;; บน football naive ตอบผิดอย่างมั่นใจ ⟦11⟧ ข้อ ;; v e2e_manual_review.json :: football :: naive :: wrong_confident | d
+REPORT.md ;; z-max เหลือ ⟦1⟧ ข้อ และตอบ "ไม่ทราบ" ;; v e2e_manual_review.json :: football :: N2 :: wrong | d
+REPORT.md ;; ลดจาก ⟦47⟧% เป็น 17% ;; v e2e_scores.json :: football :: naive :: unknown | %.0f
+REPORT.md ;; ลดจาก 47% เป็น ⟦17⟧% ;; v e2e_scores.json :: football :: z-max :: unknown | %.0f
+REPORT.md ;; บนชุดครบในตัว z-max เสีย ⟦2⟧ ข้อต่อชุด ;; calc [e2e_manual_review.json :: covid-qa :: naive :: correct] - [e2e_manual_review.json :: covid-qa :: z-max :: correct] | d
+REPORT.md ;; ขณะที่ N2 อย่างเดียวเสีย ⟦4⟧–5 ข้อ ;; calc [e2e_manual_review.json :: covid-qa :: naive :: correct] - [e2e_manual_review.json :: covid-qa :: N2 :: correct] | d
+REPORT.md ;; ขณะที่ N2 อย่างเดียวเสีย 4–⟦5⟧ ข้อ ;; calc [e2e_manual_review.json :: niti :: naive :: correct] - [e2e_manual_review.json :: niti :: N2 :: correct] | d
+REPORT.md ;; **ยืนยันด้วยคำถามใหม่ ⟦120⟧ ข้อต่อชุด** [R37] ;; v e2e_big_scores.json :: football :: n | d
+REPORT.md ;; โดยตัด ⟦60⟧ ข้อเดิมออก ;; v e2e_scores.json :: football :: n | d
+REPORT.md ;; แย่ลงชัดบน covid-qa (⟦−0.060⟧, CI −0.104 ถึง −0.020) ;; v e2e_big_scores.json :: covid-qa :: N2 − naive :: 0 | .3f
+REPORT.md ;; แย่ลงชัดบน covid-qa (−0.060, CI ⟦−0.104⟧ ถึง −0.020) ;; v e2e_big_scores.json :: covid-qa :: N2 − naive :: 1 | .3f
+REPORT.md ;; แย่ลงชัดบน covid-qa (−0.060, CI −0.104 ถึง ⟦−0.020⟧) ;; v e2e_big_scores.json :: covid-qa :: N2 − naive :: 2 | .3f
