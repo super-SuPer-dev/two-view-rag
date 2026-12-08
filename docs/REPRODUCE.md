@@ -1,73 +1,124 @@
-# ทำซ้ำผลบนเครื่องใหม่
+# คู่มือรันการทดลองซ้ำทั้งชุด (`Group 1 – Group 7`)
 
-สิ่งที่อยู่ใน git: สคริปต์, ผลทุกตัว (`results/*.json`), log, รายงาน; **ไม่อยู่ใน git** (`.gitignore`): `data/` (195 MB), `results/emb_cache/` (13 GB), `*.pt`, `*.pkl`, `*.parquet`
-ผลทุกตัวใน `RESULTS.md` อ่านจาก `results/*.json` ได้โดยไม่ต้องรันอะไร (`tools/collect_results.py`) — ไฟล์นี้สำหรับ**รันใหม่**
+ทุกคำสั่งด้านล่างรันจากโฟลเดอร์ `benchmarks/std_rag_bench/` (สามารถรันได้ทั้งบน Windows `.venv\Scripts\python.exe` และ Linux/macOS `.venv/bin/python`)  
+สำหรับผลลัพธ์ตัวเลขสรุปทั้งหมดของแต่ละกลุ่ม ดูได้ใน [`docs/EXPERIMENTS.md`](EXPERIMENTS.md)
 
-โครงสร้าง: สคริปต์การทดลองอยู่ใน `exp/<กลุ่ม>/` (รายการ + หัวข้อ R ใน `exp/README.md`), helper ใน `tools/`, log ใน `logs/`
-— รันจาก `std_rag_bench/` เสมอ เช่น `.venv/Scripts/python.exe exp/07_std_pipeline/std_pipeline.py`; ชื่อสคริปต์ในตารางข้างล่างหาตำแหน่งได้จาก `exp/README.md`
+---
 
-## 1. Environment (2 ตัว, uv + Python 3.12)
+## 0. เตรียม Environment และข้อมูล
 
-| venv | สร้างด้วย | ใช้กับ |
-|---|---|---|
-| `std_rag_bench/.venv` | `uv sync` ใน `std_rag_bench/` (sentence-transformers, transformers ≥ 4.48, bm25s, pythainlp; torch จาก index cu128 ของ `../pyproject.toml`) | `run_bench.py`, `prep_chunk_data.py`, `*_score.py`, `insent_eval.py`, `std_pipeline.py`, `rerank_*.py`, `stage_diag.py`, `covid_drop.py`, helper (`collect_results.py`, `todo.py`) |
-| `paper_repro/.venv` | `uv sync` ใน `paper_repro/` (**transformers 4.43.4** — jina-v2 / jina-v3 / nomic ใช้ `trust_remote_code` ซึ่งพังใน transformers 5) | สคริปต์อื่นทั้งหมดที่ encode ด้วยโมเดล embedding (ดูภาคผนวกของ `REPORT.md`) |
+### สร้าง Python Environments (แยก 2 ตัว)
 
-GPU ที่ใช้: RTX 5070 Ti (Blackwell sm_120) ต้องใช้ torch ที่ build กับ CUDA 12.8 ขึ้นไป; โมเดลดาวน์โหลดจาก Hugging Face ครั้งแรกที่รัน
-ครบวงจร (LLM): LM Studio ที่ `localhost:1234` โหลด `qwen3.8-27b` (temperature 0, ปิด reasoning — ตั้งใน `e2e_rag.py`)
+แยกด้วย [`uv`](https://docs.astral.sh/uv/) เพราะโมเดลตระกูล Jina/Nomic (`jina-v2`, `jina-v3`, `nomic-v1.5`) ใช้ `trust_remote_code` บน `transformers==4.43.4` ส่วน Cross-Encoder, BM25 (`bm25s`), และ `SitEmb-Qwen3` ต้องใช้ `transformers>=4.48`:
 
-## 2. ข้อมูล (`data/`)
+```bash
+# 1) Core benchmark + Rerankers + SitEmb-8B
+cd benchmarks/std_rag_bench
+uv sync
 
-| ไฟล์ | ที่มา | สคริปต์ที่สร้าง |
-|---|---|---|
-| `qasper_*.parquet`, `nitibench_*.parquet`, `wangchanx_train.parquet` | Hugging Face (Qasper, NitiBench, WangchanX-Legal) | `run_bench.py` (ดาวน์โหลด) |
-| `qasper_chunk.json`, `niti_chunk.json` | แปลงจาก parquet ข้างบน | `prep_chunk_data.py` |
-| `conteb/*.parquet` | ConTEB (Conti et al.) จาก Hugging Face (parquet API; esg-reports / us_constitution ใช้ไฟล์ดิบ split test เพราะ parquet API ให้ข้อความ error — REPORT หัวข้อ 8 ข้อ 5) | `build_data.py` |
-| `conteb.json`, `conteb_heldout.json`, `conteb_extra.json`, `conteb_groupD.json` | แปลงจาก ConTEB | `build_data.py` |
-| `crawler.json` | macja/CRAwLeR-PL, CRAwLeR-DK | `build_data.py` |
-| `wangchanx_heldout.json` | คำถาม WangchanX ที่ใช้เป็น held-out | `build_data.py` (ต้องมี parquet ของ run_bench.py ก่อน) |
-| `e2e_refs.json` | คำตอบอ้างอิงของ covid-qa / NitiBench สำหรับให้คะแนนคำตอบ LLM | `build_data.py` |
-
-สร้างทุกไฟล์: `run_bench.py` (parquet ของ Qasper / NitiBench / WangchanX) → `prep_chunk_data.py` → `build_data.py` (ที่เหลือ; ไม่ต้องใช้ไลบรารี `datasets`)
-ตรวจ: `build_data.py check` สร้างใหม่ในโฟลเดอร์ชั่วคราวแล้วเทียบ sha256 กับ `data_manifest.txt` — **ไฟล์ .json ทั้ง 7 ตรงทุกไบต์** (ตรวจ 2026-11-28),
-parquet ของ esg-reports / us_constitution ตรงที่เนื้อหา (เดิมเขียนด้วย `datasets.to_parquet`); `data_manifest.py check` ตรวจไฟล์ใน `data/` ทั้งหมด
-
-## 3. Cache (`results/emb_cache/`)
-
-ไม่ต้องสร้างแยก: สคริปต์ส่วนใหญ่เรียก `cached(tag, fn)` (`fusion3.py`, `threeway.py`, `zpool.py`, `prefix_baseline.py`) ซึ่ง encode แล้วเก็บ `.pt` เมื่อยังไม่มี
-— รันสคริปต์ของหัวข้อไหน cache ของหัวข้อนั้นจะถูกสร้างเอง (เวลาที่ใช้ดูในหัวข้อของ `RESULTS.md`)
-แต่มีลำดับที่ต้องรันก่อน:
-
-```
-embedding ของ jina-v3 (J3) ทุกชุด   ← fusion3.py / threeway.py / zpool.py / groupD.py / crawler_eval.py / big_j3.py (paper_repro venv)
-  → std_pipeline_prep.py            (paper_repro venv)  stdpipe_<tag>.pkl: chunk, หัวเอกสาร, ±32, dense top-100   [R48, R49]
-  → std_pipeline.py                 (std venv, GPU)     stdpipe_rr_<tag>.pkl: คะแนน reranker 4 แบบ               ~73 นาที
-  → rerank_long.py                  (std venv, GPU)     stdpipe_rr1024_<tag>.pkl: คะแนนใหม่ของคู่ที่ยาวเกิน 512
-  → stage_diag.py / rerank_fusion.py [1024]  (std venv, CPU)                                                 [R51]
-  → std_pipeline_e2e.py [2]         (paper_repro venv, LM Studio)  คำตอบ LLM                                   ~27–67 นาที
-  → std_pipeline_score.py [2]       (std venv)
-e2e_rag.py → e2e_big.py → e2e_big_score.py   (คำตอบ LLM ของ [R26, R37]; std_pipeline_e2e.py ใช้คำตอบเหล่านี้เป็น cache)
+# 2) Jina / Nomic Embedding models (pinned transformers==4.43.4)
+cd ../paper_repro
+uv sync
 ```
 
-## 4. หลังได้ผลใหม่
+- **GPU ที่ใช้รายงานผล:** RTX 5070 Ti 16 GB (PyTorch CUDA 12.8 index ใน `pyproject.toml`)
+- **LLM สำหรับ Group 5 และ Group 6:** เปิด LM Studio ที่ `localhost:1234` โหลด `qwen3.8-27b` (`temperature=0`, ปิด reasoning)
 
-`RESULTS.md` / `REPORT.md` / `MEASUREMENTS.md` / `TODO.md` **สร้างอัตโนมัติ อย่าแก้ตรงๆ** — ต้นฉบับอยู่ใน `docs_src/` (ดู `docs.py` และ `../CLAUDE.md`)
+### ดาวน์โหลดและเตรียมข้อมูล (`data/`)
 
+```bash
+cd benchmarks/std_rag_bench
+.venv/Scripts/python.exe exp/01_baseline/run_bench.py          # ดาวน์โหลด Qasper, NitiBench, WangchanX
+.venv/Scripts/python.exe exp/01_baseline/prep_chunk_data.py    # สร้าง qasper_chunk.json, niti_chunk.json
+.venv/Scripts/python.exe tools/build_data.py                   # สร้างชุด ConTEB, CRAwLeR-DK, held-out splits
+.venv/Scripts/python.exe tools/data_manifest.py check          # ตรวจ SHA-256 กับ data_manifest.txt
 ```
-.venv/Scripts/python.exe tools/docs.py refresh        # RESULTS.md + REPORT.md จาก docs_src/ + results/*.json, แล้ว collect_results.py + TODO.md
-.venv/Scripts/python.exe tools/docs.py check          # ต้นฉบับ ↔ ไฟล์ผลตรงกันไหม
-.venv/Scripts/python.exe tools/docs.py status         # ตอนนี้ถึงไหน
+
+*(หมายเหตุ: ถ้าแคชโมเดลและข้อมูลไว้ในเครื่องครบแล้ว สามารถตั้งค่า `HF_HUB_OFFLINE=1` ก่อนรันทุกคำสั่งได้)*
+
+---
+
+## 1. รันการทดลองแยกตาม 7 กลุ่มหลัก
+
+### Group 1 — Diagnosis of Late Chunking
+```bash
+../paper_repro/.venv/Scripts/python.exe exp/01_baseline/diag_late_niti.py
+../paper_repro/.venv/Scripts/python.exe exp/01_baseline/diag_late_niti_models.py
+../paper_repro/.venv/Scripts/python.exe exp/01_baseline/size_sweep.py
+../paper_repro/.venv/Scripts/python.exe exp/03_conteb_fusion/conteb_eval.py
 ```
 
-## 5. การทดลองเทียบงานล่าสุดปี 2025–2026 และส่วนต่อยอดนำร่อง (`[R67–R72]`)
+### Group 2 — Bounded Context (`N2`) & Dual-View `z-max`
+```bash
+../paper_repro/.venv/Scripts/python.exe exp/03_conteb_fusion/head_local.py
+../paper_repro/.venv/Scripts/python.exe exp/03_conteb_fusion/fusion3.py
+../paper_repro/.venv/Scripts/python.exe exp/03_conteb_fusion/fusion_topn.py
+../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/zpool.py
+../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/groupD.py
+../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/crawler_eval.py
+../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/strong_models.py
+../paper_repro/.venv/Scripts/python.exe exp/06_analysis/corpus_select.py
+../paper_repro/.venv/Scripts/python.exe exp/06_analysis/validate_rule.py
+```
 
-สคริปต์ทั้งหมดในกลุ่มนี้ตั้งค่า `HF_HUB_OFFLINE=1` โดยใช้ข้อมูลและโมเดลที่แคชไว้ในเครื่องอยู่แล้ว (ไม่ดาวน์โหลดเพิ่ม):
+### Group 3 — Standard Hybrid + Cross-Encoder Pipeline (22 Datasets)
+```bash
+../paper_repro/.venv/Scripts/python.exe exp/07_std_pipeline/std_pipeline_prep.py
+.venv/Scripts/python.exe exp/07_std_pipeline/std_pipeline.py
+.venv/Scripts/python.exe exp/07_std_pipeline/rerank_long.py
+.venv/Scripts/python.exe exp/07_std_pipeline/rerank_fusion.py 1024
+.venv/Scripts/python.exe exp/07_std_pipeline/rerank_confirm.py
+.venv/Scripts/python.exe exp/07_std_pipeline/dense_ablation.py
+.venv/Scripts/python.exe exp/07_std_pipeline/dense_confirm_gte.py
+```
 
-| หัวข้อ | สคริปต์ | venv ที่ใช้ | ไฟล์ผลลัพธ์ | หมายเหตุ |
-|---|---|---|---|---|
-| `R67` | `exp/05_rule_extend/sitemb_eval.py` | `std_rag_bench/.venv` | `results/sitemb_eval_c1536.json` | เทียบ `SitEmb-v1.5-Qwen3` 4-bit (ต้องใช้ transformers ≥ 4.48 / bitsandbytes) |
-| `R68` | `exp/06_analysis/frag_repro.py` | `paper_repro/.venv` | `results/fragmentation_repro.json` | ทำซ้ำ *Evidence Fragmentation* + เทียบ 6 ชุดบน `jina-v3` |
-| `R69` | `exp/05_rule_extend/beyondfinal_eval.py` | `paper_repro/.venv` | `results/beyondfinal_repro.json` | ทำซ้ำ *Beyond the Final Embedding* + `Late-BF` |
-| `R70` | `exp/05_rule_extend/n2_beyondfinal.py` | `paper_repro/.venv` | `results/n2_beyondfinal.json` | ผสาน `N2 + BeyondFinal` แบบท่า A (2×) และท่า B (`N2-BF`) |
-| `R71` | `exp/05_rule_extend/n2_upgrades.py` | `paper_repro/.venv` | `results/n2_upgrades.json` | อัปเกรด `z(n, N2)`: `Sub-Chunk N2`, `Auto-Gate`, `Pruned SQ4` |
-| `R72` | `exp/05_rule_extend/autogate_fast.py` | `paper_repro/.venv` | `results/autogate_fast.json` | เทียบ 5 วิธีเร่งความเร็ว `Auto-Gate Stage-2` (`Disk SQ4 mmap` ฯลฯ) |
+### Group 4 — Chunking Robustness (17 Configs) & Boundary Ceiling
+```bash
+../paper_repro/.venv/Scripts/python.exe exp/08_chunking/chunk_robust.py
+.venv/Scripts/python.exe exp/08_chunking/chunk_rerank.py
+.venv/Scripts/python.exe exp/08_chunking/chunk_rerank_ext.py
+../paper_repro/.venv/Scripts/python.exe exp/06_analysis/qes_chunker.py
+```
+
+### Group 5 — End-to-End LLM Answer Quality
+*(ต้องเปิด LM Studio โหลด `qwen3.8-27b` ไว้ที่ `localhost:1234`)*
+```bash
+../paper_repro/.venv/Scripts/python.exe exp/04_e2e/e2e_rag.py
+../paper_repro/.venv/Scripts/python.exe exp/04_e2e/e2e_big.py
+../paper_repro/.venv/Scripts/python.exe exp/04_e2e/e2e_more.py
+.venv/Scripts/python.exe exp/04_e2e/e2e_big_score.py
+```
+
+### Group 6 — System Cost & Real-World Latency
+```bash
+../paper_repro/.venv/Scripts/python.exe exp/06_analysis/cost_bench.py
+.venv/Scripts/python.exe exp/07_std_pipeline/latency_bench.py
+.venv/Scripts/python.exe exp/07_std_pipeline/latency_light.py
+```
+
+### Group 7 — 2025–2026 SOTA Comparisons & Pilot Auto-Gate Extension
+```bash
+.venv/Scripts/python.exe exp/05_rule_extend/insent_eval.py
+.venv/Scripts/python.exe exp/05_rule_extend/sitemb_eval.py
+../paper_repro/.venv/Scripts/python.exe exp/06_analysis/frag_repro.py
+../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/beyondfinal_eval.py
+../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/n2_beyondfinal.py
+../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/n2_upgrades.py
+../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/autogate_fast.py
+```
+
+---
+
+## 2. ตรวจสอบความตรงของรายงานกับไฟล์ผลลัพธ์ JSON (0 GPU)
+
+ตัวเลขในรายงานเชื่อมกับ `results/*.json` โดยอัตโนมัติ — ตรวจสอบได้ตลอดเวลาในไม่กี่วินาที:
+
+```bash
+.venv/Scripts/python.exe tools/docs.py check
+```
+
+ถ้าแก้ไขผลลัพธ์ใหม่ ให้สร้างเอกสารและตารางใหม่ด้วย:
+```bash
+.venv/Scripts/python.exe tools/docs.py refresh
+.venv/Scripts/python.exe tools/docs.py check
+```
