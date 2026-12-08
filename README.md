@@ -82,21 +82,35 @@ two-view-rag/
     ├── paper_repro/           # Pinned transformers==4.43.4 env for Jina/Nomic models
     ├── gralc_repro/           # GraLC-RAG reproduction summary referenced by REPORT.md
     └── std_rag_bench/         # Complete experiment scripts, tools/, docs_src/, results/*.json
+├── pyproject.toml             # uv / PEP 621 project config (extras: [hf], [jina], [dev])
+└── requirements.txt           # Standard pip fallback dependencies
 ```
 
 ---
 
 ## Quick Start
 
-### 1. Run Unit Tests & Synthetic Demo (CPU, zero downloads)
+### 1. Setup & Run Unit Tests / Synthetic Demo (CPU, zero downloads)
+
+#### Option A — Using `uv` (Recommended)
 
 ```bash
-pip install -e .
+uv sync
+uv run python -m unittest discover -s tests -v
+uv run python examples/demo_synthetic.py
+```
+
+#### Option B — Standard Python (`venv` + `pip`)
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
+pip install -e .                   # or: pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python examples/demo_synthetic.py
 ```
 
-*(Without `pip install -e .`, run with `PYTHONPATH=src`.)*
+*(Without editable install, prefix commands with `PYTHONPATH=src`.)*
 
 ### 2. Minimal Python Usage
 
@@ -121,10 +135,16 @@ margins, use_n2_tokens = autogate_margin(s_naive_z, s_n2_z, top_m=10)
 
 ### 3. Run Real Offline Model Demo (`jina-embeddings-v3`)
 
-Requires HuggingFace weights cached locally and `transformers==4.43.4` (`benchmarks/paper_repro` env):
+Requires HuggingFace weights cached locally and `transformers==4.43.4` (`[jina]` extra):
 
 ```bash
-HF_HUB_OFFLINE=1 PYTHONPATH=src python examples/demo_jina_local.py
+# Using uv:
+uv sync --extra jina
+HF_HUB_OFFLINE=1 uv run python examples/demo_jina_local.py
+
+# Or with standard pip/venv:
+pip install -e ".[jina]"
+HF_HUB_OFFLINE=1 python examples/demo_jina_local.py
 ```
 
 ---
@@ -133,88 +153,98 @@ HF_HUB_OFFLINE=1 PYTHONPATH=src python examples/demo_jina_local.py
 
 ### Step 0: Environments & Verified Datasets
 
-Two [`uv`](https://docs.astral.sh/uv/) environments are separated intentionally because `jina-v2`/`jina-v3`/`nomic-embed` rely on `trust_remote_code` APIs compatible with `transformers==4.43.4`, whereas `bge-reranker` / `SitEmb-Qwen3` / `bm25s` require `transformers>=4.48`:
+Two environments are separated intentionally because `jina-v2`/`jina-v3`/`nomic-embed` rely on `trust_remote_code` APIs compatible with `transformers==4.43.4`, whereas `bge-reranker` / `SitEmb-Qwen3` / `bm25s` require `transformers>=4.48`:
 
+#### Primary Setup with `uv` (Recommended)
 ```bash
 cd benchmarks/std_rag_bench && uv sync
 cd ../paper_repro && uv sync
 ```
 
-Build and verify datasets from `benchmarks/std_rag_bench/` (using `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on Linux):
+#### Standard `venv` + `pip` Fallback
+```bash
+cd benchmarks/std_rag_bench
+python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Windows: .venv\Scripts\pip install -r requirements.txt
+cd ../paper_repro
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+*(For RTX 50-series Blackwell `sm_120` GPUs with `pip`, add `--extra-index-url https://download.pytorch.org/whl/cu128`.)*
+
+Build and verify datasets from `benchmarks/std_rag_bench/` (with `uv run python ...`, or `.venv/bin/python` / `.venv\Scripts\python.exe`):
 
 ```bash
-.venv/bin/python exp/01_baseline/run_bench.py          # Qasper, NitiBench, WangchanX parquets
-.venv/bin/python exp/01_baseline/prep_chunk_data.py    # qasper_chunk.json, niti_chunk.json
-.venv/bin/python tools/build_data.py                   # ConTEB + CRAwLeR-DK + held-out splits
-.venv/bin/python tools/data_manifest.py check          # Verify SHA-256 against data_manifest.txt
+uv run python exp/01_baseline/run_bench.py          # Qasper, NitiBench, WangchanX parquets
+uv run python exp/01_baseline/prep_chunk_data.py    # qasper_chunk.json, niti_chunk.json
+uv run python tools/build_data.py                   # ConTEB + CRAwLeR-DK + held-out splits
+uv run python tools/data_manifest.py check          # Verify SHA-256 against data_manifest.txt
 ```
 
 > **Hardware used in the report:** NVIDIA RTX 5070 Ti (16 GB VRAM, CUDA 12.8 PyTorch index) and LM Studio serving `qwen3.8-27b` at `localhost:1234` (temperature `0`, reasoning disabled) for Groups 5 and 6.
 
 ### Running Each Experiment Group
 
-Run from `benchmarks/std_rag_bench/` (see [`docs/REPRODUCE.md`](docs/REPRODUCE.md) for the complete script list):
+Run from `benchmarks/std_rag_bench/` (use `uv run python` for the main env and `uv run --project ../paper_repro python` or `../paper_repro/.venv/...` for Jina/Nomic scripts; see [`docs/REPRODUCE.md`](docs/REPRODUCE.md) for the complete script list):
 
 - **Group 1 — Late Chunking Diagnosis:**
   ```bash
-  ../paper_repro/.venv/bin/python exp/01_baseline/diag_late_niti.py
-  ../paper_repro/.venv/bin/python exp/03_conteb_fusion/conteb_eval.py
+  uv run --project ../paper_repro python exp/01_baseline/diag_late_niti.py
+  uv run --project ../paper_repro python exp/03_conteb_fusion/conteb_eval.py
   ```
 - **Group 2 — `N2` & `z-max` Core Retrieval:**
   ```bash
-  ../paper_repro/.venv/bin/python exp/03_conteb_fusion/head_local.py
-  ../paper_repro/.venv/bin/python exp/03_conteb_fusion/fusion3.py
-  ../paper_repro/.venv/bin/python exp/03_conteb_fusion/fusion_topn.py
-  ../paper_repro/.venv/bin/python exp/05_rule_extend/zpool.py
-  ../paper_repro/.venv/bin/python exp/05_rule_extend/groupD.py
-  ../paper_repro/.venv/bin/python exp/05_rule_extend/crawler_eval.py
-  ../paper_repro/.venv/bin/python exp/05_rule_extend/strong_models.py
+  uv run --project ../paper_repro python exp/03_conteb_fusion/head_local.py
+  uv run --project ../paper_repro python exp/03_conteb_fusion/fusion3.py
+  uv run --project ../paper_repro python exp/03_conteb_fusion/fusion_topn.py
+  uv run --project ../paper_repro python exp/05_rule_extend/zpool.py
+  uv run --project ../paper_repro python exp/05_rule_extend/groupD.py
+  uv run --project ../paper_repro python exp/05_rule_extend/crawler_eval.py
+  uv run --project ../paper_repro python exp/05_rule_extend/strong_models.py
   ```
 - **Group 3 — Standard Hybrid + Cross-Encoder Pipeline (22 sets):**
   ```bash
-  ../paper_repro/.venv/bin/python exp/07_std_pipeline/std_pipeline_prep.py
-  .venv/bin/python exp/07_std_pipeline/std_pipeline.py
-  .venv/bin/python exp/07_std_pipeline/rerank_long.py
-  .venv/bin/python exp/07_std_pipeline/rerank_fusion.py 1024
-  .venv/bin/python exp/07_std_pipeline/rerank_confirm.py
-  .venv/bin/python exp/07_std_pipeline/dense_ablation.py
-  .venv/bin/python exp/07_std_pipeline/dense_confirm_gte.py
+  uv run --project ../paper_repro python exp/07_std_pipeline/std_pipeline_prep.py
+  uv run python exp/07_std_pipeline/std_pipeline.py
+  uv run python exp/07_std_pipeline/rerank_long.py
+  uv run python exp/07_std_pipeline/rerank_fusion.py 1024
+  uv run python exp/07_std_pipeline/rerank_confirm.py
+  uv run python exp/07_std_pipeline/dense_ablation.py
+  uv run python exp/07_std_pipeline/dense_confirm_gte.py
   ```
 - **Group 4 — Chunking Robustness (17 configs) & Boundary Ceiling:**
   ```bash
-  ../paper_repro/.venv/bin/python exp/08_chunking/chunk_robust.py
-  .venv/bin/python exp/08_chunking/chunk_rerank.py
-  .venv/bin/python exp/08_chunking/chunk_rerank_ext.py
-  ../paper_repro/.venv/bin/python exp/06_analysis/qes_chunker.py
+  uv run --project ../paper_repro python exp/08_chunking/chunk_robust.py
+  uv run python exp/08_chunking/chunk_rerank.py
+  uv run python exp/08_chunking/chunk_rerank_ext.py
+  uv run --project ../paper_repro python exp/06_analysis/qes_chunker.py
   ```
 - **Group 5 — End-to-End LLM Answer Quality** *(requires LM Studio `qwen3.8-27b` at `localhost:1234`)*:
   ```bash
-  ../paper_repro/.venv/bin/python exp/04_e2e/e2e_rag.py
-  ../paper_repro/.venv/bin/python exp/04_e2e/e2e_big.py
-  ../paper_repro/.venv/bin/python exp/04_e2e/e2e_more.py
+  uv run --project ../paper_repro python exp/04_e2e/e2e_rag.py
+  uv run --project ../paper_repro python exp/04_e2e/e2e_big.py
+  uv run --project ../paper_repro python exp/04_e2e/e2e_more.py
   ```
 - **Group 6 — System Cost & Latency:**
   ```bash
-  ../paper_repro/.venv/bin/python exp/06_analysis/cost_bench.py
-  .venv/bin/python exp/07_std_pipeline/latency_bench.py
-  .venv/bin/python exp/07_std_pipeline/latency_light.py
+  uv run --project ../paper_repro python exp/06_analysis/cost_bench.py
+  uv run python exp/07_std_pipeline/latency_bench.py
+  uv run python exp/07_std_pipeline/latency_light.py
   ```
 - **Group 7 — 2025–2026 SOTA & Pilot `Auto-Gate` Extension:**
   ```bash
-  .venv/bin/python exp/05_rule_extend/insent_eval.py
-  .venv/bin/python exp/05_rule_extend/sitemb_eval.py
-  ../paper_repro/.venv/bin/python exp/06_analysis/frag_repro.py
-  ../paper_repro/.venv/bin/python exp/05_rule_extend/beyondfinal_eval.py
-  ../paper_repro/.venv/bin/python exp/05_rule_extend/n2_beyondfinal.py
-  ../paper_repro/.venv/bin/python exp/05_rule_extend/n2_upgrades.py
-  ../paper_repro/.venv/bin/python exp/05_rule_extend/autogate_fast.py
+  uv run python exp/05_rule_extend/insent_eval.py
+  uv run python exp/05_rule_extend/sitemb_eval.py
+  uv run --project ../paper_repro python exp/06_analysis/frag_repro.py
+  uv run --project ../paper_repro python exp/05_rule_extend/beyondfinal_eval.py
+  uv run --project ../paper_repro python exp/05_rule_extend/n2_beyondfinal.py
+  uv run --project ../paper_repro python exp/05_rule_extend/n2_upgrades.py
+  uv run --project ../paper_repro python exp/05_rule_extend/autogate_fast.py
   ```
 
 ### Offline Number Verification (0 GPU, <5 seconds)
 
 ```bash
 cd benchmarks/std_rag_bench
-.venv/bin/python tools/docs.py check   # Expected: ✓ ตรงทั้งหมด
+uv run python tools/docs.py check   # or: .venv/bin/python tools/docs.py check (Expected: ✓ ตรงทั้งหมด)
 ```
 
 ---

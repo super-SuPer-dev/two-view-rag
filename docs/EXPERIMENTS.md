@@ -47,11 +47,11 @@
 2. **หลักการออกแบบที่สรุปได้:** *"บริบทที่ดีที่สุดคือบริบทที่มีข้อมูลที่ chunk ขาด"* — ขาดข้อมูลต้นเอกสารต้องเห็นหัวเอกสาร, ขาดจาก chunk ข้างๆ ต้องเห็น `±32`, ถ้าครบในตัวไม่ต้องเติมบริบทเลย
 3. **Baseline มาตรฐาน (`QASPER` / `NitiBench`):** BGE-M3 ทำได้ดีที่สุดใน baseline เดี่ยว (`QASPER Recall@5 = 0.603`, `NitiBench MRR@10 = 0.741`) เหนือ BM25 (`0.485 / 0.617`) และ Hybrid RRF (`0.574 / 0.713`)
 
-**คำสั่งรันซ้ำ (จาก `benchmarks/std_rag_bench/`):**
+**คำสั่งรันซ้ำ (จาก `benchmarks/std_rag_bench/`, ใช้ `uv run` หรือ `.venv/Scripts/python.exe`):**
 ```bash
-.venv/Scripts/python.exe exp/01_baseline/run_bench.py
-../paper_repro/.venv/Scripts/python.exe exp/01_baseline/diag_late_niti.py
-../paper_repro/.venv/Scripts/python.exe exp/03_conteb_fusion/conteb_eval.py
+uv run python exp/01_baseline/run_bench.py
+uv run --project ../paper_repro python exp/01_baseline/diag_late_niti.py
+uv run --project ../paper_repro python exp/03_conteb_fusion/conteb_eval.py
 ```
 
 ---
@@ -86,13 +86,13 @@
 
 **คำสั่งรันซ้ำ:**
 ```bash
-../paper_repro/.venv/Scripts/python.exe exp/03_conteb_fusion/head_local.py
-../paper_repro/.venv/Scripts/python.exe exp/03_conteb_fusion/fusion3.py
-../paper_repro/.venv/Scripts/python.exe exp/03_conteb_fusion/fusion_topn.py
-../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/zpool.py
-../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/groupD.py
-../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/crawler_eval.py
-../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/strong_models.py
+uv run --project ../paper_repro python exp/03_conteb_fusion/head_local.py
+uv run --project ../paper_repro python exp/03_conteb_fusion/fusion3.py
+uv run --project ../paper_repro python exp/03_conteb_fusion/fusion_topn.py
+uv run --project ../paper_repro python exp/05_rule_extend/zpool.py
+uv run --project ../paper_repro python exp/05_rule_extend/groupD.py
+uv run --project ../paper_repro python exp/05_rule_extend/crawler_eval.py
+uv run --project ../paper_repro python exp/05_rule_extend/strong_models.py
 ```
 
 ---
@@ -132,13 +132,13 @@
 
 **คำสั่งรันซ้ำ:**
 ```bash
-../paper_repro/.venv/Scripts/python.exe exp/07_std_pipeline/std_pipeline_prep.py
-.venv/Scripts/python.exe exp/07_std_pipeline/std_pipeline.py
-.venv/Scripts/python.exe exp/07_std_pipeline/rerank_long.py
-.venv/Scripts/python.exe exp/07_std_pipeline/rerank_fusion.py 1024
-.venv/Scripts/python.exe exp/07_std_pipeline/rerank_confirm.py
-.venv/Scripts/python.exe exp/07_std_pipeline/dense_ablation.py
-.venv/Scripts/python.exe exp/07_std_pipeline/dense_confirm_gte.py
+uv run --project ../paper_repro python exp/07_std_pipeline/std_pipeline_prep.py
+uv run python exp/07_std_pipeline/std_pipeline.py
+uv run python exp/07_std_pipeline/rerank_long.py
+uv run python exp/07_std_pipeline/rerank_fusion.py 1024
+uv run python exp/07_std_pipeline/rerank_confirm.py
+uv run python exp/07_std_pipeline/dense_ablation.py
+uv run python exp/07_std_pipeline/dense_confirm_gte.py
 ```
 
 ---
@@ -160,10 +160,10 @@
 
 **คำสั่งรันซ้ำ:**
 ```bash
-../paper_repro/.venv/Scripts/python.exe exp/08_chunking/chunk_robust.py
-.venv/Scripts/python.exe exp/08_chunking/chunk_rerank.py
-.venv/Scripts/python.exe exp/08_chunking/chunk_rerank_ext.py
-../paper_repro/.venv/Scripts/python.exe exp/06_analysis/qes_chunker.py
+uv run --project ../paper_repro python exp/08_chunking/chunk_robust.py
+uv run python exp/08_chunking/chunk_rerank.py
+uv run python exp/08_chunking/chunk_rerank_ext.py
+uv run --project ../paper_repro python exp/06_analysis/qes_chunker.py
 ```
 
 ---
@@ -191,9 +191,9 @@
 
 **คำสั่งรันซ้ำ (ต้องเปิด LM Studio `qwen3.8-27b` ที่ `localhost:1234`):**
 ```bash
-../paper_repro/.venv/Scripts/python.exe exp/04_e2e/e2e_rag.py
-../paper_repro/.venv/Scripts/python.exe exp/04_e2e/e2e_big.py
-../paper_repro/.venv/Scripts/python.exe exp/04_e2e/e2e_more.py
+uv run --project ../paper_repro python exp/04_e2e/e2e_rag.py
+uv run --project ../paper_repro python exp/04_e2e/e2e_big.py
+uv run --project ../paper_repro python exp/04_e2e/e2e_more.py
 ```
 
 ---
@@ -219,9 +219,9 @@
 
 **คำสั่งรันซ้ำ:**
 ```bash
-../paper_repro/.venv/Scripts/python.exe exp/06_analysis/cost_bench.py
-.venv/Scripts/python.exe exp/07_std_pipeline/latency_bench.py
-.venv/Scripts/python.exe exp/07_std_pipeline/latency_light.py
+uv run --project ../paper_repro python exp/06_analysis/cost_bench.py
+uv run python exp/07_std_pipeline/latency_bench.py
+uv run python exp/07_std_pipeline/latency_light.py
 ```
 
 ---
@@ -251,13 +251,13 @@
 
 **คำสั่งรันซ้ำ:**
 ```bash
-.venv/Scripts/python.exe exp/05_rule_extend/insent_eval.py
-.venv/Scripts/python.exe exp/05_rule_extend/sitemb_eval.py
-../paper_repro/.venv/Scripts/python.exe exp/06_analysis/frag_repro.py
-../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/beyondfinal_eval.py
-../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/n2_beyondfinal.py
-../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/n2_upgrades.py
-../paper_repro/.venv/Scripts/python.exe exp/05_rule_extend/autogate_fast.py
+uv run python exp/05_rule_extend/insent_eval.py
+uv run python exp/05_rule_extend/sitemb_eval.py
+uv run --project ../paper_repro python exp/06_analysis/frag_repro.py
+uv run --project ../paper_repro python exp/05_rule_extend/beyondfinal_eval.py
+uv run --project ../paper_repro python exp/05_rule_extend/n2_beyondfinal.py
+uv run --project ../paper_repro python exp/05_rule_extend/n2_upgrades.py
+uv run --project ../paper_repro python exp/05_rule_extend/autogate_fast.py
 ```
 
 ---

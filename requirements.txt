@@ -1,0 +1,5 @@
+# Core dependencies (matching pyproject.toml)
+# For full HF/reranker support:  pip install -e ".[hf]"
+# For Jina/Nomic cached demos:   pip install -e ".[jina]"
+numpy>=1.26
+torch>=2.3

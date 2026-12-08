@@ -7,7 +7,7 @@ name = "two-view-rag"
 version = "1.0.0"
 description = "Two Views of a Chunk: Bounded Context (N2) + z-max/z-sum RAG without LLMs or Fine-Tuning"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
 dependencies = [
     "numpy>=1.26",
@@ -16,11 +16,27 @@ dependencies = [
 
 [project.optional-dependencies]
 hf = [
-    "transformers>=4.43.4",
+    "transformers>=4.48",
     "sentence-transformers>=3.0",
     "bm25s",
     "pythainlp",
 ]
+jina = [
+    "transformers==4.43.4",
+    "einops",
+]
+dev = [
+    "pytest>=8.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+# Optional CUDA 12.8 index for RTX 50-series (Blackwell sm_120) GPUs:
+# [[tool.uv.index]]
+# name = "pytorch-cu128"
+# url = "https://download.pytorch.org/whl/cu128"
+# explicit = true
+#
+# [tool.uv.sources]
+# torch = { index = "pytorch-cu128" }
