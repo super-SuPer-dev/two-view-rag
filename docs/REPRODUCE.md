@@ -53,7 +53,7 @@ uv run python tools/build_data.py                   # สร้างชุด C
 uv run python tools/data_manifest.py check          # ตรวจ SHA-256 กับ data_manifest.txt
 ```
 
-*(หมายเหตุ: ถ้าแคชโมเดลและข้อมูลไว้ในเครื่องครบแล้ว สามารถตั้งค่า `HF_HUB_OFFLINE=1` ก่อนรันทุกคำสั่งได้)*
+*(หมายเหตุ: ถ้าแคชโมเดลและข้อมูลไว้ในเครื่องครบแล้ว ให้ตั้งค่า `HF_HUB_OFFLINE=1` ก่อนรันทุกคำสั่ง — บน Linux/macOS ใช้ `export HF_HUB_OFFLINE=1`, บน Windows PowerShell ใช้ `$env:HF_HUB_OFFLINE="1"`)*
 
 ---
 

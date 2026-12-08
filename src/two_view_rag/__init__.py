@@ -28,16 +28,26 @@ from .fusion import (
     zmax_full,
     zmax_sampled,
 )
+from .retriever import (
+    SearchResult,
+    TwoViewRetriever,
+    chunk_by_paragraphs,
+    chunk_document,
+)
 
 __all__ = [
     "ChunkSpan",
     "DiskSQ4TokenStore",
+    "SearchResult",
     "TwoViewEncoder",
+    "TwoViewRetriever",
     "autogate_margin",
     "build_hl_pool_sequence",
     "build_hl_rerank_text",
     "build_n2_rerank_text",
     "build_n2_sequence",
+    "chunk_by_paragraphs",
+    "chunk_document",
     "confidence_gate_skip",
     "pack_uint4",
     "rerank_fuse",

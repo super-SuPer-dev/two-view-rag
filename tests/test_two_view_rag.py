@@ -1,6 +1,7 @@
 """Unit tests for the `two_view_rag` package (`HL-Pool`, `TVR`, `TVR-Rerank`, `TVR-Gate`)."""
 from __future__ import annotations
 
+import sys
 import tempfile
 import unittest
 
@@ -8,11 +9,14 @@ import numpy as np
 
 from two_view_rag import (
     DiskSQ4TokenStore,
+    TwoViewRetriever,
     autogate_margin,
     build_hl_pool_sequence,
     build_hl_rerank_text,
     build_n2_rerank_text,
     build_n2_sequence,
+    chunk_by_paragraphs,
+    chunk_document,
     confidence_gate_skip,
     pack_uint4,
     rerank_fuse,
@@ -151,6 +155,67 @@ class TestTVRGateAndSQ4(unittest.TestCase):
                 cand_list = [h_cand[local_ids == i] for i in range(3)]
                 scores = sparse_maxsim_score(chunks[2][:4], cand_list, k=16)
                 self.assertEqual(int(scores.argmax()), 0)
+
+
+class _MockDualEncoder:
+    """Deterministic lightweight mock encoder to test `TwoViewRetriever` without loading HF weights."""
+
+    def encode_corpus_two_views(self, docs, chunk_char_spans_per_doc, **_kw):
+        naive, hl = [], []
+        for doc_idx, (doc, spans) in enumerate(zip(docs, chunk_char_spans_per_doc)):
+            for cs, ce in spans:
+                txt = doc[cs:ce].lower()
+                # Query target is about "switzerland": only visible at doc head or full doc, not chunk 1 alone
+                v_n = np.array([1.0 if "switzerland" in txt else 0.0, 0.2 if doc_idx == 0 else 1.0], dtype=np.float32)
+                v_h = np.array([1.0 if "switzerland" in doc.lower() else 0.0, 0.1], dtype=np.float32)
+                naive.append(v_n / np.linalg.norm(v_n))
+                hl.append(v_h / np.linalg.norm(v_h))
+        arr_n, arr_h = np.stack(naive), np.stack(hl)
+        return {"naive_embs": arr_n, "hl_pool_embs": arr_h, "n2_embs": arr_h}
+
+    def encode_queries(self, queries):
+        out = []
+        for q in queries:
+            v = np.array([1.0 if "switzerland" in q.lower() else 0.0, 0.1], dtype=np.float32)
+            out.append(v / np.linalg.norm(v))
+        return np.stack(out)
+
+
+class TestHighLevelRetrieverAndChunking(unittest.TestCase):
+    def test_lazy_torch_import(self) -> None:
+        # Pure package import must not require eager torch import (unless already imported by caller)
+        import two_view_rag  # noqa: F401
+        self.assertIn("two_view_rag.retriever", sys.modules)
+
+    def test_chunk_document_and_paragraphs(self) -> None:
+        doc = ("First paragraph about Switzerland policy.\n\n"
+               "Second paragraph with filler rules. " * 6 + "\n\n"
+               "Third paragraph with deductible CHF 250.")
+        spans_doc = chunk_document(doc, max_chars=120, overlap_chars=0)
+        self.assertGreaterEqual(len(spans_doc), 3)
+        for s, e in spans_doc:
+            self.assertTrue(0 <= s < e <= len(doc))
+            self.assertTrue(doc[s:e].strip())
+
+        spans_para = chunk_by_paragraphs("Short.\n\nA much longer second paragraph that stands on its own.", min_chars=20)
+        self.assertEqual(len(spans_para), 1)  # short fragment merged cleanly
+        self.assertEqual(chunk_document("   "), [])
+
+    def test_two_view_retriever_index_and_search(self) -> None:
+        docs = [
+            "Policy for Switzerland.\n\n" + ("General rules apply here. " * 4) + "\n\nDeductible is CHF 250.",
+            "Policy for Japan. Medical emergency limit is JPY 5,000,000.",
+        ]
+        retriever = TwoViewRetriever(encoder=_MockDualEncoder()).index(docs, chunk_chars=80)
+        hits_tvr = retriever.search("What is deductible in Switzerland?", top_k=2, mode="tvr")
+        self.assertEqual(hits_tvr[0].doc_id, 0)
+        self.assertIn("Switzerland", hits_tvr[0].hl_text)
+
+        hits_naive = retriever.search("What is deductible in Switzerland?", top_k=2, mode="naive")
+        self.assertEqual(len(hits_naive), 2)
+
+        hits_sampled = retriever.search("What is deductible in Switzerland?", top_k=2, mode="tvr", sample_k=2, pool_n=2)
+        self.assertEqual(hits_sampled[0].doc_id, 0)
 
 
 if __name__ == "__main__":

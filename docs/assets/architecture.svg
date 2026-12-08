@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Card background (readable on both light & dark GitHub themes) -->
+  <rect x="4" y="4" width="972" height="382" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#0f172a">Two-View RAG Architecture (Training-Free &amp; LLM-Free)</text>
+  <text x="28" y="53" font-size="12" fill="#475569">Encode every chunk in two views (naive + HL-Pool), fuse per query with z-max (TVR), then choose your Stage-2 mode</text>
+
+  <!-- Stage labels -->
+  <rect x="24" y="68" width="446" height="24" rx="6" fill="#f1f5f9"/>
+  <text x="36" y="84" font-size="11.5" font-weight="700" fill="#334155">STAGE 1 — DUAL-VIEW INDEXING &amp; TVR RETRIEVAL (2x Dense Vectors)</text>
+
+  <rect x="488" y="68" width="468" height="24" rx="6" fill="#f1f5f9"/>
+  <text x="500" y="84" font-size="11.5" font-weight="700" fill="#334155">STAGE 2 — CHOOSE BY LATENCY &amp; INFRASTRUCTURE BUDGET</text>
+
+  <!-- Document / Chunks -->
+  <rect x="24" y="142" width="132" height="74" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="90" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Document</text>
+  <text x="90" y="188" text-anchor="middle" font-size="11" fill="#475569">Tokenized Chunks</text>
+  <text x="90" y="203" text-anchor="middle" font-size="10.5" fill="#64748b">(Fixed / Para / Sec)</text>
+
+  <!-- View 1: Naive -->
+  <rect x="192" y="106" width="174" height="68" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="279" y="127" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">View 1: naive (1x)</text>
+  <text x="279" y="144" text-anchor="middle" font-size="11" fill="#1e3a8a">[CLS] instr + chunk [SEP]</text>
+  <text x="279" y="160" text-anchor="middle" font-size="10.5" fill="#3b82f6">Sharp self-contained match</text>
+
+  <!-- View 2: HL-Pool -->
+  <rect x="192" y="188" width="174" height="80" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="279" y="209" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">View 2: HL-Pool (1x)</text>
+  <text x="279" y="226" text-anchor="middle" font-size="11" fill="#7c2d12">head(128) [SEP] -32 | chunk | +32</text>
+  <text x="279" y="242" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ea580c">Mean-pool CHUNK tokens only</text>
+  <text x="279" y="257" text-anchor="middle" font-size="10" fill="#9a3412">Rescues head &amp; neighbor context</text>
+
+  <!-- Query box -->
+  <rect x="24" y="290" width="132" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="90" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Query q</text>
+  <text x="90" y="334" text-anchor="middle" font-size="11" fill="#475569">Encode once</text>
+
+  <!-- TVR z-max box -->
+  <rect x="398" y="140" width="76" height="114" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="436" y="172" text-anchor="middle" font-size="13.5" font-weight="800" fill="#047857">TVR</text>
+  <text x="436" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">z-max</text>
+  <text x="436" y="211" text-anchor="middle" font-size="10" fill="#047857">max(z_naive,</text>
+  <text x="436" y="224" text-anchor="middle" font-size="10" fill="#047857">z_HL)</text>
+  <text x="436" y="244" text-anchor="middle" font-size="9.5" fill="#059669">&lt; 1 ms</text>
+
+  <!-- Stage 2 Option A: TVR-Light -->
+  <rect x="514" y="106" width="442" height="72" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="530" y="128" font-size="12.5" font-weight="700" fill="#0f172a">Option A · TVR-Light (Zero-Latency Hybrid Upgrade)</text>
+  <text x="530" y="146" font-size="11" fill="#334155">BM25 + TVR (Dense-only swap) → RRF → Standard Cross-Encoder (chunk)</text>
+  <text x="530" y="164" font-size="10.5" font-weight="600" fill="#0369a1">Latency: +0.3 ms vs STD (+0.1% E2E) · 0 significant regressions (22 sets)</text>
+
+  <!-- Stage 2 Option B: TVR-Rerank -->
+  <rect x="514" y="192" width="442" height="78" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="530" y="214" font-size="12.5" font-weight="700" fill="#1e40af">Option B · TVR-Rerank (22-Dataset Verified Champion)</text>
+  <text x="530" y="232" font-size="11" fill="#1e3a8a">Cross-Encoder scores [chunk, HL-Pool text] → fuse via z-sum(c, HL-Pool)</text>
+  <text x="530" y="250" font-size="10.5" font-weight="600" fill="#1d4ed8">+8.9 (BGE) / +10.9 (GTE, 16/0 wins) · Insurance E2E: 19.2% → 99.2%</text>
+
+  <!-- Stage 2 Option C: TVR-Gate -->
+  <rect x="514" y="284" width="442" height="82" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="530" y="306" font-size="12.5" font-weight="700" fill="#15803d">Option C · TVR-Gate (Pilot: No Cross-Encoder, Beats 8B SOTA)</text>
+  <text x="530" y="324" font-size="11" fill="#14532d">Stage-1 margin(q) &gt; 0 ? HL-Tokens : Naive-Tokens → Disk SQ4 mmap Top-K</text>
+  <text x="530" y="342" font-size="10.5" font-weight="600" fill="#15803d">All-6: 78.11–78.65 in 3.13–4.54 ms · 2x VRAM (no token HNSW) · 0.57B model</text>
+  <text x="530" y="357" font-size="10" fill="#166534">Zero-Disk variant (BF16 K=20): 77.52 in 195–208 ms</text>
+
+  <!-- Arrows -->
+  <path d="M 156 168 L 190 142" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 156 190 L 190 222" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 366 140 L 396 174" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 366 226 L 396 208" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 156 319 L 436 319 L 436 256" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <path d="M 474 176 L 512 142" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 474 198 L 512 230" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 474 224 L 494 224 L 494 324 L 512 324" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

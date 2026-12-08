@@ -9,6 +9,8 @@
 Standard RAG retrieves chunks in isolation and fails when key entities sit at the document head or in a neighboring passage. Full-document **Late Chunking** solves incomplete chunks (`football`: `26.0 → 53.6`), yet causes within-document collapse on self-contained corpora (Thai `NitiBench`: `0.688 → 0.291`).  
 **`two-view-rag`** encodes two views per chunk — **`naive`** (chunk alone) and **`HL-Pool`** (Head-Local Contextual Pooling: head `128` + `±32` window, pooling *only* chunk tokens) — and fuses them per query without LLMs or fine-tuning (**`TVR`** in retrieval, **`TVR-Rerank`** in cross-encoder reranking).
 
+![Two-View RAG Architecture](docs/assets/architecture.svg)
+
 ---
 
 ## Key Results
@@ -25,31 +27,36 @@ Standard RAG retrieves chunks in isolation and fails when key entities sit at th
 
 ## Quick Start
 
-### Using `uv` (Recommended)
+### 1. Setup & Run Tests + CPU Demo (zero downloads)
 
+**Using `uv` (Recommended):**
 ```bash
 uv sync
 uv run python -m unittest discover -s tests -v
 uv run python examples/demo_synthetic.py
 ```
 
-### Standard Python (`venv` + `pip`)
-
+**Standard Python (`venv` + `pip`):**
 ```bash
 python -m venv .venv
-pip install -e .                   # or: pip install -r requirements.txt
+source .venv/bin/activate           # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+pip install -e .                    # or: pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python examples/demo_synthetic.py
 ```
 
-```python
-from two_view_rag import TwoViewEncoder, tvr_score
+### 2. Use in 4 Lines of Python (`TwoViewRetriever`)
 
-enc = TwoViewEncoder("jinaai/jina-embeddings-v3")
-corpus = enc.encode_corpus_two_views(docs, spans_per_doc, head_tokens=128, margin_tokens=32)
-q_embs = enc.encode_queries(queries)
-scores = tvr_score(q_embs @ corpus["naive_embs"].T, q_embs @ corpus["hl_pool_embs"].T)
+Requires an encoder dependency extra (`uv sync --extra jina` or `--extra hf`, or `pip install -e ".[jina]"`):
+
+```python
+from two_view_rag import TwoViewRetriever
+
+retriever = TwoViewRetriever("jinaai/jina-embeddings-v3").index(docs)
+hits = retriever.search("What is the windshield deductible in Switzerland?", top_k=3)
 ```
+
+*(See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for mode selection, low-level API, and `TVR-Gate` usage.)*
 
 ---
 
@@ -57,11 +64,11 @@ scores = tvr_score(q_embs @ corpus["naive_embs"].T, q_embs @ corpus["hl_pool_emb
 
 | Document | Contents |
 |---|---|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Mechanism diagram (`HL-Pool`, `TVR`, `TVR-Rerank`, `TVR-Gate`), full Python API, and offline `jina-v3` demo |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Decision guide (*which mode to use?*), high/low-level API, benchmark chart, offline `jina-v3` demo |
 | [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) | Consolidated thesis-ready results across **`Group 1 – Group 7`** + script traceability |
 | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | Full `uv` / `pip` setup & step-by-step commands to reproduce every experiment |
 | [`docs/ABSTRACT.md`](docs/ABSTRACT.md) | Bilingual abstract (Thai / English) |
-| [`docs/REPORT.md`](docs/REPORT.md) | Complete technical research report |
+| [`docs/REPORT.md`](docs/REPORT.md) | Archived full technical lab report (original chronological lab notation) |
 
 Verify all reported numbers against JSON artifacts locally (0 GPU, <5s):
 
@@ -75,13 +82,27 @@ cd benchmarks/std_rag_bench && uv run python tools/docs.py check
 
 ```text
 two-view-rag/
-├── src/two_view_rag/     # Standalone library (HL-Pool context, TVR fusion, TVR-Gate, encoder)
+├── src/two_view_rag/     # Library: TwoViewRetriever, HL-Pool, TVR fusion, TVR-Gate SQ4 mmap
 ├── examples/             # CPU synthetic demo & offline jina-v3 demo
 ├── tests/                # Unit tests (unittest)
-├── docs/                 # Architecture, Experiments (Group 1-7), Reproduce, Abstract, Report
+├── docs/                 # Architecture + Assets, Experiments (Group 1-7), Reproduce, Abstract, Report
 ├── benchmarks/           # Full benchmark & verification suite (std_rag_bench, paper_repro, gralc_repro)
 ├── pyproject.toml        # uv / PEP 621 config (extras: [hf], [jina], [dev])
 └── requirements.txt      # Standard pip fallback dependencies
 ```
 
-Developed for **CP413203 Special Topic in Advanced Computing (RAG)**, College of Computing, Khon Kaen University (2026). Licensed under [MIT](LICENSE).
+---
+
+## Citation
+
+Developed for **CP413203 Special Topic in Advanced Computing (RAG)**, Artificial Intelligence Program, College of Computing, Khon Kaen University (2026).
+
+```bibtex
+@misc{twoviewrag2026,
+  title  = {Two Views of a Chunk: Bounded Context (HL-Pool) and Dual-View Fusion (TVR) for RAG without LLMs or Fine-Tuning},
+  year   = {2026},
+  note   = {CP413203 Special Topic in Advanced Computing, College of Computing, Khon Kaen University}
+}
+```
+
+Released under the [MIT License](LICENSE).

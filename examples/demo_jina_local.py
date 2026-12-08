@@ -12,7 +12,7 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from two_view_rag import TwoViewEncoder, tvr_gate_margin, tvr_score, z_normalize
+from two_view_rag import TwoViewEncoder, TwoViewRetriever, tvr_gate_margin, tvr_score, z_normalize
 
 
 def main() -> None:
@@ -84,6 +84,12 @@ def main() -> None:
         print(f"  Naive    : id={p_n} ({chunk_labels[p_n]})")
         print(f"  HL-Pool  : id={p_2} ({chunk_labels[p_2]})")
         print(f"  TVR      : id={p_z} ({chunk_labels[p_z]}) | TVR-Gate margin={margins[qi]:+.3f} -> HL-Tok={bool(route_hl[qi])}")
+
+    print("\n--- High-Level 3-Line API Check (`TwoViewRetriever`) ---")
+    retriever = TwoViewRetriever(head_tokens=48, margin_tokens=24, encoder=enc).index(docs, chunk_chars=180)
+    top_hit = retriever.search(queries[1], top_k=1)[0]
+    print(f"Retriever top hit for Q2: doc={top_hit.doc_id} chunk={top_hit.chunk_id} score={top_hit.score:.3f}")
+    print(f"  chunk text : {top_hit.text[:75]!r}...")
 
 
 if __name__ == "__main__":
