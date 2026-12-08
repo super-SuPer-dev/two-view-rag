@@ -26,23 +26,23 @@
 
 ```bash
 python benchmarks/run_experiments.py all --dry-run   # ดูก่อนว่าจะรันคำสั่งอะไรบ้าง (ยังไม่รันจริง)
-python benchmarks/run_experiments.py all             # รันจริงทั้ง 92 ขั้น
+python benchmarks/run_experiments.py all             # รันจริงทั้ง 101 ขั้น
 ```
 
 `all` ทำทุกอย่างในคำสั่งเดียว ไม่ต้องรันอะไรก่อน:
 1. สร้าง env (ครั้งแรกเท่านั้น)
-2. ดาวน์โหลดและแปลงชุดข้อมูลลง `benchmarks/data/` แล้วตรวจ SHA-256 กับ `benchmarks/g0_data/data_manifest.txt` (Group 0, ขั้น 1–4)
+2. ดาวน์โหลดและแปลงชุดข้อมูลลง `benchmarks/data/` แล้วตรวจ SHA-256 กับ `benchmarks/g0_data/data_manifest.txt` (Group 0, ขั้น 1–5)
 3. รันการทดลองของ Group 1–7 ทีละขั้น ถ้าขั้นไหนล้มเหลว ตัวรันจะหยุดและบอกว่าเป็นขั้นไหน
 
 **ไม่มี LM Studio:** ใช้ `all --skip-llm`
 ตัวรันจะข้ามขั้นที่ต้องถาม LLM แล้วคัดลอกคำตอบ LLM ของการรันเดิมจาก [`docs/results/`](results/) มาใช้แทน
 ขั้นให้คะแนนที่ตามมาจึงยังรันได้ครบ (เวลาตอบของ LLM ใน Group 6 จะเป็นของเครื่องเดิม)
 
-**หยุดกลางทาง:** ทุกขั้นพิมพ์บรรทัดแบบ `[42/92] step 42  g3_std_pipeline/std_pipeline_prep` ก่อนรัน
+**หยุดกลางทาง:** ทุกขั้นพิมพ์บรรทัดแบบ `[43/101] step 43  g3_std_pipeline/std_pipeline_prep` ก่อนรัน
 แก้ปัญหาแล้วรันต่อจากขั้นนั้นได้ด้วย
 
 ```bash
-python benchmarks/run_experiments.py all --from 42                  # ด้วยเลขขั้น
+python benchmarks/run_experiments.py all --from 43                  # ด้วยเลขขั้น
 python benchmarks/run_experiments.py all --from std_pipeline_prep   # หรือด้วยชื่อสคริปต์
 ```
 

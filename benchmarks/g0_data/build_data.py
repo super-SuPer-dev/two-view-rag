@@ -43,18 +43,22 @@ MANIFEST = Path(__file__).with_name("data_manifest.txt")
 # esg-reports / us_constitution เดิมอยู่ในรายการด้วยแต่โหลดไม่ได้ (parquet API) จึงถูกข้าม → ย้ายไปอยู่ conteb_extra.json
 MAIN = ["football", "geography", "covid-qa", "insurance", "squad-conteb-eval", "narrative-qa", "mldr-conteb-eval"]
 HELDOUT = ["us-presidents", "scientists", "companies", "tech-qa", "maritime-qa", "physicists", "authors", "dates"]
-TEST_SPLIT = ["esg-reports", "us_constitution"]  # parquet API (split train) ให้ข้อความ error → ใช้ไฟล์ดิบ split test
+# parquet API (split train) ให้ข้อความ error → ใช้ไฟล์ดิบ split test ที่ revision ตรึงไว้ (คัดลอกทั้งไฟล์ ไบต์จึงตรงทุกเครื่อง)
+TEST_SPLIT = {
+    "esg-reports": "461968debf6376bb8313076034c19cc09439447f",
+    "us_constitution": "c6775ed4780ac2006b8038058e10910cbc2ac950",
+}
 
 
 # ---------- ต้นทาง ----------
-def hub_file(repo, path):
+def hub_file(repo, path, revision=None):
     """ไฟล์ดิบของ dataset repo บน Hugging Face — ใช้ cache ในเครื่องก่อน ถ้าไม่มีจึงดาวน์โหลด"""
     from huggingface_hub import hf_hub_download
     try:
-        return hf_hub_download(repo, path, repo_type="dataset", local_files_only=True)
+        return hf_hub_download(repo, path, repo_type="dataset", revision=revision, local_files_only=True)
     except Exception:  # noqa: BLE001
         print(f"  ดาวน์โหลด {repo}/{path}")
-        return hf_hub_download(repo, path, repo_type="dataset")
+        return hf_hub_download(repo, path, repo_type="dataset", revision=revision)
 
 
 def conteb_parquet(out_dir, name, cfg):
@@ -67,7 +71,7 @@ def conteb_parquet(out_dir, name, cfg):
     if src.exists() and out_dir != DATA:
         shutil.copy(src, p)
     elif name in TEST_SPLIT:
-        pd.read_parquet(hub_file(f"illuin-conteb/{name}", f"{cfg}/test-00000-of-00001.parquet")).to_parquet(p)
+        shutil.copyfile(hub_file(f"illuin-conteb/{name}", f"{cfg}/test-00000-of-00001.parquet", TEST_SPLIT[name]), p)
     else:
         url = f"https://huggingface.co/api/datasets/illuin-conteb/{name}/parquet/{cfg}/train/0.parquet"
         print(f"  ดาวน์โหลด {url}")
@@ -195,7 +199,7 @@ def check():
             print(f"  {'ตรงทุกไบต์' if ok else 'ไม่ตรง':10s} {name}")
         for n in TEST_SPLIT:  # parquet ที่เดิมเขียนด้วย datasets: เทียบเนื้อหา
             for cfg in ["documents", "queries"]:
-                new = pd.read_parquet(hub_file(f"illuin-conteb/{n}", f"{cfg}/test-00000-of-00001.parquet"))
+                new = pd.read_parquet(hub_file(f"illuin-conteb/{n}", f"{cfg}/test-00000-of-00001.parquet", TEST_SPLIT[n]))
                 old = pd.read_parquet(DATA / "conteb" / f"{n}_{cfg}.parquet")
                 ok = new.astype(str).equals(old.astype(str))
                 bad += not ok

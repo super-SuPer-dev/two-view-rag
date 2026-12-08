@@ -75,6 +75,7 @@ GROUP_TITLES = {
 # g5 e2e_rag writes, and g4 chunk_robust reads the output of g2 fusion / fusion2.
 STEPS: list[Step] = [
     # Group 0: data. run_bench.py downloads Qasper / NitiBench / WangchanX and reports the baselines.
+    Step(G0, "download_sources", env="hf"),
     Step(G0, "run_bench", ("all",), env="hf"),
     Step(G0, "prep_chunk_data", env="hf"),
     Step(G0, "build_data", env="hf"),
@@ -187,6 +188,15 @@ STEPS: list[Step] = [
     Step(G7, "n2_beyondfinal"),
     Step(G7, "n2_upgrades"),
     Step(G7, "autogate_fast"),
+    # Group 3, added 2026-12 (locked before running): a fully commercial-use pipeline (bge-m3 dense) and two new datasets
+    Step(G3, "dense_bgem3", ("encode",)),
+    Step(G3, "dense_bgem3", ("score",), env="hf"),
+    Step(G3, "dense_bgem3", ("eval",), env="hf"),
+    Step(G3, "fresh_data", ("fetch",), env="hf"),
+    Step(G3, "fresh_data", ("build",)),
+    Step(G3, "fresh_data", ("encode",)),
+    Step(G3, "fresh_data", ("score",), env="hf"),
+    Step(G3, "fresh_data", ("eval",), env="hf"),
 ]
 
 GROUPS = list(GROUP_TITLES)

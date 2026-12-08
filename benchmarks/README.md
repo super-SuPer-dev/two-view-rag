@@ -28,7 +28,7 @@ python benchmarks/run_experiments.py all                  # ทุกขั้�
 python benchmarks/run_experiments.py list                 # ดูทุกขั้น แยกตามกลุ่ม พร้อมเลขขั้นและ env
 python benchmarks/run_experiments.py data                 # เฉพาะ Group 0: เตรียมข้อมูล
 python benchmarks/run_experiments.py group 2              # เฉพาะกลุ่มเดียว
-python benchmarks/run_experiments.py all --from 42        # รันต่อจากขั้นที่ 42 (เลขจาก list)
+python benchmarks/run_experiments.py all --from 43        # รันต่อจากขั้นที่ 43 (เลขจาก list)
 python benchmarks/run_experiments.py all --from std_pipeline_prep   # หรือระบุชื่อสคริปต์
 python benchmarks/run_experiments.py script chunk_robust run football   # สคริปต์เดียว (อาร์กิวเมนต์ส่งต่อให้สคริปต์)
 ```
