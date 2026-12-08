@@ -1,6 +1,6 @@
-# Architecture, Decision Guide & Library API (`two-view-rag`)
+# Architecture & Decision Guide (`two-view-rag`)
 
-เอกสารนี้อธิบายสถาปัตยกรรม วิธีเลือกโหมดใช้งานจริง และตัวอย่างโค้ดของ **`two-view-rag`**:
+เอกสารนี้อธิบายสถาปัตยกรรมและวิธีเลือกโหมดใช้งานจริงของ **`two-view-rag`** (ตัวอย่างโค้ดอยู่ใน [`API.md`](API.md)):
 - **`HL-Pool`** (*Head-Local Contextual Pooling*) — มุมมองบริบทจำกัด (`head 128 + ±32`, mean-pool เฉพาะ token ของ chunk; ชื่อ key ดิบในไฟล์ผล JSON คือ `N2`)
 - **`TVR`** (*Two-View Retrieval*) — การรวมคะแนนด่านค้นระหว่าง `naive` กับ `HL-Pool` ด้วย per-query `z-max`
 - **`TVR-Light`** — โหมดเบาสำหรับระบบ Hybrid+Reranker เดิม (เปลี่ยนเฉพาะ Dense เป็น `TVR`)
@@ -35,104 +35,14 @@
    - **`tvr_score_sampled(..., sample_k=1000, pool_n=100)`**: รุ่นสำหรับคลังใหญ่ ประมาณ `(mean, std)` จากเวกเตอร์สุ่ม `1,000` ตัวและจัดอันดับเฉพาะ union top-`100`
    - **`tvr_rerank_fuse([chunk_logits, hl_logits], mode="zsum")`**: รวม logit จาก Cross-Encoder 2 มุมมองด้วย `z-sum`
 
-3. **`TVR-Gate` — Pilot Stage-2 Extension (`autogate.py`)**
+3. **`TVR-Gate` — Pilot Stage-2 Extension (`gate.py`, `sq4.py`, `maxsim.py`)**
    - ใช้สัญญาณส่วนต่างจาก Stage-1 `margin(q) = mean(z_hl[top10] - z_naive[top10])` (`> 0 → HL-Tok`, `≤ 0 → NaiveTok`) โดยไม่ใช้พารามิเตอร์ที่ต้องเทรน
    - เก็บ token embeddings แบบ bit-packed Per-Dim `SQ4` ในไฟล์ flat (`DiskSQ4TokenStore` ผ่าน `np.memmap`) คง GPU VRAM ไว้ที่ `2x` และไม่ต้องสร้าง token HNSW
 
 ---
 
-## 3. Python API Guide
+## 3. ใช้งานต่อ
 
-### High-Level 4-Line API (`TwoViewRetriever`)
-
-เหมาะสำหรับผู้ที่ต้องการโยนรายการเอกสารเข้าไปแล้วค้นหาทันที (ตัด chunk ให้อัตโนมัติด้วย `chunk_document`):
-
-```python
-from two_view_rag import TwoViewRetriever
-
-retriever = TwoViewRetriever(
-    model_name="jinaai/jina-embeddings-v3",
-    head_tokens=128,
-    margin_tokens=32,
-).index(docs, chunk_chars=500)
-
-hits = retriever.search("What is the deductible in Switzerland?", top_k=5)
-for h in hits:
-    print(h.doc_id, h.chunk_id, round(h.score, 3), h.text[:80])
-```
-
-*(ใช้ `h.hl_text` เพื่อส่งบริบท `head + ±32 + chunk` ให้ Cross-Encoder หรือ LLM เหมือนใน Group 5 ที่ช่วยเพิ่มความถูกต้อง `insurance` จาก `19.2% → 99.2%`; ดูสเปกพารามิเตอร์ทั้งหมดได้ใน [`docs/API.md`](API.md))*
-
-### Low-Level API (`TwoViewEncoder`, `TVR`, `TVR-Rerank`, `TVR-Gate`)
-
-```python
-from two_view_rag import (
-    DiskSQ4TokenStore,
-    TwoViewEncoder,
-    build_hl_rerank_text,
-    confidence_gate_skip,
-    sparse_maxsim_score,
-    tvr_gate_margin,
-    tvr_rerank_fuse,
-    tvr_score,
-    tvr_score_sampled,
-    z_normalize,
-)
-
-enc = TwoViewEncoder("jinaai/jina-embeddings-v3")
-corpus = enc.encode_corpus_two_views(docs, spans_per_doc, head_tokens=128, margin_tokens=32)
-q_embs = enc.encode_queries(queries)
-
-s_naive = q_embs @ corpus["naive_embs"].T
-s_hl = q_embs @ corpus["hl_pool_embs"].T
-
-# Stage-1: TVR (or tvr_score_sampled for huge corpora)
-scores = tvr_score(s_naive, s_hl)
-
-# Stage-2a (TVR-Rerank): build bounded-context text and fuse Cross-Encoder logits
-hl_text = build_hl_rerank_text(docs[0], char_start=500, char_end=800)
-ce_scores = tvr_rerank_fuse([chunk_logits, hl_logits], mode="zsum")
-
-# Stage-2b (Pilot TVR-Gate): route tokens via margin(q) + Disk SQ4 mmap
-zn, z2 = z_normalize(s_naive, axis=1), z_normalize(s_hl, axis=1)
-margins, route_hl = tvr_gate_margin(zn, z2, top_m=10)
-skip_mask = confidence_gate_skip(scores, tau=0.5)
-```
-
----
-
-## 4. Running Demos & Tests
-
-### Synthetic CPU Demo & Unit Tests (no downloads)
-
-```bash
-# With uv (Recommended)
-uv sync
-uv run python -m unittest discover -s tests -v
-uv run python examples/demo_synthetic.py
-
-# Standard venv + pip fallback
-python -m venv .venv
-source .venv/bin/activate           # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-pip install -e .
-python -m unittest discover -s tests -v
-python examples/demo_synthetic.py
-```
-
-### Offline `jina-embeddings-v3` Real Model Demo
-
-Requires locally cached HuggingFace weights and `transformers==4.43.4` (`[jina]` extra):
-
-```bash
-# Linux/macOS (uv):
-uv sync --extra jina
-HF_HUB_OFFLINE=1 uv run python examples/demo_jina_local.py
-
-# Windows PowerShell (uv):
-uv sync --extra jina
-$env:HF_HUB_OFFLINE="1"; uv run python examples/demo_jina_local.py
-
-# Standard venv + pip:
-pip install -e ".[jina]"
-HF_HUB_OFFLINE=1 python examples/demo_jina_local.py
-```
+- ติดตั้ง รัน test และ demo: [Quick Start ใน `README.md`](../README.md#quick-start)
+- ฟังก์ชันทุกตัว และตัวอย่างประกอบทุกส่วนเป็น pipeline เดียว: [`API.md`](API.md)
+- ผลการทดลองที่อยู่เบื้องหลังตัวเลขในตารางข้อ 1: [`EXPERIMENTS.md`](EXPERIMENTS.md)

@@ -1,0 +1,34 @@
+# Environment "hf": BM25, cross-encoder rerankers, LLM scoring, SitEmb-8B (transformers >= 4.48).
+# Used by the steps marked `hf` in benchmarks/run_experiments.py.
+[project]
+name = "two-view-rag-bench-hf"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.7",
+    "transformers>=4.48",
+    "sentence-transformers>=3.0",
+    "bm25s",
+    "pythainlp",
+    "pandas",
+    "pyarrow",
+    "numpy",
+    "requests>=2.34.2",
+    "huggingface_hub",
+    # SitEmb-v1.5-Qwen3 (g7_sota_gate/sitemb_eval.py): LoRA weights loaded in 4-bit
+    "peft",
+    "bitsandbytes",
+    "accelerate",
+]
+
+[tool.uv]
+package = false
+
+# RTX 50-series (Blackwell, sm_120) needs a torch build for CUDA 12.8 or newer.
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }

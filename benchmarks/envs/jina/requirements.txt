@@ -1,0 +1,12 @@
+# Environment "jina" for pip users:  pip install -r benchmarks/envs/jina/requirements.txt
+# RTX 50-series GPUs: add --extra-index-url https://download.pytorch.org/whl/cu128
+torch>=2.7
+transformers==4.43.4
+einops
+llama-index-core==0.11.10
+nltk
+pandas
+pyarrow
+huggingface_hub
+requests
+tqdm

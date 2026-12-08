@@ -82,7 +82,7 @@ TwoViewEncoder(
 
 ---
 
-## 4. Pilot Stage-2 `TVR-Gate` & Disk SQ4 (`autogate.py`)
+## 4. Pilot Stage-2 `TVR-Gate` & Disk SQ4 (`gate.py`, `sq4.py`, `maxsim.py`)
 
 ### Routing & Token Matching
 - **`tvr_gate_margin(z_naive, z_hl_pool, top_m=10) -> (margins, route_hl_mask)`**  
@@ -107,7 +107,48 @@ with DiskSQ4TokenStore("./sq4_idx", name="hl_pool") as store:
 
 ---
 
-## 5. Legacy Aliases
+## 5. ประกอบทุกส่วนเป็น pipeline เดียว (Low-Level)
+
+ใช้เมื่อต้องการคุมแต่ละขั้นเอง เช่น ต่อเข้ากับ BM25 / Cross-Encoder ที่มีอยู่แล้ว
+(`docs`, `spans_per_doc`, `queries`, `chunk_logits`, `hl_logits` เป็นข้อมูลของผู้ใช้):
+
+```python
+from two_view_rag import (
+    TwoViewEncoder,
+    build_hl_rerank_text,
+    confidence_gate_skip,
+    tvr_gate_margin,
+    tvr_rerank_fuse,
+    tvr_score,
+    z_normalize,
+)
+
+enc = TwoViewEncoder("jinaai/jina-embeddings-v3")
+corpus = enc.encode_corpus_two_views(docs, spans_per_doc, head_tokens=128, margin_tokens=32)
+q_embs = enc.encode_queries(queries)
+
+s_naive = q_embs @ corpus["naive_embs"].T
+s_hl = q_embs @ corpus["hl_pool_embs"].T
+
+# Stage-1: TVR (ใช้ tvr_score_sampled กับคลังใหญ่)
+scores = tvr_score(s_naive, s_hl)
+
+# Stage-2a (TVR-Rerank): ข้อความแบบมีบริบทจำกัดสำหรับ Cross-Encoder แล้วรวม logit สองมุมมอง
+hl_text = build_hl_rerank_text(docs[0], char_start=500, char_end=800)
+ce_scores = tvr_rerank_fuse([chunk_logits, hl_logits], mode="zsum")
+
+# Stage-2b (TVR-Gate, pilot): เลือกมุมมอง token ด้วย margin(q) และข้ามคำถามที่ด่าน 1 มั่นใจแล้ว
+zn, z2 = z_normalize(s_naive, axis=1), z_normalize(s_hl, axis=1)
+margins, route_hl = tvr_gate_margin(zn, z2, top_m=10)
+skip_mask = confidence_gate_skip(scores, tau=0.5)
+```
+
+`SearchResult.hl_text` ของ `TwoViewRetriever` คือข้อความแบบเดียวกับ `build_hl_rerank_text` ส่งให้ Cross-Encoder หรือ LLM ได้ทันที
+(ใน Group 5 ข้อความนี้ทำให้คำตอบ `insurance` ถูกจาก `19.2%` เป็น `99.2%`)
+
+---
+
+## 6. Legacy Aliases
 
 เพื่อความเข้ากันได้กับสคริปต์ทดลองเดิม ชื่อเก่าเหล่านี้ยังคง import ได้และชี้ไปยังฟังก์ชันหลักตัวเดียวกัน:
 - `build_n2_sequence` → `build_hl_pool_sequence`

@@ -15,13 +15,17 @@ Standard RAG retrieves chunks in isolation and fails when key entities sit at th
 
 ## Key Results
 
-| Method / Evaluation | Baseline | Our Method | Outcome | Details |
+Compared with a standard RAG pipeline (BM25 + dense retrieval + cross-encoder reranker, called STD below):
+
+| What we measured | STD | With two-view-rag | Mode | Details |
 |---|---|---|---|---|
-| **Standard Pipeline (`22` datasets, `bge` / `gte`)** | `STD`: `69.7` | **`TVR-Rerank`** | **`+8.9` (`bge`) / `+10.9` (`gte`, `16/0` wins/losses)** | [Group 3](docs/EXPERIMENTS.md#group-3-standard-hybrid-and-cross-encoder-pipeline) |
-| **Chunking Robustness (`17` splits × `6` sets)** | `STD` fails incomplete chunks | **`TVR-Rerank`** (`1024`-tok CE) | **17 / 17 pass** locked robustness bar | [Group 4](docs/EXPERIMENTS.md#group-4-chunking-strategy-robustness-and-boundary-ceiling) |
-| **End-to-End LLM (`insurance` numeric, `120` Qs)** | `STD`: `19.2%` | **`TVR-Rerank`** (`+±32`) | **`99.2%`** (`+80 pts`; `covid-qa` 572 Qs `-0.003` ns) | [Group 5](docs/EXPERIMENTS.md#group-5-end-to-end-llm-answer-quality) |
-| **Light-Mode Latency (`RTX 5070 Ti`)** | `STD`: `213 ms` / `1,159 ms` | **`TVR-Light`** (Dense-only) | **`+0.3 ms`** retrieval / `+0.1%` E2E (`2x` storage) | [Group 6](docs/EXPERIMENTS.md#group-6-system-cost-and-real-world-latency) |
-| **Pilot SOTA Check (`6` sets, `jina-v3` `0.57B`)** | `SitEmb-8B` (trained): `77.4` | **`TVR-Gate`** (`Disk SQ4 mmap`) | **`78.11–78.65`** in **`3.13–4.54 ms`** (`2x` VRAM) | [Group 7](docs/EXPERIMENTS.md#group-7-2025-2026-sota-comparisons-and-pilot-tvr-gate-extension) |
+| Retrieval quality on 22 datasets (nDCG@10) | 69.7 | **+8.9** with the bge reranker<br>**+10.9** with the gte reranker (better on 16 sets, worse on 0) | TVR-Rerank | [Group 3](docs/EXPERIMENTS.md#group-3-standard-hybrid-and-cross-encoder-pipeline) |
+| Robustness to 17 chunking strategies × 6 datasets | Fails when chunks lack context | **Passes on all 17** strategies (reranker input 1,024 tokens) | TVR-Rerank | [Group 4](docs/EXPERIMENTS.md#group-4-chunking-strategy-robustness-and-boundary-ceiling) |
+| LLM answer accuracy, `insurance` (120 numeric questions) | 19.2% | **99.2%**<br>No significant change on `covid-qa` (572 questions) | TVR-Rerank | [Group 5](docs/EXPERIMENTS.md#group-5-end-to-end-llm-answer-quality) |
+| Extra time per query (RTX 5070 Ti) | 213 ms retrieval<br>1,159 ms end-to-end | **+0.3 ms** retrieval<br>+0.1% end-to-end (needs 2× index storage) | TVR-Light | [Group 6](docs/EXPERIMENTS.md#group-6-system-cost-and-real-world-latency) |
+| Against a trained 8B model, 6 datasets (pilot) | SitEmb-8B: 77.4 | **78.11–78.65** with a 0.57B model, 3.13–4.54 ms | TVR-Gate | [Group 7](docs/EXPERIMENTS.md#group-7-2025-2026-sota-comparisons-and-pilot-tvr-gate-extension) |
+
+Modes: **TVR-Rerank** reranks each chunk twice (chunk alone, chunk with bounded context) and fuses the scores. **TVR-Light** changes only the dense retriever. **TVR-Gate** is a pilot that drops the cross-encoder. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for which to use.
 
 ---
 
@@ -58,23 +62,33 @@ hits = retriever.search("What is the windshield deductible in Switzerland?", top
 
 *(See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for mode selection and [`docs/API.md`](docs/API.md) for the full function reference.)*
 
+### 3. Offline `jina-embeddings-v3` Demo (real model)
+
+Needs the HuggingFace weights cached locally and `transformers==4.43.4` (the `[jina]` extra):
+
+```bash
+uv sync --extra jina
+HF_HUB_OFFLINE=1 uv run python examples/demo_jina_local.py     # Windows PowerShell: $env:HF_HUB_OFFLINE="1"; uv run python examples/demo_jina_local.py
+# pip: pip install -e ".[jina]"  then  HF_HUB_OFFLINE=1 python examples/demo_jina_local.py
+```
+
 ---
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Decision guide (*which mode to use?*), benchmark overview chart, and offline `jina-v3` demo |
-| [`docs/API.md`](docs/API.md) | Complete Python API reference (`TwoViewRetriever`, `HL-Pool`, `TVR`, `DiskSQ4TokenStore`) |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Decision guide (*which mode to use?*), how each component works, benchmark overview chart |
+| [`docs/API.md`](docs/API.md) | Complete Python API reference (`TwoViewRetriever`, `HL-Pool`, `TVR`, `DiskSQ4TokenStore`) + a full low-level pipeline example |
 | [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) | Consolidated thesis-ready results across **`Group 1 – Group 7`** + script traceability |
 | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | Full `uv` / `pip` setup & step-by-step commands to reproduce every experiment |
-| [`docs/ABSTRACT.md`](docs/ABSTRACT.md) | Bilingual abstract (Thai / English) |
-| [`docs/REPORT.md`](docs/REPORT.md) | Archived full technical lab report (original chronological lab notation) |
+| [`docs/results/`](docs/results/) | Result JSON files behind every reported number (archived from the original runs) |
 
-Verify all reported numbers against JSON artifacts locally (0 GPU, <5s):
+Reproduce every experiment with one command (step-by-step guide: [`docs/REPRODUCE.md`](docs/REPRODUCE.md)):
 
 ```bash
-cd benchmarks/std_rag_bench && uv run python tools/docs.py check
+python benchmarks/run_experiments.py all              # downloads the data, then runs Group 1-7 in order
+python benchmarks/run_experiments.py all --skip-llm   # no LM Studio: reuse the archived LLM answers
 ```
 
 ---
@@ -86,8 +100,9 @@ two-view-rag/
 ├── src/two_view_rag/     # Library: TwoViewRetriever, HL-Pool, TVR fusion, TVR-Gate SQ4 mmap
 ├── examples/             # CPU synthetic demo & offline jina-v3 demo
 ├── tests/                # Unit tests (unittest)
-├── docs/                 # Architecture + Assets, Experiments (Group 1-7), Reproduce, Abstract, Report
-├── benchmarks/           # Full benchmark & verification suite (std_rag_bench, paper_repro, gralc_repro)
+├── docs/                 # Architecture, API, Experiments (Group 1-7), Reproduce, figures (assets/)
+│   └── results/          # Archived result JSON behind every reported number
+├── benchmarks/           # Experiment scripts by group (g0_data … g7_sota_gate) + run_experiments.py
 ├── pyproject.toml        # uv / PEP 621 config (extras: [hf], [jina], [dev])
 └── requirements.txt      # Standard pip fallback dependencies
 ```

@@ -1,5 +1,0 @@
-# REPORT 6.1 [R28] (ข้อความ) → {{v}}
-REPORT.md ;; (football ⟦25.3⟧, insurance 45.1) และโมเดลบน HF ;; v insent_eval_p1_e1.json :: football :: InSeNT-late | .1f
-REPORT.md ;; ใน paper ได้ football ⟦53.9⟧ / insurance 100 ;; v paper_reported.json :: conti2025_insent :: Contextual Retrieval :: football | .1f
-REPORT.md ;; ใน paper ได้ football 53.9 / insurance ⟦100⟧ ;; v paper_reported.json :: conti2025_insent :: Contextual Retrieval :: insurance | .0f
-REPORT.md ;; บน NitiBench InSeNT ได้ ⟦0.0⟧ (ModernBERT-large ;; v insent_eval_p1_e0.json :: niti :: InSeNT-late | .1f

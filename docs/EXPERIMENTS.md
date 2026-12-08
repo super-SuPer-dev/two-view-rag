@@ -1,6 +1,6 @@
 # สรุปผลการทดลองทั้งหมดแยกตาม 7 กลุ่มหัวข้อ (`Group 1 – Group 7`)
 
-เอกสารนี้รวบรวมผลการทดลองทั้งหมดของงานวิจัย **Two Views of a Chunk** จัดหมวดหมู่ตามคำถามวิจัย (`RQ1–RQ4`) เพื่อให้อ่านและนำไปอ้างอิงในบทที่ 4–5 ของเล่มรายงานได้ทันที (ตัวเลขทุกจุดตรงกับไฟล์ JSON ใน `benchmarks/std_rag_bench/results/`)
+เอกสารนี้รวบรวมผลการทดลองทั้งหมดของงานวิจัย **Two Views of a Chunk** จัดหมวดหมู่ตามคำถามวิจัย (`RQ1–RQ4`) เพื่อให้อ่านและนำไปอ้างอิงในบทที่ 4–5 ของเล่มรายงานได้ทันที (ตัวเลขทุกจุดมาจากไฟล์ JSON ใน [`docs/results/`](results/) ซึ่งเป็นผลจากการรันจริงตอนทำวิจัย; รันใหม่ด้วย [`REPRODUCE.md`](REPRODUCE.md) แล้วผลจะเขียนที่ `benchmarks/results/`)
 
 > **คำย่ออย่างเป็นทางการของงานวิจัย (Notation Key):**
 > - **`HL-Pool`** *(Head-Local Contextual Pooling)* = มุมมองบริบทจำกัด `head + ±32` ที่ mean-pool เฉพาะ token ของ chunk *(ชื่อรหัสเดิมในไฟล์ JSON ดิบคือ `N2`)*
@@ -54,11 +54,9 @@
 2. **หลักการออกแบบที่สรุปได้:** *"บริบทที่ดีที่สุดคือบริบทที่มีข้อมูลที่ chunk ขาด"* — ขาดข้อมูลต้นเอกสารต้องเห็นหัวเอกสาร, ขาดจาก chunk ข้างๆ ต้องเห็น `±32`, ถ้าครบในตัวไม่ต้องเติมบริบทเลย
 3. **Baseline มาตรฐาน (`QASPER` / `NitiBench`):** BGE-M3 ทำได้ดีที่สุดใน baseline เดี่ยว (`QASPER Recall@5 = 0.603`, `NitiBench MRR@10 = 0.741`) เหนือ BM25 (`0.485 / 0.617`) และ Hybrid RRF (`0.574 / 0.713`)
 
-**คำสั่งรันซ้ำ (จาก `benchmarks/std_rag_bench/`, ใช้ `uv run` หรือ `.venv/Scripts/python.exe`):**
+**คำสั่งรันซ้ำ:**
 ```bash
-uv run python exp/01_baseline/run_bench.py
-uv run --project ../paper_repro python exp/01_baseline/diag_late_niti.py
-uv run --project ../paper_repro python exp/03_conteb_fusion/conteb_eval.py
+python benchmarks/run_experiments.py group 1
 ```
 
 ---
@@ -93,13 +91,7 @@ uv run --project ../paper_repro python exp/03_conteb_fusion/conteb_eval.py
 
 **คำสั่งรันซ้ำ:**
 ```bash
-uv run --project ../paper_repro python exp/03_conteb_fusion/head_local.py
-uv run --project ../paper_repro python exp/03_conteb_fusion/fusion3.py
-uv run --project ../paper_repro python exp/03_conteb_fusion/fusion_topn.py
-uv run --project ../paper_repro python exp/05_rule_extend/zpool.py
-uv run --project ../paper_repro python exp/05_rule_extend/groupD.py
-uv run --project ../paper_repro python exp/05_rule_extend/crawler_eval.py
-uv run --project ../paper_repro python exp/05_rule_extend/strong_models.py
+python benchmarks/run_experiments.py group 2
 ```
 
 ---
@@ -139,13 +131,7 @@ uv run --project ../paper_repro python exp/05_rule_extend/strong_models.py
 
 **คำสั่งรันซ้ำ:**
 ```bash
-uv run --project ../paper_repro python exp/07_std_pipeline/std_pipeline_prep.py
-uv run python exp/07_std_pipeline/std_pipeline.py
-uv run python exp/07_std_pipeline/rerank_long.py
-uv run python exp/07_std_pipeline/rerank_fusion.py 1024
-uv run python exp/07_std_pipeline/rerank_confirm.py
-uv run python exp/07_std_pipeline/dense_ablation.py
-uv run python exp/07_std_pipeline/dense_confirm_gte.py
+python benchmarks/run_experiments.py group 3
 ```
 
 ---
@@ -167,10 +153,7 @@ uv run python exp/07_std_pipeline/dense_confirm_gte.py
 
 **คำสั่งรันซ้ำ:**
 ```bash
-uv run --project ../paper_repro python exp/08_chunking/chunk_robust.py
-uv run python exp/08_chunking/chunk_rerank.py
-uv run python exp/08_chunking/chunk_rerank_ext.py
-uv run --project ../paper_repro python exp/06_analysis/qes_chunker.py
+python benchmarks/run_experiments.py group 4
 ```
 
 ---
@@ -196,11 +179,9 @@ uv run --project ../paper_repro python exp/06_analysis/qes_chunker.py
 2. **ปัญหา missing context ต้องแก้ทั้งตอนค้น *และ* ตอนตอบ:** บน `insurance` (`120` ข้อ) `TVR-Rerank` ดึง chunk เฉลยได้ `98%` แต่ถ้าส่งแค่ chunk เปล่า LLM ยังตอบ "ไม่ทราบ" `82%` เพราะชื่อประเทศอยู่นอกตาราง — เมื่อส่ง `±32` ให้ LLM ด้วย สัดส่วนคำตอบตัวเลขที่ถูกต้องพุ่งจาก **`19.2% → 99.2%`** (ในขณะที่ `STD` ส่ง `±32` ให้ LLM ก็ได้แค่ `19.2%` เพราะด่านค้นดึง chunk เฉลยติดมาแค่ `17%`)
 3. **ไม่เสียบนชุดครบในตัว:** บน `covid-qa` ครบ 572 คำถาม ไม่มีความต่างอย่างมีนัยสำคัญเทียบ `STD` (`−0.003`, CI คร่อม 0)
 
-**คำสั่งรันซ้ำ (ต้องเปิด LM Studio `qwen3.8-27b` ที่ `localhost:1234`):**
+**คำสั่งรันซ้ำ *(ต้องเปิด LM Studio `qwen3.8-27b` ที่ `localhost:1234`)*:**
 ```bash
-uv run --project ../paper_repro python exp/04_e2e/e2e_rag.py
-uv run --project ../paper_repro python exp/04_e2e/e2e_big.py
-uv run --project ../paper_repro python exp/04_e2e/e2e_more.py
+python benchmarks/run_experiments.py group 5
 ```
 
 ---
@@ -226,9 +207,7 @@ uv run --project ../paper_repro python exp/04_e2e/e2e_more.py
 
 **คำสั่งรันซ้ำ:**
 ```bash
-uv run --project ../paper_repro python exp/06_analysis/cost_bench.py
-uv run python exp/07_std_pipeline/latency_bench.py
-uv run python exp/07_std_pipeline/latency_light.py
+python benchmarks/run_experiments.py group 6
 ```
 
 ---
@@ -258,25 +237,19 @@ uv run python exp/07_std_pipeline/latency_light.py
 
 **คำสั่งรันซ้ำ:**
 ```bash
-uv run python exp/05_rule_extend/insent_eval.py
-uv run python exp/05_rule_extend/sitemb_eval.py
-uv run --project ../paper_repro python exp/06_analysis/frag_repro.py
-uv run --project ../paper_repro python exp/05_rule_extend/beyondfinal_eval.py
-uv run --project ../paper_repro python exp/05_rule_extend/n2_beyondfinal.py
-uv run --project ../paper_repro python exp/05_rule_extend/n2_upgrades.py
-uv run --project ../paper_repro python exp/05_rule_extend/autogate_fast.py
+python benchmarks/run_experiments.py group 7
 ```
 
 ---
 
 ## Appendix: Script & Result Traceability (`Group 1 – Group 7`)
 
-| กลุ่ม | สคริปต์หลัก (`benchmarks/std_rag_bench/exp/`) | ไฟล์ผลลัพธ์หลัก (`results/`) |
+| กลุ่ม | สคริปต์หลัก (`benchmarks/`) | ไฟล์ผลลัพธ์หลัก ([`docs/results/`](results/)) |
 |---|---|---|
-| **Group 1** | `01_baseline/{run_bench,chunking_bench,diag_late_niti,size_sweep}.py`, `03_conteb_fusion/conteb_eval.py`, `02_late_window/{bounded_late,path_b}.py` | `qasper.json`, `nitibench.json`, `diag_late_niti.json`, `conteb_eval.json`, `size_sweep.json` |
-| **Group 2** | `03_conteb_fusion/{head_local,fusion3,fusion_topn,heldout,heldout2}.py`, `05_rule_extend/{prefix_baseline,zpool,groupD,crawler_eval,strong_models}.py`, `06_analysis/{corpus_select,validate_rule}.py` | `head_local.json`, `fusion3.json`, `fusion_topn.json`, `zpool.json`, `groupD.json`, `crawler_eval.json`, `strong_models.json`, `validate_rule.json` |
-| **Group 3** | `07_std_pipeline/{std_pipeline_prep,std_pipeline,rerank_long,rerank_fusion,rerank_confirm,dense_ablation,dense_role,dense_confirm_gte}.py` | `std_pipeline.json`, `std_pipeline2.json`, `rerank_fusion.json`, `rerank_confirm.json`, `dense_ablation.json`, `dense_confirm_gte.json` |
-| **Group 4** | `08_chunking/{chunk_methods,chunk_robust,chunk_rerank,chunk_rerank_ext}.py`, `06_analysis/qes_chunker.py` | `chunk_robust.json`, `chunk_rerank.json`, `chunk_rerank_ext.json`, `qes_chunker.json` |
-| **Group 5** | `04_e2e/{e2e_rag,e2e_score,e2e_big,e2e_big_score,e2e_more}.py`, `07_std_pipeline/{std_pipeline_e2e,std_pipeline_score,covid_drop}.py` | `e2e_scores.json`, `e2e_big_scores.json`, `e2e_more_scores_n2.json`, `std_pipeline2_scores.json`, `covid_drop.json` |
-| **Group 6** | `06_analysis/cost_bench.py`, `07_std_pipeline/{latency_bench,latency_light}.py` | `cost_bench.json`, `latency_bench.json`, `latency_light.json` |
-| **Group 7** | `05_rule_extend/{insent_eval,sitemb_eval,beyondfinal_eval,n2_beyondfinal,n2_upgrades,autogate_fast}.py`, `06_analysis/frag_repro.py` | `sitemb_eval_c1536.json`, `fragmentation_repro.json`, `beyondfinal_repro.json`, `n2_beyondfinal.json`, `n2_upgrades.json`, `autogate_fast.json` |
+| **Group 1** | `g0_data/run_bench.py`, `g1_late_chunking/{chunking_bench,diag_late_niti,size_sweep,conteb_eval,bounded_late,path_b}.py` | `qasper.json`, `nitibench.json`, `diag_late_niti.json`, `conteb_eval.json`, `size_sweep.json` |
+| **Group 2** | `g2_hl_pool_tvr/{head_local,fusion3,fusion_topn,heldout,heldout2,prefix_baseline,zpool,groupD,crawler_eval,strong_models,corpus_select,validate_rule}.py` | `head_local.json`, `fusion3.json`, `fusion_topn.json`, `zpool.json`, `groupD.json`, `crawler_eval.json`, `strong_models.json`, `validate_rule.json` |
+| **Group 3** | `g3_std_pipeline/{std_pipeline_prep,std_pipeline,rerank_long,rerank_fusion,rerank_confirm,dense_ablation,dense_role,dense_confirm_gte}.py` | `std_pipeline.json`, `std_pipeline2.json`, `rerank_fusion.json`, `rerank_confirm.json`, `dense_ablation.json`, `dense_confirm_gte.json` |
+| **Group 4** | `g4_chunking/{chunk_methods,chunk_robust,chunk_rerank,chunk_rerank_ext,qes_chunker}.py` | `chunk_robust.json`, `chunk_rerank.json`, `chunk_rerank_ext.json`, `qes_chunker.json` |
+| **Group 5** | `g5_e2e_llm/{e2e_rag,e2e_score,e2e_big,e2e_big_score,e2e_more,std_pipeline_e2e,std_pipeline_score,covid_drop}.py` | `e2e_scores.json`, `e2e_big_scores.json`, `e2e_more_scores_n2.json`, `std_pipeline2_scores.json`, `covid_drop.json` |
+| **Group 6** | `g6_cost_latency/{cost_bench,latency_bench,latency_light}.py` | `cost_bench.json`, `latency_bench.json`, `latency_light.json` |
+| **Group 7** | `g7_sota_gate/{insent_eval,sitemb_eval,frag_repro,beyondfinal_eval,n2_beyondfinal,n2_upgrades,autogate_fast}.py` | `sitemb_eval_c1536.json`, `fragmentation_repro.json`, `beyondfinal_repro.json`, `n2_beyondfinal.json`, `n2_upgrades.json`, `autogate_fast.json` |

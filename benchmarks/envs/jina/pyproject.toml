@@ -1,0 +1,31 @@
+# Environment "jina": embedding models with trust_remote_code (jina-v2, jina-v3, nomic-v1.5).
+# Their remote code breaks on newer transformers, so this env pins the version used by the
+# official Late Chunking repository. Used by the steps marked `jina` in benchmarks/run_experiments.py.
+[project]
+name = "two-view-rag-bench-jina"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.7",
+    "transformers==4.43.4",
+    "einops",
+    "llama-index-core==0.11.10",  # semantic chunker, same version as the official Late Chunking repo
+    "nltk",
+    "pandas",
+    "pyarrow",
+    "huggingface_hub",
+    "requests",
+    "tqdm",
+]
+
+[tool.uv]
+package = false
+
+# RTX 50-series (Blackwell, sm_120) needs a torch build for CUDA 12.8 or newer.
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }

@@ -1,5 +1,6 @@
 # Python / Environments
 .venv/
+.venv-*/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -7,19 +8,14 @@ __pycache__/
 dist/
 build/
 
-# Large cached datasets, embeddings, and runtime artifacts
+# Benchmarks: datasets, results and caches are produced by benchmarks/run_experiments.py
+benchmarks/data/
+benchmarks/results/
+benchmarks/envs/*/.venv/
 *.pt
 *.pkl
 *.parquet
 *.bin
-benchmarks/std_rag_bench/data/
-benchmarks/std_rag_bench/results/emb_cache/
-benchmarks/std_rag_bench/results/_tmp_*/
-benchmarks/std_rag_bench/logs/
-benchmarks/std_rag_bench/site/
-benchmarks/paper_repro/data/
-benchmarks/paper_repro/.venv/
-benchmarks/std_rag_bench/.venv/
 
 # OS / Editor
 .DS_Store

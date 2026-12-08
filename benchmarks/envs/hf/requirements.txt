@@ -1,0 +1,15 @@
+# Environment "hf" for pip users:  pip install -r benchmarks/envs/hf/requirements.txt
+# RTX 50-series GPUs: add --extra-index-url https://download.pytorch.org/whl/cu128
+torch>=2.7
+transformers>=4.48
+sentence-transformers>=3.0
+bm25s
+pythainlp
+pandas
+pyarrow
+numpy
+requests>=2.34.2
+huggingface_hub
+peft
+bitsandbytes
+accelerate
