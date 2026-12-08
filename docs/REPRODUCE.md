@@ -67,7 +67,7 @@ uv run --project ../paper_repro python exp/01_baseline/size_sweep.py
 uv run --project ../paper_repro python exp/03_conteb_fusion/conteb_eval.py
 ```
 
-### Group 2 — Bounded Context (`N2`) & Dual-View `z-max`
+### Group 2 — `HL-Pool` Bounded Context & `TVR` (`z-max`) Retrieval
 ```bash
 uv run --project ../paper_repro python exp/03_conteb_fusion/head_local.py
 uv run --project ../paper_repro python exp/03_conteb_fusion/fusion3.py
@@ -80,7 +80,7 @@ uv run --project ../paper_repro python exp/06_analysis/corpus_select.py
 uv run --project ../paper_repro python exp/06_analysis/validate_rule.py
 ```
 
-### Group 3 — Standard Hybrid + Cross-Encoder Pipeline (22 Datasets)
+### Group 3 — Standard Hybrid + `TVR-Rerank` Cross-Encoder Pipeline (22 Datasets)
 ```bash
 uv run --project ../paper_repro python exp/07_std_pipeline/std_pipeline_prep.py
 uv run python exp/07_std_pipeline/std_pipeline.py
@@ -115,7 +115,7 @@ uv run python exp/07_std_pipeline/latency_bench.py
 uv run python exp/07_std_pipeline/latency_light.py
 ```
 
-### Group 7 — 2025–2026 SOTA Comparisons & Pilot Auto-Gate Extension
+### Group 7 — 2025-2026 SOTA Comparisons & Pilot `TVR-Gate` Extension
 ```bash
 uv run python exp/05_rule_extend/insent_eval.py
 uv run python exp/05_rule_extend/sitemb_eval.py

@@ -17,7 +17,7 @@ class ChunkSpan:
     char_end: int | None = None
 
 
-def build_n2_sequence(
+def build_hl_pool_sequence(
     doc_token_ids: Sequence[int],
     chunk_start: int,
     chunk_end: int,
@@ -28,7 +28,7 @@ def build_n2_sequence(
     margin_tokens: int = 32,
     max_length: int = 8192,
 ) -> tuple[list[int], int, int]:
-    """Build the bounded-context (N2) input sequence and chunk-only pooling span.
+    """Build the Head-Local Contextual Pooling (`HL-Pool`) sequence and chunk-only pooling span.
 
     Input format when left margin does not overlap the document head (`a > head_tokens`):
         [CLS] + instr + doc[:head_tokens] + [SEP] + doc[a:b] + [SEP]
@@ -72,7 +72,7 @@ def build_n2_sequence(
     return seq, pool_start, pool_end
 
 
-def build_n2_rerank_text(
+def build_hl_rerank_text(
     doc_text: str,
     char_start: int,
     char_end: int,
@@ -80,7 +80,7 @@ def build_n2_rerank_text(
     margin_chars: int = 160,
     separator: str = "\n...\n",
 ) -> str:
-    """Build bounded-context passage text (`head + margin ± chunk`) for cross-encoders or LLMs.
+    """Build `HL-Pool` passage text (`head + margin ± chunk`) for cross-encoders or LLMs.
 
     Cleanly merges when the left neighbor margin reaches or overlaps the document head.
     """
@@ -93,3 +93,8 @@ def build_n2_rerank_text(
     if a <= head_chars or head_chars <= 0:
         return doc_text[0:b]
     return doc_text[0:head_chars] + separator + doc_text[a:b]
+
+
+# Legacy benchmark aliases
+build_n2_sequence = build_hl_pool_sequence
+build_n2_rerank_text = build_hl_rerank_text

@@ -14,29 +14,29 @@ def z_normalize(scores: np.ndarray, axis: int = -1, eps: float = 1e-9) -> np.nda
     return (arr - mean) / std
 
 
-def zmax_full(scores_naive: np.ndarray, scores_n2: np.ndarray, eps: float = 1e-9) -> np.ndarray:
-    """Combine naive and N2 similarity matrices `[Q, N]` or `[N]` via per-query `max(z_naive, z_n2)`."""
+def tvr_score(scores_naive: np.ndarray, scores_hl_pool: np.ndarray, eps: float = 1e-9) -> np.ndarray:
+    """Two-View Retrieval (`TVR`): combine `naive` and `HL-Pool` matrices via per-query `z-max`."""
     zn = z_normalize(scores_naive, axis=-1, eps=eps)
-    z2 = z_normalize(scores_n2, axis=-1, eps=eps)
+    z2 = z_normalize(scores_hl_pool, axis=-1, eps=eps)
     return np.maximum(zn, z2)
 
 
-def zmax_sampled(
+def tvr_score_sampled(
     scores_naive: np.ndarray,
-    scores_n2: np.ndarray,
+    scores_hl_pool: np.ndarray,
     sample_k: int = 1000,
     pool_n: int = 100,
     seed: int = 0,
     eps: float = 1e-9,
 ) -> np.ndarray:
-    """Scalable `z-max` for large vector databases.
+    """Scalable Two-View Retrieval (`TVR`) for large vector databases.
 
     Estimates per-query `(mean, std)` using a deterministic random sample of `sample_k`
-    corpus vectors, then computes `max(z_naive, z_n2)` over the union of `top-pool_n`
+    corpus vectors, then computes `max(z_naive, z_hl_pool)` over the union of `top-pool_n`
     candidates retrieved independently from the two indexes (`-1e9` outside the union).
     """
     sn = np.asarray(scores_naive, dtype=np.float64)
-    s2 = np.asarray(scores_n2, dtype=np.float64)
+    s2 = np.asarray(scores_hl_pool, dtype=np.float64)
     was_1d = sn.ndim == 1
     if was_1d:
         sn = sn[None, :]
@@ -89,12 +89,12 @@ def rrf_fuse(score_lists: Sequence[np.ndarray], k: int = 60) -> np.ndarray:
     return out[0] if was_1d else out
 
 
-def rerank_fuse(score_views: Sequence[np.ndarray], mode: str = "zsum", eps: float = 1e-6) -> np.ndarray:
-    """Fuse multi-view cross-encoder logits (e.g., `[chunk_only, n2_context]`).
+def tvr_rerank_fuse(score_views: Sequence[np.ndarray], mode: str = "zsum", eps: float = 1e-6) -> np.ndarray:
+    """`TVR-Rerank`: fuse multi-view cross-encoder logits (e.g., `[chunk_only, hl_pool_context]`).
 
     Modes:
-        - `"zsum"`: sum of per-query z-normalized logits (default locked winner `zsum(c, n2)`).
-        - `"zmax"`: max of per-query z-normalized logits (`zR`).
+        - `"zsum"`: sum of per-query z-normalized logits (default locked winner `zsum(c, HL-Pool)`).
+        - `"zmax"`: max of per-query z-normalized logits.
         - `"rrf"`: reciprocal rank fusion (`k=60`).
         - `"first"`: raw first view baseline (`chunk_only`).
     """
@@ -111,3 +111,9 @@ def rerank_fuse(score_views: Sequence[np.ndarray], mode: str = "zsum", eps: floa
     if mode == "zmax":
         return stacked.max(axis=0)
     raise ValueError(f"Unsupported fusion mode: {mode!r}")
+
+
+# Legacy benchmark aliases
+zmax_full = tvr_score
+zmax_sampled = tvr_score_sampled
+rerank_fuse = tvr_rerank_fuse

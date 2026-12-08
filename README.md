@@ -1,25 +1,25 @@
 # Two Views of a Chunk (`two-view-rag`)
 
-**Bounded Context (`naive` + `N2`) for RAG without LLMs or Fine-Tuning**  
+**`HL-Pool` + `TVR`: Bounded Context for RAG without LLMs or Fine-Tuning**  
 *สองมุมมองของ chunk: เติมบริบทจำกัดให้ระบบ RAG โดยไม่ใช้ LLM และไม่ fine-tune*
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Standard RAG retrieves chunks in isolation and fails when key entities sit at the document head or in a neighboring passage. Full-document **Late Chunking** solves incomplete chunks (`football`: `26.0 → 53.6`), yet causes within-document collapse on self-contained corpora (Thai `NitiBench`: `0.688 → 0.291`).  
-**`two-view-rag`** indexes two views per chunk — **`naive`** (chunk alone) and **`N2`** (document head `128` + `±32` window, pooling *only* chunk tokens) — and fuses them per query without LLMs or fine-tuning (`z-max` in retrieval, `z-sum` in cross-encoder reranking).
+**`two-view-rag`** encodes two views per chunk — **`naive`** (chunk alone) and **`HL-Pool`** (Head-Local Contextual Pooling: head `128` + `±32` window, pooling *only* chunk tokens) — and fuses them per query without LLMs or fine-tuning (**`TVR`** in retrieval, **`TVR-Rerank`** in cross-encoder reranking).
 
 ---
 
 ## Key Results
 
-| Evaluation | Baseline | Our Method | Outcome | Details |
+| Method / Evaluation | Baseline | Our Method | Outcome | Details |
 |---|---|---|---|---|
-| **Standard Pipeline (`22` datasets, `bge` / `gte`)** | `STD`: `69.7` | **`STD+ours+zsum(c, n2)`** | **`+8.9` (`bge`) / `+10.9` (`gte`, `16/0` wins/losses)** | [Group 3](docs/EXPERIMENTS.md#group-3-standard-hybrid-and-cross-encoder-pipeline) |
-| **Chunking Robustness (`17` splits × `6` sets)** | `STD` fails incomplete chunks | **`STD+ours+zsum(c, n2)`** (`1024`-tok) | **17 / 17 pass** locked robustness bar | [Group 4](docs/EXPERIMENTS.md#group-4-chunking-strategy-robustness-and-boundary-ceiling) |
-| **End-to-End LLM (`insurance` numeric, `120` Qs)** | `STD`: `19.2%` | **`STD+ours+zsum(c, n2)` + `±32`** | **`99.2%`** (`+80 pts`; `covid-qa` 572 Qs `-0.003` ns) | [Group 5](docs/EXPERIMENTS.md#group-5-end-to-end-llm-answer-quality) |
-| **Light-Mode Latency (`STD+ours`, `RTX 5070 Ti`)** | `STD`: `213 ms` / `1,159 ms` | **`STD+ours`** (Dense-only) | **`+0.3 ms`** retrieval / `+0.1%` E2E (`2x` storage) | [Group 6](docs/EXPERIMENTS.md#group-6-system-cost-and-real-world-latency) |
-| **Pilot SOTA Check (`6` sets, `jina-v3` `0.57B`)** | `SitEmb-8B` (trained): `77.4` | **`Auto-Gate + Disk SQ4 mmap`** | **`78.11–78.65`** in **`3.13–4.54 ms`** (`2x` VRAM) | [Group 7](docs/EXPERIMENTS.md#group-7-2025-2026-sota-comparisons-and-pilot-auto-gate-extension) |
+| **Standard Pipeline (`22` datasets, `bge` / `gte`)** | `STD`: `69.7` | **`TVR-Rerank`** | **`+8.9` (`bge`) / `+10.9` (`gte`, `16/0` wins/losses)** | [Group 3](docs/EXPERIMENTS.md#group-3-standard-hybrid-and-cross-encoder-pipeline) |
+| **Chunking Robustness (`17` splits × `6` sets)** | `STD` fails incomplete chunks | **`TVR-Rerank`** (`1024`-tok CE) | **17 / 17 pass** locked robustness bar | [Group 4](docs/EXPERIMENTS.md#group-4-chunking-strategy-robustness-and-boundary-ceiling) |
+| **End-to-End LLM (`insurance` numeric, `120` Qs)** | `STD`: `19.2%` | **`TVR-Rerank`** (`+±32`) | **`99.2%`** (`+80 pts`; `covid-qa` 572 Qs `-0.003` ns) | [Group 5](docs/EXPERIMENTS.md#group-5-end-to-end-llm-answer-quality) |
+| **Light-Mode Latency (`RTX 5070 Ti`)** | `STD`: `213 ms` / `1,159 ms` | **`TVR-Light`** (Dense-only) | **`+0.3 ms`** retrieval / `+0.1%` E2E (`2x` storage) | [Group 6](docs/EXPERIMENTS.md#group-6-system-cost-and-real-world-latency) |
+| **Pilot SOTA Check (`6` sets, `jina-v3` `0.57B`)** | `SitEmb-8B` (trained): `77.4` | **`TVR-Gate`** (`Disk SQ4 mmap`) | **`78.11–78.65`** in **`3.13–4.54 ms`** (`2x` VRAM) | [Group 7](docs/EXPERIMENTS.md#group-7-2025-2026-sota-comparisons-and-pilot-tvr-gate-extension) |
 
 ---
 
@@ -43,12 +43,12 @@ python examples/demo_synthetic.py
 ```
 
 ```python
-from two_view_rag import TwoViewEncoder, zmax_full, rerank_fuse
+from two_view_rag import TwoViewEncoder, tvr_score
 
 enc = TwoViewEncoder("jinaai/jina-embeddings-v3")
 corpus = enc.encode_corpus_two_views(docs, spans_per_doc, head_tokens=128, margin_tokens=32)
 q_embs = enc.encode_queries(queries)
-stage1 = zmax_full(q_embs @ corpus["naive_embs"].T, q_embs @ corpus["n2_embs"].T)
+scores = tvr_score(q_embs @ corpus["naive_embs"].T, q_embs @ corpus["hl_pool_embs"].T)
 ```
 
 ---
@@ -57,7 +57,7 @@ stage1 = zmax_full(q_embs @ corpus["naive_embs"].T, q_embs @ corpus["n2_embs"].T
 
 | Document | Contents |
 |---|---|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Mechanism diagram, full Python API (`zmax_sampled`, `Auto-Gate`, `DiskSQ4TokenStore`), and offline `jina-v3` demo |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Mechanism diagram (`HL-Pool`, `TVR`, `TVR-Rerank`, `TVR-Gate`), full Python API, and offline `jina-v3` demo |
 | [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) | Consolidated thesis-ready results across **`Group 1 – Group 7`** + script traceability |
 | [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | Full `uv` / `pip` setup & step-by-step commands to reproduce every experiment |
 | [`docs/ABSTRACT.md`](docs/ABSTRACT.md) | Bilingual abstract (Thai / English) |
@@ -75,7 +75,7 @@ cd benchmarks/std_rag_bench && uv run python tools/docs.py check
 
 ```text
 two-view-rag/
-├── src/two_view_rag/     # Standalone library (context, fusion, autogate, encoder)
+├── src/two_view_rag/     # Standalone library (HL-Pool context, TVR fusion, TVR-Gate, encoder)
 ├── examples/             # CPU synthetic demo & offline jina-v3 demo
 ├── tests/                # Unit tests (unittest)
 ├── docs/                 # Architecture, Experiments (Group 1-7), Reproduce, Abstract, Report

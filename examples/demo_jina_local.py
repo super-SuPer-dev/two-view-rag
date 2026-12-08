@@ -1,7 +1,7 @@
-"""Real offline demo with cached `jinaai/jina-embeddings-v3` on missing-context & self-contained documents.
+"""Real offline demo with cached `jinaai/jina-embeddings-v3` (`Naive`, `HL-Pool`, `TVR`, `TVR-Gate`).
 
-Run from the repository root using the `paper_repro` environment (transformers==4.43.4):
-    HF_HUB_OFFLINE=1 PYTHONPATH=src ../code/paper_repro/.venv/Scripts/python.exe examples/demo_jina_local.py
+Run from the repository root using the `jina` environment (transformers==4.43.4):
+    HF_HUB_OFFLINE=1 uv run --extra jina python examples/demo_jina_local.py
 """
 from __future__ import annotations
 
@@ -12,9 +12,7 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-import numpy as np
-
-from two_view_rag import TwoViewEncoder, autogate_margin, z_normalize, zmax_full
+from two_view_rag import TwoViewEncoder, tvr_gate_margin, tvr_score, z_normalize
 
 
 def main() -> None:
@@ -42,7 +40,6 @@ def main() -> None:
         ),
     ]
 
-    # Split each doc into 2 chunks: head filler + target chunk
     spans_per_doc = [
         [(0, 120), (docs[0].index("In 1903"), len(docs[0]))],
         [(0, 110), (docs[1].index("Deductible for windshield"), len(docs[1]))],
@@ -71,22 +68,22 @@ def main() -> None:
     q_embs = enc.encode_queries(queries)
 
     s_naive = q_embs @ corpus["naive_embs"].T
-    s_n2 = q_embs @ corpus["n2_embs"].T
-    s_zmax = zmax_full(s_naive, s_n2)
+    s_hl = q_embs @ corpus["hl_pool_embs"].T
+    s_tvr = tvr_score(s_naive, s_hl)
 
     zn = z_normalize(s_naive, axis=1)
-    z2 = z_normalize(s_n2, axis=1)
-    margins, route_n2 = autogate_margin(zn, z2, top_m=3)
+    z2 = z_normalize(s_hl, axis=1)
+    margins, route_hl = tvr_gate_margin(zn, z2, top_m=3)
 
     for qi, q_text in enumerate(queries):
         p_n = int(s_naive[qi].argmax())
-        p_2 = int(s_n2[qi].argmax())
-        p_z = int(s_zmax[qi].argmax())
+        p_2 = int(s_hl[qi].argmax())
+        p_z = int(s_tvr[qi].argmax())
         print(f"\nQ{qi+1}: {q_text}")
-        print(f"  Gold    : {chunk_labels[gold_ids[qi]]} (id={gold_ids[qi]})")
-        print(f"  Naive   : id={p_n} ({chunk_labels[p_n]})")
-        print(f"  N2      : id={p_2} ({chunk_labels[p_2]})")
-        print(f"  z(n,N2) : id={p_z} ({chunk_labels[p_z]}) | AutoGate margin={margins[qi]:+.3f} -> N2Tok={bool(route_n2[qi])}")
+        print(f"  Gold     : {chunk_labels[gold_ids[qi]]} (id={gold_ids[qi]})")
+        print(f"  Naive    : id={p_n} ({chunk_labels[p_n]})")
+        print(f"  HL-Pool  : id={p_2} ({chunk_labels[p_2]})")
+        print(f"  TVR      : id={p_z} ({chunk_labels[p_z]}) | TVR-Gate margin={margins[qi]:+.3f} -> HL-Tok={bool(route_hl[qi])}")
 
 
 if __name__ == "__main__":

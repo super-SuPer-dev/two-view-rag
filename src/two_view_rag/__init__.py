@@ -1,4 +1,4 @@
-"""Two Views of a Chunk (`two-view-rag`): Bounded Context (N2) + z-max/z-sum RAG."""
+"""Two-View Retrieval (`two-view-rag`): `HL-Pool` + `TVR` (`z-max`) + `TVR-Rerank` + `TVR-Gate`."""
 from .autogate import (
     DiskSQ4TokenStore,
     autogate_margin,
@@ -7,17 +7,35 @@ from .autogate import (
     sparse_maxsim_score,
     sq4_dequantize_per_dim,
     sq4_quantize_per_dim,
+    tvr_gate_margin,
     unpack_uint4,
 )
-from .context import ChunkSpan, build_n2_rerank_text, build_n2_sequence
+from .context import (
+    ChunkSpan,
+    build_hl_pool_sequence,
+    build_hl_rerank_text,
+    build_n2_rerank_text,
+    build_n2_sequence,
+)
 from .encoder import TwoViewEncoder
-from .fusion import rerank_fuse, rrf_fuse, z_normalize, zmax_full, zmax_sampled
+from .fusion import (
+    rerank_fuse,
+    rrf_fuse,
+    tvr_rerank_fuse,
+    tvr_score,
+    tvr_score_sampled,
+    z_normalize,
+    zmax_full,
+    zmax_sampled,
+)
 
 __all__ = [
     "ChunkSpan",
     "DiskSQ4TokenStore",
     "TwoViewEncoder",
     "autogate_margin",
+    "build_hl_pool_sequence",
+    "build_hl_rerank_text",
     "build_n2_rerank_text",
     "build_n2_sequence",
     "confidence_gate_skip",
@@ -27,6 +45,10 @@ __all__ = [
     "sparse_maxsim_score",
     "sq4_dequantize_per_dim",
     "sq4_quantize_per_dim",
+    "tvr_gate_margin",
+    "tvr_rerank_fuse",
+    "tvr_score",
+    "tvr_score_sampled",
     "unpack_uint4",
     "z_normalize",
     "zmax_full",

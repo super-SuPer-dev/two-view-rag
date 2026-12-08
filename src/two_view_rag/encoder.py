@@ -7,7 +7,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from .context import build_n2_sequence
+from .context import build_hl_pool_sequence
 
 
 class TwoViewEncoder:
@@ -127,7 +127,7 @@ class TwoViewEncoder:
                     ts, te = 0, min(1, len(doc_ids))
                 else:
                     ts, te = tok_indices[0], tok_indices[-1] + 1
-                seq, ps, pe = build_n2_sequence(
+                seq, ps, pe = build_hl_pool_sequence(
                     doc_token_ids=doc_ids,
                     chunk_start=ts,
                     chunk_end=te,
@@ -178,11 +178,14 @@ class TwoViewEncoder:
                 for row_idx, (ps, pe) in enumerate(bt_spans):
                     n2_toks.append(h_norm[row_idx, ps:pe].astype(np.float32))
 
+        hl_pool_arr = np.concatenate(n2_vecs, axis=0)
         out = {
             "naive_embs": np.concatenate(naive_vecs, axis=0),
-            "n2_embs": np.concatenate(n2_vecs, axis=0),
+            "hl_pool_embs": hl_pool_arr,
+            "n2_embs": hl_pool_arr,
         }
         if return_tokens:
             out["naive_tokens"] = naive_toks
+            out["hl_pool_tokens"] = n2_toks
             out["n2_tokens"] = n2_toks
         return out

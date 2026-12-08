@@ -8,18 +8,18 @@ from typing import Sequence
 import numpy as np
 
 
-def autogate_margin(
+def tvr_gate_margin(
     z_naive: np.ndarray,
-    z_n2: np.ndarray,
+    z_hl_pool: np.ndarray,
     top_m: int = 10,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Compute Stage-1 context margin and boolean routing decision (`margin > 0 -> N2Tok`).
+    """`TVR-Gate`: compute Stage-1 context margin and boolean routing decision (`margin > 0 -> HL-Tok`).
 
-    `margin(q) = mean(z_n2[top_m] - z_naive[top_m])`, where `top_m` are the top-`top_m`
-    candidates under Stage-1 `z(naive, N2) = max(z_naive, z_n2)`. Zero tuned parameters.
+    `margin(q) = mean(z_hl_pool[top_m] - z_naive[top_m])`, where `top_m` are the top-`top_m`
+    candidates under Stage-1 `TVR = max(z_naive, z_hl_pool)`. Zero tuned parameters.
     """
     zn = np.asarray(z_naive, dtype=np.float64)
-    z2 = np.asarray(z_n2, dtype=np.float64)
+    z2 = np.asarray(z_hl_pool, dtype=np.float64)
     was_1d = zn.ndim == 1
     if was_1d:
         zn = zn[None, :]
@@ -209,3 +209,7 @@ def sparse_maxsim_score(
     for qi in range(q.shape[0]):
         np.maximum.at(buf[qi], hit_mems[qi], excess[qi])
     return float(floors.mean()) + buf.sum(axis=0) / float(q.shape[0])
+
+
+# Legacy alias
+autogate_margin = tvr_gate_margin
