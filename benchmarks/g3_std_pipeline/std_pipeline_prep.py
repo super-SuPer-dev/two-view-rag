@@ -135,6 +135,7 @@ def main():
         obj = {"grp": grp, "name": name, "lang": lang, "chunks": chunks, "prefix": prefix, "doc_of": np.array(doc_of),
                "labels": list(labels), "qids": sel, "qtexts": [qtexts[i] for i in sel], "gold": [list(gold[i]) for i in sel],
                "e2e_qids": e2e, "dense": dense}
+        obj["nb"], obj["n2"] = nb_texts(texts, csp)  # first build needs them too (std_pipeline reads them)
         out_f.write_bytes(pickle.dumps(obj))
         del En, E2, Q; torch.cuda.empty_cache()
         print(f"  [{grp}] {name:28s} {len(chunks):7d} chunk, {len(sel):4d} คำถาม (e2e {len(e2e)})  [{time.time() - t0:.0f}s]", flush=True)

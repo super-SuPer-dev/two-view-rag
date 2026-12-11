@@ -105,7 +105,8 @@ STEPS: list[Step] = [
     Step(G2, "prefix_baseline"),
     # Group 7
     Step(G7, "insent_eval", ("prefix=1", "extend=0"), env="hf"),
-    Step(G7, "insent_eval", ("prefix=1", "extend=1"), env="hf"),
+    # extend=1 skips niti: one 19,722-token document makes ModernBERT's sliding-window mask need ~77 GB (transformers 5); the 5 ConTEB sets fit in 8,192 tokens, so they equal extend=0
+    Step(G7, "insent_eval", ("prefix=1", "extend=1", "sets=football,geography,insurance,covid-qa,narrative-qa"), env="hf"),
     # Group 2
     Step(G2, "neighbour_test"),
     Step(G2, "zpool"),
@@ -197,6 +198,13 @@ STEPS: list[Step] = [
     Step(G3, "fresh_data", ("encode",)),
     Step(G3, "fresh_data", ("score",), env="hf"),
     Step(G3, "fresh_data", ("eval",), env="hf"),
+    # Group 3, added 2026-12 (locked before running): can TVR-Gate (no Cross-Encoder) replace TVR-Rerank on the 22 sets
+    Step(G3, "gate_vs_rerank", ("cands",), env="hf"),
+    Step(G3, "gate_vs_rerank", ("run",)),
+    Step(G3, "gate_vs_rerank", ("eval",), env="hf"),
+    # Group 4, added 2026-12 (locked before running): is N2 a better second view than late chunking
+    Step(G4, "late_view", ("run",)),
+    Step(G4, "late_view", ("eval",)),
 ]
 
 GROUPS = list(GROUP_TITLES)
@@ -225,8 +233,19 @@ def command_for(step: Step, args: argparse.Namespace, extra: tuple = ()) -> list
     return [*interpreter(step.env, args), "-m", module, *step.args, *extra]
 
 
+# Inputs no current script makes: the top-5 lists of G3 std_pipeline round 1 came from an earlier version of
+# std_pipeline.py and the round-1 LLM answers were built on them (round 2, std_pipeline2_top5.json, is reproduced
+# exactly). Readers: std_pipeline_e2e, e2e_more, covid_drop.
+ARCHIVED_INPUTS = ("std_pipeline_top5.json",)
+
+
 def run_steps(steps: list[Step], args: argparse.Namespace) -> None:
     child_env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    for name in ARCHIVED_INPUTS:
+        if not (RESULTS_DIR / name).exists() and (ARCHIVE_DIR / name).exists() and not args.dry_run:
+            RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ARCHIVE_DIR / name, RESULTS_DIR / name)
+            print(f"copy docs/results/{name} -> results/{name} (archived input, see ARCHIVED_INPUTS)")
     for i, step in enumerate(steps, 1):
         number = step_number(step)
         where = f"step {number:>2}  " if number else ""
@@ -318,6 +337,7 @@ def main() -> None:
     parser.add_argument("target", nargs="?", help="group number/name for `group`, script name for `script`")
     parser.add_argument("--from", dest="start",
                         help="with `all`: start at this step number or script name, e.g. 37 or std_pipeline_prep")
+    parser.add_argument("--to", dest="stop", type=int, help="with `all`: stop after this step number, e.g. 101")
     parser.add_argument("--dry-run", action="store_true", help="print the commands without running them")
     parser.add_argument("--skip-llm", action="store_true",
                         help="skip steps that need LM Studio and reuse their archived answers from docs/results/")
@@ -340,7 +360,8 @@ def main() -> None:
         group = resolve_group(args.target)
         run_steps([s for s in STEPS if s.group == group], args)
     elif args.action == "all":
-        run_steps(steps_from(args.start) if args.start else STEPS, args)
+        steps = steps_from(args.start) if args.start else STEPS
+        run_steps([s for s in steps if not args.stop or step_number(s) <= args.stop], args)
     elif args.action == "script":
         if not args.target:
             parser.error("`script` needs a script name, e.g. `script head_local`")

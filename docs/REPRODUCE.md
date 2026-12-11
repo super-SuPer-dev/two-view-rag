@@ -26,7 +26,7 @@
 
 ```bash
 python benchmarks/run_experiments.py all --dry-run   # ดูก่อนว่าจะรันคำสั่งอะไรบ้าง (ยังไม่รันจริง)
-python benchmarks/run_experiments.py all             # รันจริงทั้ง 101 ขั้น
+python benchmarks/run_experiments.py all             # รันจริงทั้ง 106 ขั้น
 ```
 
 `all` ทำทุกอย่างในคำสั่งเดียว ไม่ต้องรันอะไรก่อน:
@@ -38,7 +38,7 @@ python benchmarks/run_experiments.py all             # รันจริงท�
 ตัวรันจะข้ามขั้นที่ต้องถาม LLM แล้วคัดลอกคำตอบ LLM ของการรันเดิมจาก [`docs/results/`](results/) มาใช้แทน
 ขั้นให้คะแนนที่ตามมาจึงยังรันได้ครบ (เวลาตอบของ LLM ใน Group 6 จะเป็นของเครื่องเดิม)
 
-**หยุดกลางทาง:** ทุกขั้นพิมพ์บรรทัดแบบ `[43/101] step 43  g3_std_pipeline/std_pipeline_prep` ก่อนรัน
+**หยุดกลางทาง:** ทุกขั้นพิมพ์บรรทัดแบบ `[43/106] step 43  g3_std_pipeline/std_pipeline_prep` ก่อนรัน
 แก้ปัญหาแล้วรันต่อจากขั้นนั้นได้ด้วย
 
 ```bash
